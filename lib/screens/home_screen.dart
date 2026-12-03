@@ -47,6 +47,7 @@ class HomeScreen extends StatelessWidget {
                 'Flashcard review',
                 'Finished lessons come back here. Opening a deck also adds untaught cards.',
               ));
+              children.add(_MixedTile(app: app, lang: lang, now: now));
               for (final deck in decks) {
                 children.add(_DeckTile(app: app, deck: deck, now: now));
               }
@@ -214,6 +215,46 @@ class _StatsBar extends StatelessWidget {
             LinearProgressIndicator(value: stats.xpIntoLevel / Stats.xpPerLevel),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Opens a session that mixes the cards that need the most work from every deck of a language.
+class _MixedTile extends StatelessWidget {
+  const _MixedTile({required this.app, required this.lang, required this.now});
+
+  final AppState app;
+  final String lang;
+  final DateTime now;
+
+  @override
+  Widget build(BuildContext context) {
+    final due = app.mixedDueCount(lang, now);
+    final weak = app.weakCards(lang, now).length;
+    final String subtitle;
+    if (due > 0) {
+      subtitle = '$due due across all decks, the ones you forget most first';
+    } else if (weak > 0) {
+      subtitle = 'Nothing due. Practise the $weak cards you forget most';
+    } else {
+      subtitle = 'Nothing due yet. Finish a lesson to start';
+    }
+    return Card(
+      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+      color: Theme.of(context).colorScheme.primaryContainer,
+      child: ListTile(
+        leading: const Icon(Icons.shuffle),
+        title: const Text('Mixed review'),
+        subtitle: Text(subtitle),
+        enabled: due > 0 || weak > 0,
+        onTap: () {
+          Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => StudyScreen(app: app, mixedLang: lang, practiceMore: due == 0),
+            ),
+          );
+        },
       ),
     );
   }

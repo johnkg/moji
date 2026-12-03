@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/foundation.dart';
 
 import 'models/course.dart';
@@ -9,6 +11,14 @@ import 'services/progress_store.dart';
 import 'services/speaker.dart';
 import 'writing/strokes.dart';
 import 'srs/scheduler.dart';
+
+/// A card together with the deck it belongs to, for sessions that mix decks.
+class ReviewCard {
+  const ReviewCard(this.deck, this.card);
+
+  final Deck deck;
+  final StudyCard card;
+}
 
 class AppState extends ChangeNotifier {
   AppState({
@@ -122,6 +132,68 @@ class AppState extends ChangeNotifier {
       }
     }
     return [...due, ...fresh];
+  }
+
+  // Mixed review: due cards from every deck of one language.
+
+  /// Cards that were reviewed before and are due now, in [lang].
+  List<ReviewCard> dueCards(String lang, DateTime now) {
+    return [
+      for (final deck in decks.where((d) => d.lang == lang))
+        for (final card in deck.cards)
+          if (progress[deck.keyFor(card)]?.isDue(now) ?? false) ReviewCard(deck, card),
+    ];
+  }
+
+  int mixedDueCount(String lang, DateTime now) => dueCards(lang, now).length;
+
+  /// Reviewed cards that are not due yet but have been forgotten before.
+  List<ReviewCard> weakCards(String lang, DateTime now) {
+    final weak = [
+      for (final deck in decks.where((d) => d.lang == lang))
+        for (final card in deck.cards)
+          if (_isWeak(progress[deck.keyFor(card)], now)) ReviewCard(deck, card),
+    ];
+    weak.sort((a, b) {
+      final sa = progress[a.deck.keyFor(a.card)]!;
+      final sb = progress[b.deck.keyFor(b.card)]!;
+      final byLapses = sb.lapses.compareTo(sa.lapses);
+      return byLapses != 0 ? byLapses : sa.ease.compareTo(sb.ease);
+    });
+    return weak;
+  }
+
+  static bool _isWeak(CardState? state, DateTime now) =>
+      state != null && state.lapses > 0 && !state.isDue(now);
+
+  /// A mixed session for [lang]: the due cards that need the most work first
+  /// (forgotten before, then most overdue), at most [maxCards], then shuffled.
+  /// With [practiceMore], the weakest cards that are not due yet are used instead.
+  List<ReviewCard> buildMixedSession(
+    String lang,
+    DateTime now, {
+    int maxCards = 20,
+    bool practiceMore = false,
+    math.Random? rng,
+  }) {
+    final random = rng ?? math.Random();
+    final List<ReviewCard> picked;
+    if (practiceMore) {
+      picked = weakCards(lang, now).take(math.min(maxCards, 10)).toList();
+    } else {
+      final due = dueCards(lang, now);
+      double need(ReviewCard c) {
+        final state = progress[c.deck.keyFor(c.card)]!;
+        final overdueDays = ((now.millisecondsSinceEpoch - state.dueMs) / Duration.millisecondsPerDay)
+            .clamp(0, 30)
+            .toDouble();
+        return state.lapses * 3 + overdueDays + (Sm2Scheduler.startEase - state.ease) * 2;
+      }
+
+      due.sort((a, b) => need(b).compareTo(need(a)));
+      picked = due.take(maxCards).toList();
+    }
+    return picked..shuffle(random);
   }
 
   Future<void> grade(Deck deck, StudyCard card, Grade grade, DateTime now) async {
