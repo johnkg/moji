@@ -20,11 +20,42 @@ class WriteScreen extends StatefulWidget {
   State<WriteScreen> createState() => _WriteScreenState();
 }
 
+/// One character to write. A combined sound like きゃ gives two targets in a row.
+class _Target {
+  const _Target(this.item, this.char, this.position, this.count);
+
+  final LessonItem item;
+  final String char;
+
+  /// Zero-based place in the item, and how many characters the item has.
+  final int position;
+  final int count;
+
+  bool get isLast => position == count - 1;
+}
+
 class _WriteScreenState extends State<WriteScreen> with SingleTickerProviderStateMixin {
   late final LessonUnit _unit = widget.course.units[widget.unitIndex];
-  late final List<LessonItem> _items =
-      _unit.items.where((i) => widget.app.strokes.has(i.front)).toList();
+
+  /// Items where every character has stroke data.
+  late final List<LessonItem> _items = _unit.items.where(_canWrite).toList();
+  late final List<_Target> _targets = _buildTargets();
   late final AnimationController _anim = AnimationController(vsync: this);
+
+  bool _canWrite(LessonItem item) {
+    return item.front.runes.every((r) => widget.app.strokes.has(String.fromCharCode(r)));
+  }
+
+  List<_Target> _buildTargets() {
+    final targets = <_Target>[];
+    for (final item in _items) {
+      final chars = item.front.runes.map(String.fromCharCode).toList();
+      for (var i = 0; i < chars.length; i++) {
+        targets.add(_Target(item, chars[i], i, chars.length));
+      }
+    }
+    return targets;
+  }
 
   int _index = 0;
   _Phase _phase = _Phase.watch;
@@ -40,14 +71,15 @@ class _WriteScreenState extends State<WriteScreen> with SingleTickerProviderStat
   bool _allDone = false;
   int _earned = 0;
 
-  LessonItem get _item => _items[_index];
-  List<List<Offset>> get _model => widget.app.strokes.strokesOf(_item.front);
+  _Target get _target => _targets[_index];
+  LessonItem get _item => _target.item;
+  List<List<Offset>> get _model => widget.app.strokes.strokesOf(_target.char);
   bool get _complete => _done >= _model.length;
 
   @override
   void initState() {
     super.initState();
-    if (_items.isNotEmpty) _startItem();
+    if (_targets.isNotEmpty) _startItem();
   }
 
   @override
@@ -62,7 +94,8 @@ class _WriteScreenState extends State<WriteScreen> with SingleTickerProviderStat
     _misses = 0;
     _inking = [];
     _rejected = null;
-    widget.app.speaker.speak(_item.front, widget.course.lang);
+    // Say a combined sound once, before its first character.
+    if (_target.position == 0) widget.app.speaker.speak(_item.front, widget.course.lang);
     _replay();
   }
 
@@ -82,7 +115,7 @@ class _WriteScreenState extends State<WriteScreen> with SingleTickerProviderStat
   }
 
   Future<void> _next() async {
-    if (_index + 1 >= _items.length) {
+    if (_index + 1 >= _targets.length) {
       setState(() => _allDone = true);
       return;
     }
@@ -93,6 +126,7 @@ class _WriteScreenState extends State<WriteScreen> with SingleTickerProviderStat
   }
 
   Future<void> _characterDone() async {
+    if (!_target.isLast) return; // XP once the whole item is written
     final earned = AppState.writeXp;
     await widget.app.awardXp(earned, DateTime.now());
     if (mounted) setState(() => _earned += earned);
@@ -132,6 +166,12 @@ class _WriteScreenState extends State<WriteScreen> with SingleTickerProviderStat
     if (ok && _complete && _phase == _Phase.free) _characterDone();
   }
 
+  String _title() {
+    final base = '${_item.front}  ·  ${_item.reading}';
+    if (_target.count == 1) return base;
+    return '$base  (${_target.position + 1} of ${_target.count}: ${_target.char})';
+  }
+
   String _instruction() {
     switch (_phase) {
       case _Phase.watch:
@@ -140,7 +180,7 @@ class _WriteScreenState extends State<WriteScreen> with SingleTickerProviderStat
         if (_complete) return 'Well done. Now try it without the guide.';
         return 'Trace stroke ${_done + 1}. Start at the green dot.';
       case _Phase.free:
-        if (_complete) return 'You wrote ${_item.front}.';
+        if (_complete) return 'You wrote ${_target.char}.';
         if (_misses >= 2) return 'Stroke ${_done + 1} is shown for you. Start at the green dot.';
         return 'Write stroke ${_done + 1} from memory.';
     }
@@ -149,7 +189,7 @@ class _WriteScreenState extends State<WriteScreen> with SingleTickerProviderStat
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    if (_items.isEmpty) {
+    if (_targets.isEmpty) {
       return Scaffold(
         appBar: AppBar(title: Text('Write: ${_unit.title}')),
         body: const Center(child: Text('No stroke data for these characters yet.')),
@@ -157,7 +197,7 @@ class _WriteScreenState extends State<WriteScreen> with SingleTickerProviderStat
     }
     if (_allDone) return _buildFinished(theme);
 
-    final isLast = _index + 1 >= _items.length;
+    final isLast = _index + 1 >= _targets.length;
     final Widget button;
     switch (_phase) {
       case _Phase.watch:
@@ -168,7 +208,10 @@ class _WriteScreenState extends State<WriteScreen> with SingleTickerProviderStat
           _complete ? () => _startPhase(_Phase.free) : null,
         );
       case _Phase.free:
-        button = _bottomButton(isLast ? 'Finish' : 'Next character', _complete ? _next : null);
+        button = _bottomButton(
+          isLast ? 'Finish' : (_target.isLast ? 'Next character' : 'Next part'),
+          _complete ? _next : null,
+        );
     }
 
     return Scaffold(
@@ -178,10 +221,10 @@ class _WriteScreenState extends State<WriteScreen> with SingleTickerProviderStat
           padding: const EdgeInsets.all(16),
           child: Column(
             children: [
-              LinearProgressIndicator(value: _index / _items.length),
+              LinearProgressIndicator(value: _index / _targets.length),
               const SizedBox(height: 12),
               Text(
-                '${_item.front}  ·  ${_item.reading}',
+                _title(),
                 locale: scriptLocale(widget.course.lang),
                 style: theme.textTheme.headlineSmall,
               ),

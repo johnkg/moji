@@ -86,6 +86,10 @@ def main(folder):
         strokes.sort(key=lambda s: s[0])
         assert [n for n, _ in strokes] == list(range(1, len(strokes) + 1)), ch
         out[ch] = [pts for _, pts in strokes]
+    # KanjiVG has no small ゃゅょ ャュョ. Derive them from や ゆ よ ヤ ユ ヨ: scaled down and moved
+    # to the lower right of the box, where they are written. (A modification of KanjiVG data.)
+    for big, small in zip('やゆよヤユヨ', 'ゃゅょャュョ'):
+        out[small] = [[[round(0.6 * x + 44, 1), round(0.6 * y + 46, 1)] for x, y in stroke] for stroke in out[big]]
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, 'w', encoding='utf-8') as f:
         json.dump({'size': 109, 'chars': out}, f, ensure_ascii=False, separators=(',', ':'))
