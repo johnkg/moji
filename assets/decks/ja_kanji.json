@@ -1,0 +1,428 @@
+{
+ "id": "ja_kanji",
+ "lang": "ja",
+ "title": "First kanji",
+ "description": "60 common kanji: numbers, days, nature, people, school, verbs.",
+ "cards": [
+  {
+   "id": "1",
+   "front": "一",
+   "reading": "ichi",
+   "meaning": "one",
+   "say": "いち"
+  },
+  {
+   "id": "2",
+   "front": "二",
+   "reading": "ni",
+   "meaning": "two",
+   "say": "に"
+  },
+  {
+   "id": "3",
+   "front": "三",
+   "reading": "san",
+   "meaning": "three",
+   "say": "さん"
+  },
+  {
+   "id": "4",
+   "front": "四",
+   "reading": "yon",
+   "meaning": "four",
+   "say": "よん"
+  },
+  {
+   "id": "5",
+   "front": "五",
+   "reading": "go",
+   "meaning": "five",
+   "say": "ご"
+  },
+  {
+   "id": "6",
+   "front": "六",
+   "reading": "roku",
+   "meaning": "six",
+   "say": "ろく"
+  },
+  {
+   "id": "7",
+   "front": "七",
+   "reading": "nana",
+   "meaning": "seven",
+   "say": "なな"
+  },
+  {
+   "id": "8",
+   "front": "八",
+   "reading": "hachi",
+   "meaning": "eight",
+   "say": "はち"
+  },
+  {
+   "id": "9",
+   "front": "九",
+   "reading": "kyuu",
+   "meaning": "nine",
+   "say": "きゅう"
+  },
+  {
+   "id": "10",
+   "front": "十",
+   "reading": "juu",
+   "meaning": "ten",
+   "say": "じゅう"
+  },
+  {
+   "id": "11",
+   "front": "百",
+   "reading": "hyaku",
+   "meaning": "hundred",
+   "say": "ひゃく"
+  },
+  {
+   "id": "12",
+   "front": "千",
+   "reading": "sen",
+   "meaning": "thousand",
+   "say": "せん"
+  },
+  {
+   "id": "13",
+   "front": "万",
+   "reading": "man",
+   "meaning": "ten thousand",
+   "say": "まん"
+  },
+  {
+   "id": "14",
+   "front": "円",
+   "reading": "en",
+   "meaning": "yen, circle",
+   "say": "えん"
+  },
+  {
+   "id": "15",
+   "front": "年",
+   "reading": "nen",
+   "meaning": "year",
+   "say": "ねん"
+  },
+  {
+   "id": "16",
+   "front": "日",
+   "reading": "nichi",
+   "meaning": "sun, day",
+   "say": "にち"
+  },
+  {
+   "id": "17",
+   "front": "月",
+   "reading": "getsu",
+   "meaning": "moon, month",
+   "say": "げつ"
+  },
+  {
+   "id": "18",
+   "front": "火",
+   "reading": "ka",
+   "meaning": "fire",
+   "say": "か"
+  },
+  {
+   "id": "19",
+   "front": "水",
+   "reading": "sui",
+   "meaning": "water",
+   "say": "すい"
+  },
+  {
+   "id": "20",
+   "front": "木",
+   "reading": "moku",
+   "meaning": "tree, wood",
+   "say": "もく"
+  },
+  {
+   "id": "21",
+   "front": "金",
+   "reading": "kin",
+   "meaning": "gold, money",
+   "say": "きん"
+  },
+  {
+   "id": "22",
+   "front": "土",
+   "reading": "do",
+   "meaning": "earth, soil",
+   "say": "ど"
+  },
+  {
+   "id": "23",
+   "front": "曜",
+   "reading": "you",
+   "meaning": "day of the week",
+   "say": "よう"
+  },
+  {
+   "id": "24",
+   "front": "今",
+   "reading": "kon",
+   "meaning": "now, this",
+   "say": "こん"
+  },
+  {
+   "id": "25",
+   "front": "毎",
+   "reading": "mai",
+   "meaning": "every",
+   "say": "まい"
+  },
+  {
+   "id": "26",
+   "front": "山",
+   "reading": "yama",
+   "meaning": "mountain",
+   "say": "やま"
+  },
+  {
+   "id": "27",
+   "front": "川",
+   "reading": "kawa",
+   "meaning": "river",
+   "say": "かわ"
+  },
+  {
+   "id": "28",
+   "front": "田",
+   "reading": "ta",
+   "meaning": "rice field",
+   "say": "た"
+  },
+  {
+   "id": "29",
+   "front": "花",
+   "reading": "hana",
+   "meaning": "flower",
+   "say": "はな"
+  },
+  {
+   "id": "30",
+   "front": "雨",
+   "reading": "ame",
+   "meaning": "rain",
+   "say": "あめ"
+  },
+  {
+   "id": "31",
+   "front": "人",
+   "reading": "hito",
+   "meaning": "person",
+   "say": "ひと"
+  },
+  {
+   "id": "32",
+   "front": "口",
+   "reading": "kuchi",
+   "meaning": "mouth",
+   "say": "くち"
+  },
+  {
+   "id": "33",
+   "front": "目",
+   "reading": "me",
+   "meaning": "eye",
+   "say": "め"
+  },
+  {
+   "id": "34",
+   "front": "手",
+   "reading": "te",
+   "meaning": "hand",
+   "say": "て"
+  },
+  {
+   "id": "35",
+   "front": "耳",
+   "reading": "mimi",
+   "meaning": "ear",
+   "say": "みみ"
+  },
+  {
+   "id": "36",
+   "front": "女",
+   "reading": "onna",
+   "meaning": "woman",
+   "say": "おんな"
+  },
+  {
+   "id": "37",
+   "front": "男",
+   "reading": "otoko",
+   "meaning": "man",
+   "say": "おとこ"
+  },
+  {
+   "id": "38",
+   "front": "子",
+   "reading": "ko",
+   "meaning": "child",
+   "say": "こ"
+  },
+  {
+   "id": "39",
+   "front": "母",
+   "reading": "haha",
+   "meaning": "mother (my own)",
+   "say": "はは"
+  },
+  {
+   "id": "40",
+   "front": "父",
+   "reading": "chichi",
+   "meaning": "father (my own)",
+   "say": "ちち"
+  },
+  {
+   "id": "41",
+   "front": "大",
+   "reading": "dai",
+   "meaning": "big",
+   "say": "だい"
+  },
+  {
+   "id": "42",
+   "front": "小",
+   "reading": "shou",
+   "meaning": "small",
+   "say": "しょう"
+  },
+  {
+   "id": "43",
+   "front": "中",
+   "reading": "naka",
+   "meaning": "middle, inside",
+   "say": "なか"
+  },
+  {
+   "id": "44",
+   "front": "上",
+   "reading": "ue",
+   "meaning": "up, above",
+   "say": "うえ"
+  },
+  {
+   "id": "45",
+   "front": "下",
+   "reading": "shita",
+   "meaning": "down, below",
+   "say": "した"
+  },
+  {
+   "id": "46",
+   "front": "本",
+   "reading": "hon",
+   "meaning": "book, origin",
+   "say": "ほん"
+  },
+  {
+   "id": "47",
+   "front": "学",
+   "reading": "gaku",
+   "meaning": "study",
+   "say": "がく"
+  },
+  {
+   "id": "48",
+   "front": "校",
+   "reading": "kou",
+   "meaning": "school",
+   "say": "こう"
+  },
+  {
+   "id": "49",
+   "front": "生",
+   "reading": "sei",
+   "meaning": "life, to be born",
+   "say": "せい"
+  },
+  {
+   "id": "50",
+   "front": "先",
+   "reading": "saki",
+   "meaning": "ahead, before",
+   "say": "さき"
+  },
+  {
+   "id": "51",
+   "front": "行",
+   "reading": "iku",
+   "meaning": "to go",
+   "say": "いく"
+  },
+  {
+   "id": "52",
+   "front": "来",
+   "reading": "kuru",
+   "meaning": "to come",
+   "say": "くる"
+  },
+  {
+   "id": "53",
+   "front": "見",
+   "reading": "miru",
+   "meaning": "to see",
+   "say": "みる"
+  },
+  {
+   "id": "54",
+   "front": "食",
+   "reading": "taberu",
+   "meaning": "to eat",
+   "say": "たべる"
+  },
+  {
+   "id": "55",
+   "front": "飲",
+   "reading": "nomu",
+   "meaning": "to drink",
+   "say": "のむ"
+  },
+  {
+   "id": "56",
+   "front": "国",
+   "reading": "kuni",
+   "meaning": "country",
+   "say": "くに"
+  },
+  {
+   "id": "57",
+   "front": "外",
+   "reading": "soto",
+   "meaning": "outside",
+   "say": "そと"
+  },
+  {
+   "id": "58",
+   "front": "車",
+   "reading": "kuruma",
+   "meaning": "car, vehicle",
+   "say": "くるま"
+  },
+  {
+   "id": "59",
+   "front": "電",
+   "reading": "den",
+   "meaning": "electricity",
+   "say": "でん"
+  },
+  {
+   "id": "60",
+   "front": "駅",
+   "reading": "eki",
+   "meaning": "station",
+   "say": "えき"
+  }
+ ]
+}

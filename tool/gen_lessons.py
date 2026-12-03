@@ -673,8 +673,26 @@ for c in (ja_words, zh_words):
     ms = [i["meaning"] for u in c["units"] for i in u["items"]]
     assert len(ms) == len(set(ms)), "duplicate meanings in " + c["id"]
 
+
+import kanji as KJ
+
+def _kanji_course():
+    hints = {}
+    for cid, k, romaji, kana, meaning, hint, uid in KJ.flat():
+        hints.setdefault(uid, []).append((cid, hint))
+    units = []
+    for uid, title, intro, kanji, words_ in KJ.UNITS:
+        its = items("ja_kanji", hints[uid])
+        units.append({"id": uid, "title": title, "intro": intro, "items": its,
+                      "words": [{"text": t, "reading": r, "meaning": m, "say": say} for t, r, m, say in words_]})
+    return {"id": "ja_kanji_course", "lang": "ja", "mode": "reading", "title": "Read: first kanji",
+            "description": "60 common kanji with their readings and the words they make. Learn the kana first.",
+            "units": units}
+
+ja_kanji = _kanji_course()
+
 os.makedirs(OUT, exist_ok=True)
-for course in (ja_speaking, ja_sentences, ja_words, hiragana, hiragana_extra, katakana, katakana_extra, ja_read_sentences, zh_speaking, zh_sentences, zh_words, mandarin, zh_read_sentences):
+for course in (ja_speaking, ja_sentences, ja_words, hiragana, hiragana_extra, katakana, katakana_extra, ja_read_sentences, ja_kanji, zh_speaking, zh_sentences, zh_words, mandarin, zh_read_sentences):
     for u in course["units"]:
         ids = [i["id"] for i in u["items"]]
         assert len(ids) == len(set(ids)), u["id"]

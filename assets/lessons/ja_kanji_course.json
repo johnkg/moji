@@ -1,0 +1,1057 @@
+{
+ "id": "ja_kanji_course",
+ "lang": "ja",
+ "mode": "reading",
+ "title": "Read: first kanji",
+ "description": "60 common kanji with their readings and the words they make. Learn the kana first.",
+ "units": [
+  {
+   "id": "k_numbers_1",
+   "title": "Numbers 1 to 5",
+   "intro": [
+    "Kanji are characters that came from China. Each stands for an idea, and most have more than one reading.",
+    "Two kinds of reading matter: the Chinese-style one (on) used in compounds, and the Japanese one (kun) used alone. Here we learn the reading you meet first, and mention the others.",
+    "The first five are simple lines you can count, just like in Mandarin."
+   ],
+   "items": [
+    {
+     "id": "1",
+     "front": "一",
+     "reading": "ichi",
+     "meaning": "one",
+     "hint": "One line. Also read hito(tsu) when counting things.",
+     "card": "ja_kanji:1"
+    },
+    {
+     "id": "2",
+     "front": "二",
+     "reading": "ni",
+     "meaning": "two",
+     "hint": "Two lines. Also futa(tsu).",
+     "card": "ja_kanji:2"
+    },
+    {
+     "id": "3",
+     "front": "三",
+     "reading": "san",
+     "meaning": "three",
+     "hint": "Three lines. Also mit(tsu).",
+     "card": "ja_kanji:3"
+    },
+    {
+     "id": "4",
+     "front": "四",
+     "reading": "yon",
+     "meaning": "four",
+     "hint": "A box with legs. Read yon, or shi as in 四月 (April).",
+     "card": "ja_kanji:4"
+    },
+    {
+     "id": "5",
+     "front": "五",
+     "reading": "go",
+     "meaning": "five",
+     "hint": "A shape between two bars. Also itsu(tsu).",
+     "card": "ja_kanji:5"
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "k_numbers_2",
+   "title": "Numbers 6 to 10",
+   "intro": [
+    "Five more. Bigger numbers are built from pieces, so 十一 is ten-one, eleven."
+   ],
+   "items": [
+    {
+     "id": "6",
+     "front": "六",
+     "reading": "roku",
+     "meaning": "six",
+     "hint": "Like a hat over two legs. Also mut(tsu).",
+     "card": "ja_kanji:6"
+    },
+    {
+     "id": "7",
+     "front": "七",
+     "reading": "nana",
+     "meaning": "seven",
+     "hint": "A line crossed by a hooked stroke. Also read shichi.",
+     "card": "ja_kanji:7"
+    },
+    {
+     "id": "8",
+     "front": "八",
+     "reading": "hachi",
+     "meaning": "eight",
+     "hint": "Two strokes spreading apart, like a hill. Also yat(tsu).",
+     "card": "ja_kanji:8"
+    },
+    {
+     "id": "9",
+     "front": "九",
+     "reading": "kyuu",
+     "meaning": "nine",
+     "hint": "Like a bent arm. Also read ku.",
+     "card": "ja_kanji:9"
+    },
+    {
+     "id": "10",
+     "front": "十",
+     "reading": "juu",
+     "meaning": "ten",
+     "hint": "A plain cross. Also too.",
+     "card": "ja_kanji:10"
+    }
+   ],
+   "words": [
+    {
+     "text": "十一",
+     "reading": "juuichi",
+     "meaning": "eleven",
+     "say": "じゅういち"
+    },
+    {
+     "text": "十二",
+     "reading": "juuni",
+     "meaning": "twelve",
+     "say": "じゅうに"
+    },
+    {
+     "text": "二十",
+     "reading": "nijuu",
+     "meaning": "twenty",
+     "say": "にじゅう"
+    },
+    {
+     "text": "三十",
+     "reading": "sanjuu",
+     "meaning": "thirty",
+     "say": "さんじゅう"
+    },
+    {
+     "text": "五十",
+     "reading": "gojuu",
+     "meaning": "fifty",
+     "say": "ごじゅう"
+    },
+    {
+     "text": "九十",
+     "reading": "kyuujuu",
+     "meaning": "ninety",
+     "say": "きゅうじゅう"
+    }
+   ]
+  },
+  {
+   "id": "k_numbers_3",
+   "title": "Hundreds, thousands, yen",
+   "intro": [
+    "Larger numbers, and the yen. Some hundreds change their sound: 300 is さんびゃく and 600 is ろっぴゃく.",
+    "Counting jumps at 10,000: 一万 (ichiman) is one ten-thousand, and 十万 is a hundred thousand."
+   ],
+   "items": [
+    {
+     "id": "11",
+     "front": "百",
+     "reading": "hyaku",
+     "meaning": "hundred",
+     "hint": "A one over 白 (white). 300 is sanbyaku, 600 roppyaku, 800 happyaku.",
+     "card": "ja_kanji:11"
+    },
+    {
+     "id": "12",
+     "front": "千",
+     "reading": "sen",
+     "meaning": "thousand",
+     "hint": "Like a person with a hat. 千円 is 1,000 yen.",
+     "card": "ja_kanji:12"
+    },
+    {
+     "id": "13",
+     "front": "万",
+     "reading": "man",
+     "meaning": "ten thousand",
+     "hint": "Counting in Japanese jumps at 10,000: 一万 is ichiman.",
+     "card": "ja_kanji:13"
+    },
+    {
+     "id": "14",
+     "front": "円",
+     "reading": "en",
+     "meaning": "yen, circle",
+     "hint": "The yen. It also means a circle.",
+     "card": "ja_kanji:14"
+    },
+    {
+     "id": "15",
+     "front": "年",
+     "reading": "nen",
+     "meaning": "year",
+     "hint": "A long stroke down the middle. Also read toshi.",
+     "card": "ja_kanji:15"
+    }
+   ],
+   "words": [
+    {
+     "text": "三百",
+     "reading": "sanbyaku",
+     "meaning": "three hundred",
+     "say": "さんびゃく"
+    },
+    {
+     "text": "六百",
+     "reading": "roppyaku",
+     "meaning": "six hundred",
+     "say": "ろっぴゃく"
+    },
+    {
+     "text": "八百",
+     "reading": "happyaku",
+     "meaning": "eight hundred",
+     "say": "はっぴゃく"
+    },
+    {
+     "text": "千円",
+     "reading": "sen'en",
+     "meaning": "one thousand yen",
+     "say": "せんえん"
+    },
+    {
+     "text": "五万",
+     "reading": "goman",
+     "meaning": "fifty thousand",
+     "say": "ごまん"
+    },
+    {
+     "text": "一万円",
+     "reading": "ichimanen",
+     "meaning": "ten thousand yen",
+     "say": "いちまんえん"
+    }
+   ]
+  },
+  {
+   "id": "k_days_1",
+   "title": "Sun, moon, fire, water, tree",
+   "intro": [
+    "The days of the week are named after these five and two more. 日曜日 is sun day: Sunday.",
+    "Here we learn the Chinese-style readings used in the day names: nichi, getsu, ka, sui, moku. Their Japanese readings (hi, tsuki, hi, mizu, ki) are in the hints."
+   ],
+   "items": [
+    {
+     "id": "16",
+     "front": "日",
+     "reading": "nichi",
+     "meaning": "sun, day",
+     "hint": "A box with a line across: the sun. Also hi, and ka in dates like 二日.",
+     "card": "ja_kanji:16"
+    },
+    {
+     "id": "17",
+     "front": "月",
+     "reading": "getsu",
+     "meaning": "moon, month",
+     "hint": "A crescent moon with two lines inside. Also tsuki.",
+     "card": "ja_kanji:17"
+    },
+    {
+     "id": "18",
+     "front": "火",
+     "reading": "ka",
+     "meaning": "fire",
+     "hint": "Flames flicker up from a fire. Also hi.",
+     "card": "ja_kanji:18"
+    },
+    {
+     "id": "19",
+     "front": "水",
+     "reading": "sui",
+     "meaning": "water",
+     "hint": "A stream with drops splashing off both sides. Also mizu.",
+     "card": "ja_kanji:19"
+    },
+    {
+     "id": "20",
+     "front": "木",
+     "reading": "moku",
+     "meaning": "tree, wood",
+     "hint": "A tree: trunk, branches and roots. Also ki.",
+     "card": "ja_kanji:20"
+    }
+   ],
+   "words": [
+    {
+     "text": "一月",
+     "reading": "ichigatsu",
+     "meaning": "January",
+     "say": "いちがつ"
+    },
+    {
+     "text": "二月",
+     "reading": "nigatsu",
+     "meaning": "February",
+     "say": "にがつ"
+    },
+    {
+     "text": "十二月",
+     "reading": "juunigatsu",
+     "meaning": "December",
+     "say": "じゅうにがつ"
+    },
+    {
+     "text": "一日",
+     "reading": "tsuitachi",
+     "meaning": "the first of the month",
+     "say": "ついたち"
+    },
+    {
+     "text": "五日",
+     "reading": "itsuka",
+     "meaning": "the fifth of the month",
+     "say": "いつか"
+    },
+    {
+     "text": "十日",
+     "reading": "tooka",
+     "meaning": "the tenth of the month",
+     "say": "とおか"
+    }
+   ]
+  },
+  {
+   "id": "k_days_2",
+   "title": "Days of the week",
+   "intro": [
+    "Add 金, 土 and 曜, and you can write every day of the week: 月曜日 is moon-weekday-day, Monday.",
+    "今 means now or this, and 毎 means every: 今日 is today, 毎日 is every day."
+   ],
+   "items": [
+    {
+     "id": "21",
+     "front": "金",
+     "reading": "kin",
+     "meaning": "gold, money",
+     "hint": "A roof over nuggets in the ground. Also kane.",
+     "card": "ja_kanji:21"
+    },
+    {
+     "id": "22",
+     "front": "土",
+     "reading": "do",
+     "meaning": "earth, soil",
+     "hint": "A plant growing up out of the ground. Also tsuchi.",
+     "card": "ja_kanji:22"
+    },
+    {
+     "id": "23",
+     "front": "曜",
+     "reading": "you",
+     "meaning": "day of the week",
+     "hint": "Only used in the day names. Sun 日 on the left.",
+     "card": "ja_kanji:23"
+    },
+    {
+     "id": "24",
+     "front": "今",
+     "reading": "kon",
+     "meaning": "now, this",
+     "hint": "A roof over a short stroke. Also ima.",
+     "card": "ja_kanji:24"
+    },
+    {
+     "id": "25",
+     "front": "毎",
+     "reading": "mai",
+     "meaning": "every",
+     "hint": "Seen in 毎日 (every day) and 毎月 (every month).",
+     "card": "ja_kanji:25"
+    }
+   ],
+   "words": [
+    {
+     "text": "日曜日",
+     "reading": "nichiyoubi",
+     "meaning": "Sunday",
+     "say": "にちようび"
+    },
+    {
+     "text": "月曜日",
+     "reading": "getsuyoubi",
+     "meaning": "Monday",
+     "say": "げつようび"
+    },
+    {
+     "text": "火曜日",
+     "reading": "kayoubi",
+     "meaning": "Tuesday",
+     "say": "かようび"
+    },
+    {
+     "text": "水曜日",
+     "reading": "suiyoubi",
+     "meaning": "Wednesday",
+     "say": "すいようび"
+    },
+    {
+     "text": "木曜日",
+     "reading": "mokuyoubi",
+     "meaning": "Thursday",
+     "say": "もくようび"
+    },
+    {
+     "text": "金曜日",
+     "reading": "kinyoubi",
+     "meaning": "Friday",
+     "say": "きんようび"
+    },
+    {
+     "text": "土曜日",
+     "reading": "doyoubi",
+     "meaning": "Saturday",
+     "say": "どようび"
+    },
+    {
+     "text": "今日",
+     "reading": "kyou",
+     "meaning": "today",
+     "say": "きょう"
+    },
+    {
+     "text": "毎日",
+     "reading": "mainichi",
+     "meaning": "every day",
+     "say": "まいにち"
+    },
+    {
+     "text": "今年",
+     "reading": "kotoshi",
+     "meaning": "this year",
+     "say": "ことし"
+    },
+    {
+     "text": "今月",
+     "reading": "kongetsu",
+     "meaning": "this month",
+     "say": "こんげつ"
+    }
+   ]
+  },
+  {
+   "id": "k_nature",
+   "title": "Mountain, river, field",
+   "intro": [
+    "Many early kanji started as pictures. These five still look a little like what they mean."
+   ],
+   "items": [
+    {
+     "id": "26",
+     "front": "山",
+     "reading": "yama",
+     "meaning": "mountain",
+     "hint": "Three peaks. Also san, as in 富士山.",
+     "card": "ja_kanji:26"
+    },
+    {
+     "id": "27",
+     "front": "川",
+     "reading": "kawa",
+     "meaning": "river",
+     "hint": "Three flowing lines. Sometimes read gawa in names.",
+     "card": "ja_kanji:27"
+    },
+    {
+     "id": "28",
+     "front": "田",
+     "reading": "ta",
+     "meaning": "rice field",
+     "hint": "A field divided into four plots. Also den.",
+     "card": "ja_kanji:28"
+    },
+    {
+     "id": "29",
+     "front": "花",
+     "reading": "hana",
+     "meaning": "flower",
+     "hint": "A plant on top and a changing shape below. Also ka.",
+     "card": "ja_kanji:29"
+    },
+    {
+     "id": "30",
+     "front": "雨",
+     "reading": "ame",
+     "meaning": "rain",
+     "hint": "Drops falling from under a cloud. Also u.",
+     "card": "ja_kanji:30"
+    }
+   ],
+   "words": [
+    {
+     "text": "火山",
+     "reading": "kazan",
+     "meaning": "volcano",
+     "say": "かざん"
+    },
+    {
+     "text": "花火",
+     "reading": "hanabi",
+     "meaning": "fireworks",
+     "say": "はなび"
+    },
+    {
+     "text": "山川",
+     "reading": "yamakawa",
+     "meaning": "mountains and rivers",
+     "say": "やまかわ"
+    },
+    {
+     "text": "水田",
+     "reading": "suiden",
+     "meaning": "rice paddy",
+     "say": "すいでん"
+    }
+   ]
+  },
+  {
+   "id": "k_body",
+   "title": "Person, mouth, eye, hand, ear",
+   "intro": [
+    "Parts of the body keep their picture shape. 人 is a person walking, 口 is an open mouth.",
+    "Counting people uses 人: 一人 (hitori) is one person and 二人 (futari) is two. Those two are special. From three on it is 人 read nin: 三人 (sannin)."
+   ],
+   "items": [
+    {
+     "id": "31",
+     "front": "人",
+     "reading": "hito",
+     "meaning": "person",
+     "hint": "A person walking. Also jin and nin, as in 日本人.",
+     "card": "ja_kanji:31"
+    },
+    {
+     "id": "32",
+     "front": "口",
+     "reading": "kuchi",
+     "meaning": "mouth",
+     "hint": "An open mouth. Also kou.",
+     "card": "ja_kanji:32"
+    },
+    {
+     "id": "33",
+     "front": "目",
+     "reading": "me",
+     "meaning": "eye",
+     "hint": "An eye turned on its side. Also moku.",
+     "card": "ja_kanji:33"
+    },
+    {
+     "id": "34",
+     "front": "手",
+     "reading": "te",
+     "meaning": "hand",
+     "hint": "A hand with fingers. Also shu.",
+     "card": "ja_kanji:34"
+    },
+    {
+     "id": "35",
+     "front": "耳",
+     "reading": "mimi",
+     "meaning": "ear",
+     "hint": "An ear. Also ji.",
+     "card": "ja_kanji:35"
+    }
+   ],
+   "words": [
+    {
+     "text": "一人",
+     "reading": "hitori",
+     "meaning": "one person",
+     "say": "ひとり"
+    },
+    {
+     "text": "二人",
+     "reading": "futari",
+     "meaning": "two people",
+     "say": "ふたり"
+    },
+    {
+     "text": "三人",
+     "reading": "sannin",
+     "meaning": "three people",
+     "say": "さんにん"
+    },
+    {
+     "text": "五人",
+     "reading": "gonin",
+     "meaning": "five people",
+     "say": "ごにん"
+    },
+    {
+     "text": "人口",
+     "reading": "jinkou",
+     "meaning": "population",
+     "say": "じんこう"
+    }
+   ]
+  },
+  {
+   "id": "k_people",
+   "title": "Woman, man, child, mother, father",
+   "intro": [
+    "Family and people. 女 and 男 give 男女 (danjo), men and women. And 子 with 女 or 男 gives a girl or a boy.",
+    "Once you know these you can read many names and words about people."
+   ],
+   "items": [
+    {
+     "id": "36",
+     "front": "女",
+     "reading": "onna",
+     "meaning": "woman",
+     "hint": "A woman kneeling. Also jo.",
+     "card": "ja_kanji:36"
+    },
+    {
+     "id": "37",
+     "front": "男",
+     "reading": "otoko",
+     "meaning": "man",
+     "hint": "A field 田 and strength: a man working the field. Also dan.",
+     "card": "ja_kanji:37"
+    },
+    {
+     "id": "38",
+     "front": "子",
+     "reading": "ko",
+     "meaning": "child",
+     "hint": "A child with arms out. Also shi.",
+     "card": "ja_kanji:38"
+    },
+    {
+     "id": "39",
+     "front": "母",
+     "reading": "haha",
+     "meaning": "mother (my own)",
+     "hint": "Like 女 with extra strokes. Also bo.",
+     "card": "ja_kanji:39"
+    },
+    {
+     "id": "40",
+     "front": "父",
+     "reading": "chichi",
+     "meaning": "father (my own)",
+     "hint": "Two strokes crossing. Also fu.",
+     "card": "ja_kanji:40"
+    }
+   ],
+   "words": [
+    {
+     "text": "男女",
+     "reading": "danjo",
+     "meaning": "men and women",
+     "say": "だんじょ"
+    },
+    {
+     "text": "女子",
+     "reading": "joshi",
+     "meaning": "girl, woman",
+     "say": "じょし"
+    },
+    {
+     "text": "男子",
+     "reading": "danshi",
+     "meaning": "boy, man",
+     "say": "だんし"
+    },
+    {
+     "text": "父母",
+     "reading": "fubo",
+     "meaning": "parents",
+     "say": "ふぼ"
+    },
+    {
+     "text": "女の子",
+     "reading": "onnanoko",
+     "meaning": "girl",
+     "say": "おんなのこ"
+    },
+    {
+     "text": "男の子",
+     "reading": "otokonoko",
+     "meaning": "boy",
+     "say": "おとこのこ"
+    }
+   ]
+  },
+  {
+   "id": "k_size",
+   "title": "Big, small, middle, up, down",
+   "intro": [
+    "Size and position. 大 and 小 are opposites, as are 上 and 下.",
+    "Add 雨 for 大雨 (heavy rain) and 小雨 (light rain), or 人 for 大人 (adult)."
+   ],
+   "items": [
+    {
+     "id": "41",
+     "front": "大",
+     "reading": "dai",
+     "meaning": "big",
+     "hint": "A person with arms stretched wide. Also oo(kii).",
+     "card": "ja_kanji:41"
+    },
+    {
+     "id": "42",
+     "front": "小",
+     "reading": "shou",
+     "meaning": "small",
+     "hint": "A centre stroke with two small strokes. Also chii(sai), ko.",
+     "card": "ja_kanji:42"
+    },
+    {
+     "id": "43",
+     "front": "中",
+     "reading": "naka",
+     "meaning": "middle, inside",
+     "hint": "A line through the middle of a box. Also chuu.",
+     "card": "ja_kanji:43"
+    },
+    {
+     "id": "44",
+     "front": "上",
+     "reading": "ue",
+     "meaning": "up, above",
+     "hint": "A short line above a long one. Also jou.",
+     "card": "ja_kanji:44"
+    },
+    {
+     "id": "45",
+     "front": "下",
+     "reading": "shita",
+     "meaning": "down, below",
+     "hint": "A short line below a long one. Also ka.",
+     "card": "ja_kanji:45"
+    }
+   ],
+   "words": [
+    {
+     "text": "大小",
+     "reading": "daishou",
+     "meaning": "large and small",
+     "say": "だいしょう"
+    },
+    {
+     "text": "大人",
+     "reading": "otona",
+     "meaning": "adult",
+     "say": "おとな"
+    },
+    {
+     "text": "大雨",
+     "reading": "ooame",
+     "meaning": "heavy rain",
+     "say": "おおあめ"
+    },
+    {
+     "text": "小雨",
+     "reading": "kosame",
+     "meaning": "light rain",
+     "say": "こさめ"
+    },
+    {
+     "text": "上下",
+     "reading": "jouge",
+     "meaning": "up and down",
+     "say": "じょうげ"
+    },
+    {
+     "text": "山の上",
+     "reading": "yama no ue",
+     "meaning": "the top of the mountain",
+     "say": "やまのうえ"
+    }
+   ]
+  },
+  {
+   "id": "k_school",
+   "title": "Book, study, school, life, before",
+   "intro": [
+    "Words for school. 日本 is 'sun origin': Japan. And 先生 is 'born before': a teacher.",
+    "学 (study) appears in many words: 学校 (school), 学生 (student), 大学 (university)."
+   ],
+   "items": [
+    {
+     "id": "46",
+     "front": "本",
+     "reading": "hon",
+     "meaning": "book, origin",
+     "hint": "A tree 木 with a mark at the root: the origin. Also a book.",
+     "card": "ja_kanji:46"
+    },
+    {
+     "id": "47",
+     "front": "学",
+     "reading": "gaku",
+     "meaning": "study",
+     "hint": "A child 子 under a roof: studying. Also mana(bu).",
+     "card": "ja_kanji:47"
+    },
+    {
+     "id": "48",
+     "front": "校",
+     "reading": "kou",
+     "meaning": "school",
+     "hint": "木 (wood) on the left. Seen in 学校.",
+     "card": "ja_kanji:48"
+    },
+    {
+     "id": "49",
+     "front": "生",
+     "reading": "sei",
+     "meaning": "life, to be born",
+     "hint": "A sprout from the ground. Many readings: sei, nama, i(kiru).",
+     "card": "ja_kanji:49"
+    },
+    {
+     "id": "50",
+     "front": "先",
+     "reading": "saki",
+     "meaning": "ahead, before",
+     "hint": "Ahead or before. Also sen, in 先生.",
+     "card": "ja_kanji:50"
+    }
+   ],
+   "words": [
+    {
+     "text": "日本",
+     "reading": "nihon",
+     "meaning": "Japan",
+     "say": "にほん"
+    },
+    {
+     "text": "学校",
+     "reading": "gakkou",
+     "meaning": "school",
+     "say": "がっこう"
+    },
+    {
+     "text": "学生",
+     "reading": "gakusei",
+     "meaning": "student",
+     "say": "がくせい"
+    },
+    {
+     "text": "先生",
+     "reading": "sensei",
+     "meaning": "teacher",
+     "say": "せんせい"
+    },
+    {
+     "text": "大学",
+     "reading": "daigaku",
+     "meaning": "university",
+     "say": "だいがく"
+    },
+    {
+     "text": "小学生",
+     "reading": "shougakusei",
+     "meaning": "elementary school student",
+     "say": "しょうがくせい"
+    },
+    {
+     "text": "一年生",
+     "reading": "ichinensei",
+     "meaning": "first-year student",
+     "say": "いちねんせい"
+    },
+    {
+     "text": "先月",
+     "reading": "sengetsu",
+     "meaning": "last month",
+     "say": "せんげつ"
+    }
+   ]
+  },
+  {
+   "id": "k_verbs",
+   "title": "Go, come, see, eat, drink",
+   "intro": [
+    "Five verbs. In real writing the kanji is followed by a little kana, called okurigana: 行く, 来る, 見る, 食べる, 飲む. Only the kanji is taught here.",
+    "The kana part is where the verb changes its form. The kanji never changes."
+   ],
+   "items": [
+    {
+     "id": "51",
+     "front": "行",
+     "reading": "iku",
+     "meaning": "to go",
+     "hint": "A crossroads. Written 行く.",
+     "card": "ja_kanji:51"
+    },
+    {
+     "id": "52",
+     "front": "来",
+     "reading": "kuru",
+     "meaning": "to come",
+     "hint": "A plant with seeds, coming to you. Written 来る.",
+     "card": "ja_kanji:52"
+    },
+    {
+     "id": "53",
+     "front": "見",
+     "reading": "miru",
+     "meaning": "to see",
+     "hint": "An eye 目 on legs. Written 見る.",
+     "card": "ja_kanji:53"
+    },
+    {
+     "id": "54",
+     "front": "食",
+     "reading": "taberu",
+     "meaning": "to eat",
+     "hint": "A roof over a dish. Written 食べる.",
+     "card": "ja_kanji:54"
+    },
+    {
+     "id": "55",
+     "front": "飲",
+     "reading": "nomu",
+     "meaning": "to drink",
+     "hint": "食 on the left: eating's cousin, drinking. Written 飲む.",
+     "card": "ja_kanji:55"
+    }
+   ],
+   "words": [
+    {
+     "text": "行く",
+     "reading": "iku",
+     "meaning": "to go",
+     "say": "いく"
+    },
+    {
+     "text": "来る",
+     "reading": "kuru",
+     "meaning": "to come",
+     "say": "くる"
+    },
+    {
+     "text": "見る",
+     "reading": "miru",
+     "meaning": "to see",
+     "say": "みる"
+    },
+    {
+     "text": "食べる",
+     "reading": "taberu",
+     "meaning": "to eat",
+     "say": "たべる"
+    },
+    {
+     "text": "飲む",
+     "reading": "nomu",
+     "meaning": "to drink",
+     "say": "のむ"
+    },
+    {
+     "text": "食べもの",
+     "reading": "tabemono",
+     "meaning": "food",
+     "say": "たべもの"
+    },
+    {
+     "text": "飲みもの",
+     "reading": "nomimono",
+     "meaning": "drink",
+     "say": "のみもの"
+    }
+   ]
+  },
+  {
+   "id": "k_places",
+   "title": "Country, outside, car, electric, station",
+   "intro": [
+    "Last unit: kanji for travel. 電車 is electric car: a train. 電 is rain 雨 over a lightning bolt.",
+    "外国 is outside country: a foreign country. 中国 is middle country: China."
+   ],
+   "items": [
+    {
+     "id": "56",
+     "front": "国",
+     "reading": "kuni",
+     "meaning": "country",
+     "hint": "A border around a jewel. Also koku.",
+     "card": "ja_kanji:56"
+    },
+    {
+     "id": "57",
+     "front": "外",
+     "reading": "soto",
+     "meaning": "outside",
+     "hint": "Outside. Also gai, as in 外国.",
+     "card": "ja_kanji:57"
+    },
+    {
+     "id": "58",
+     "front": "車",
+     "reading": "kuruma",
+     "meaning": "car, vehicle",
+     "hint": "A cart seen from above. Also sha, as in 電車.",
+     "card": "ja_kanji:58"
+    },
+    {
+     "id": "59",
+     "front": "電",
+     "reading": "den",
+     "meaning": "electricity",
+     "hint": "Rain 雨 over a lightning bolt.",
+     "card": "ja_kanji:59"
+    },
+    {
+     "id": "60",
+     "front": "駅",
+     "reading": "eki",
+     "meaning": "station",
+     "hint": "A horse on the left. The most useful place word in Japan.",
+     "card": "ja_kanji:60"
+    }
+   ],
+   "words": [
+    {
+     "text": "外国",
+     "reading": "gaikoku",
+     "meaning": "foreign country",
+     "say": "がいこく"
+    },
+    {
+     "text": "外国人",
+     "reading": "gaikokujin",
+     "meaning": "foreigner",
+     "say": "がいこくじん"
+    },
+    {
+     "text": "電車",
+     "reading": "densha",
+     "meaning": "train",
+     "say": "でんしゃ"
+    },
+    {
+     "text": "中国",
+     "reading": "chuugoku",
+     "meaning": "China",
+     "say": "ちゅうごく"
+    },
+    {
+     "text": "中国人",
+     "reading": "chuugokujin",
+     "meaning": "Chinese person",
+     "say": "ちゅうごくじん"
+    },
+    {
+     "text": "日本人",
+     "reading": "nihonjin",
+     "meaning": "Japanese person",
+     "say": "にほんじん"
+    }
+   ]
+  }
+ ]
+}

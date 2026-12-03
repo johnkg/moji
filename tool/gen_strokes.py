@@ -1,4 +1,4 @@
-"""Builds assets/strokes/ja_kana.json from KanjiVG SVG files.
+"""Builds assets/strokes/ja_kana.json (kana and the first kanji) from KanjiVG SVG files.
 
 KanjiVG (c) Ulrich Apel, CC BY-SA 3.0, http://kanjivg.tagaini.net
 Download the kana files (kanji/<5-hex-digit codepoint>.svg) into a folder, then:
@@ -67,7 +67,7 @@ def flatten(d):
 
 def main(folder):
     chars = []
-    for deck in ('ja_hiragana', 'ja_katakana', 'ja_hiragana_extra', 'ja_katakana_extra'):
+    for deck in ('ja_hiragana', 'ja_katakana', 'ja_hiragana_extra', 'ja_katakana_extra', 'ja_kanji'):
         with open(os.path.join(DECKS, deck + '.json'), encoding='utf-8') as f:
             # Combined sounds like きゃ are written as two characters; the long mark has no strokes worth teaching.
             chars += [c['front'] for c in json.load(f)['cards'] if len(c['front']) == 1 and c['front'] != 'ー']
