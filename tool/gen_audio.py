@@ -28,19 +28,20 @@ SKIP = {'ー', 'っ', 'ッ'}
 VOICE = {'ja': ('jf_alpha', 1.1, 1.0), 'zh': ('zm_yunxi', 1.0, 0.9)}   # voice, model speed, stretch
 
 def corpus():
-    """Unique (lang, text, reading) the app speaks."""
+    """Unique (lang, text, reading, say) the app speaks. `say` is an optional kana spelling of how a
+    voice should read the text (a lone kanji is ambiguous)."""
     seen, out = set(), []
-    def add(lang, text, reading):
+    def add(lang, text, reading, say=None):
         if (lang, text) in seen or not text.strip() or text in SKIP: return
-        seen.add((lang, text)); out.append((lang, text, reading))
+        seen.add((lang, text)); out.append((lang, text, reading, say))
     for f in sorted(glob.glob(os.path.join(ASSETS, 'decks', '*.json'))):
         d = json.load(open(f, encoding='utf-8'))
-        for c in d['cards']: add(d['lang'], c['front'], c['reading'])
+        for c in d['cards']: add(d['lang'], c['front'], c['reading'], c.get('say'))
     for f in sorted(glob.glob(os.path.join(ASSETS, 'lessons', '*.json'))):
         d = json.load(open(f, encoding='utf-8'))
         for u in d['units']:
-            for w in u.get('words', []): add(d['lang'], w['text'], w['reading'])
-            for i in u['items']: add(d['lang'], i['front'], i['reading'])
+            for w in u.get('words', []): add(d['lang'], w['text'], w['reading'], w.get('say'))
+            for i in u['items']: add(d['lang'], i['front'], i['reading'], i.get('say'))
     return out
 
 def clip_id(lang, text):
@@ -69,14 +70,19 @@ def main():
     manifest = {'ja': {}, 'zh': {}}
     failed, made, kept = [], 0, 0
     for lang in manifest: os.makedirs(os.path.join(OUT, lang), exist_ok=True)
-    for n, (lang, text, reading) in enumerate(items):
+    for n, (lang, text, reading, say) in enumerate(items):
         cid = clip_id(lang, text)
         path = os.path.join(OUT, lang, cid + '.mp3')
         if os.path.exists(path) and not args.force:
             manifest[lang][text] = cid; kept += 1; continue
         voice, speed, stretch = VOICE[lang]
         try:
-            ph = g.ja_phonemes(text) if lang == 'ja' else g.zh_phonemes(text, reading)
+            if lang == 'ja':
+                ph = g.ja_phonemes(say or text)
+            elif any('\u4e00' <= c <= '\u9fff' for c in text):
+                ph = g.zh_phonemes(text, reading)
+            else:
+                ph = g.pinyin_phonemes(text)   # a pinyin syllable shown as text, as in the pinyin course
             audio = tidy(k.create(ph, voice=voice, speed=speed, lang='ja', is_phonemes=True)[0])
             with tempfile.NamedTemporaryFile(suffix='.wav') as tmp:
                 sf.write(tmp.name, audio, SR)

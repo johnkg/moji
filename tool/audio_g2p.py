@@ -66,6 +66,14 @@ def zh_phonemes(text, reading, neutral='→'):
     # 'ɚ' (er) is heard as an English word by the model; 'ɑɻ' comes out as the Mandarin sound.
     return ' , '.join(out).replace(chr(815), '').replace('ɚ', 'ɑɻ')
 
+def pinyin_phonemes(text, neutral='→'):
+    """Phonemes for pinyin typed directly, such as 'bā' or 'nǐ hǎo', with no hanzi to check against."""
+    words = []
+    for token in re.sub(r'[,，.。?？!！]', ' ', text.lower()).split():
+        syllables = [_tone(s) for s in split_pinyin(token)]
+        words.append(''.join(_ZH.py2ipa(f'{b}{t}') + (neutral if t == 5 else '') for b, t in syllables))
+    return ' '.join(words).replace(chr(815), '').replace('ɚ', 'ɑɻ')
+
 def ja_phonemes(text):
     # misaki spells some u sounds with 'ɨ'; the plain Japanese u 'ɯ' was recognised more often (79 words: +3).
     # Spelling fixes, each kept only after it won on the words it touches (see tool/AUDIO_NOTES.md):

@@ -103,6 +103,17 @@ void main() {
   test('words only use characters taught so far', () {
     for (final course in courses.where((c) => !c.isSpeaking)) {
       final taught = <String>{};
+      // The kanji course writes its words with kana, so all the Japanese kana count as known.
+      if (course.id == 'ja_kanji_course') {
+        for (final other in courses.where((c) => c.lang == 'ja' && c.mode == CourseMode.reading)) {
+          if (other.id == course.id) continue;
+          for (final unit in other.units) {
+            for (final item in unit.items) {
+              taught.addAll(item.front.runes.map(String.fromCharCode));
+            }
+          }
+        }
+      }
       // Extras courses build on the basic characters of the same script.
       if (course.id.endsWith('_extra_course')) {
         final basic = courses.firstWhere((c) => c.id == course.id.replaceFirst('_extra', ''));
@@ -252,6 +263,43 @@ void main() {
       // in a course could make two options both right.
       final all = [for (final u in course.units) ...u.items.map((i) => i.meaning)];
       expect(all.toSet().length, all.length, reason: course.id);
+    }
+  });
+
+  test('the pinyin course groups confusable sounds and every syllable sounds different', () {
+    final course = courses.firstWhere((c) => c.id == 'zh_pinyin_course');
+    expect(course.mode, CourseMode.reading);
+    final ids = course.units.map((u) => u.id).toList();
+    expect(ids.first, 'py_bpmf');
+    expect(ids, containsAll(['py_dtnl', 'py_jqx', 'py_zhchshr', 'py_zcs', 'py_nasal']));
+    final items = [for (final u in course.units) ...u.items];
+    expect(items.length, greaterThanOrEqualTo(40));
+    expect(items.map((i) => i.front).toSet().length, items.length);
+    // The approximate English sound is what is quizzed, so no two may match.
+    expect(items.map((i) => i.reading).toSet().length, items.length);
+  });
+
+  test('the first-kanji course teaches 60 distinct kanji with words made from them', () {
+    final course = courses.firstWhere((c) => c.id == 'ja_kanji_course');
+    expect(course.mode, CourseMode.reading);
+    expect(course.units.length, 12);
+    final kanji = [for (final u in course.units) ...u.items.map((i) => i.front)];
+    expect(kanji.length, 60);
+    expect(kanji.toSet().length, 60);
+    final readings = [for (final u in course.units) ...u.items.map((i) => i.reading)];
+    expect(readings.toSet().length, readings.length, reason: 'two kanji share a quizzed reading');
+    expect([for (final u in course.units) ...u.words].length, greaterThanOrEqualTo(60));
+  });
+
+  test('everyday word courses cover numbers, days, months and more in both languages', () {
+    for (final lang in ['ja', 'zh']) {
+      final course = courses.firstWhere((c) => c.id == '${lang}_words_course');
+      expect(course.isSpeaking, isTrue);
+      expect(course.units.length, greaterThanOrEqualTo(15));
+      final ids = course.units.map((u) => u.id).toList();
+      expect(ids, containsAll(['numbers_1_5', 'days_1', 'months_1_4', 'colours', 'food', 'family']));
+      final items = [for (final u in course.units) ...u.items];
+      expect(items.length, greaterThanOrEqualTo(90));
     }
   });
 

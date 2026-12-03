@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:ui' show Offset;
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:moji/models/course.dart';
 import 'package:moji/services/course_loader.dart';
 import 'package:moji/writing/strokes.dart';
 
@@ -62,23 +63,28 @@ void main() {
     expect(partialPath(path, 1), path);
   });
 
-  test('every kana and Mandarin hanzi taught in a lesson has stroke data', () {
+  test('every character taught in a reading lesson has stroke data', () {
     for (final name in courseFiles) {
-      if (name.contains('speaking')) continue;
-      final source = File('assets/lessons/$name.json').readAsStringSync();
-      final course = parseCourse(source);
+      final course = parseCourse(File('assets/lessons/$name.json').readAsStringSync());
+      if (course.mode != CourseMode.reading) continue;
       for (final unit in course.units) {
         for (final item in unit.items) {
-          // Combined sounds (きゃ) and the long mark (ー) are not single glyphs.
-          if (item.front.runes.length != 1 || item.front == 'ー') continue;
-          expect(data.has(item.front), isTrue, reason: item.front);
+          // The long mark (ー) is a bar with no strokes worth teaching.
+          if (item.front == 'ー') continue;
+          // Combined sounds (きゃ) are written one character at a time.
+          for (final rune in item.front.runes) {
+            // Latin letters (the pinyin course) are not written with strokes.
+            if (rune < 0x3000) continue;
+            expect(data.has(String.fromCharCode(rune)), isTrue, reason: item.front);
+          }
         }
       }
     }
   });
 
   test('stroke data looks sane: each stroke has a start and end inside the grid', () {
-    expect(kana.chars.length, 140);
+    // 146 kana (basic, voiced, small, extras) and the 60 first kanji.
+    expect(kana.chars.length, 206);
     expect(hanzi.size, kana.size);
     for (final entry in data.chars.entries) {
       for (final stroke in entry.value) {

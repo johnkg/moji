@@ -1,4 +1,4 @@
-"""Builds assets/strokes/ja_kana.json from KanjiVG SVG files.
+"""Builds assets/strokes/ja_kana.json (kana and the first kanji) from KanjiVG SVG files.
 
 KanjiVG (c) Ulrich Apel, CC BY-SA 3.0, http://kanjivg.tagaini.net
 Download the kana files (kanji/<5-hex-digit codepoint>.svg) into a folder, then:
@@ -67,7 +67,7 @@ def flatten(d):
 
 def main(folder):
     chars = []
-    for deck in ('ja_hiragana', 'ja_katakana', 'ja_hiragana_extra', 'ja_katakana_extra'):
+    for deck in ('ja_hiragana', 'ja_katakana', 'ja_hiragana_extra', 'ja_katakana_extra', 'ja_kanji'):
         with open(os.path.join(DECKS, deck + '.json'), encoding='utf-8') as f:
             # Combined sounds like きゃ are written as two characters; the long mark has no strokes worth teaching.
             chars += [c['front'] for c in json.load(f)['cards'] if len(c['front']) == 1 and c['front'] != 'ー']
@@ -86,6 +86,10 @@ def main(folder):
         strokes.sort(key=lambda s: s[0])
         assert [n for n, _ in strokes] == list(range(1, len(strokes) + 1)), ch
         out[ch] = [pts for _, pts in strokes]
+    # KanjiVG has no small ゃゅょ ャュョ. Derive them from や ゆ よ ヤ ユ ヨ: scaled down and moved
+    # to the lower right of the box, where they are written. (A modification of KanjiVG data.)
+    for big, small in zip('やゆよヤユヨ', 'ゃゅょャュョ'):
+        out[small] = [[[round(0.6 * x + 44, 1), round(0.6 * y + 46, 1)] for x, y in stroke] for stroke in out[big]]
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, 'w', encoding='utf-8') as f:
         json.dump({'size': 109, 'chars': out}, f, ensure_ascii=False, separators=(',', ':'))

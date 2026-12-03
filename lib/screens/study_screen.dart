@@ -5,19 +5,30 @@ import '../models/deck.dart';
 import '../srs/scheduler.dart';
 import 'locales.dart';
 
-/// One review session: due cards, then a few new ones.
+/// One review session. For a [deck]: due cards, then a few new ones. For [mixedLang]: the
+/// cards that need the most work from every deck of that language.
 class StudyScreen extends StatefulWidget {
-  const StudyScreen({super.key, required this.app, required this.deck});
+  const StudyScreen({
+    super.key,
+    required this.app,
+    this.deck,
+    this.mixedLang,
+    this.practiceMore = false,
+  }) : assert(deck != null || mixedLang != null, 'give a deck or a language');
 
   final AppState app;
-  final Deck deck;
+  final Deck? deck;
+  final String? mixedLang;
+
+  /// Mixed review only: practise the weakest cards that are not due yet.
+  final bool practiceMore;
 
   @override
   State<StudyScreen> createState() => _StudyScreenState();
 }
 
 class _StudyScreenState extends State<StudyScreen> {
-  late final List<StudyCard> _queue;
+  late final List<ReviewCard> _queue;
   int _done = 0;
   bool _revealed = false;
   bool _currentIsNew = false;
@@ -26,23 +37,29 @@ class _StudyScreenState extends State<StudyScreen> {
   @override
   void initState() {
     super.initState();
-    _queue = widget.app.buildSession(widget.deck, DateTime.now());
+    final now = DateTime.now();
+    final deck = widget.deck;
+    _queue = deck != null
+        ? [for (final card in widget.app.buildSession(deck, now)) ReviewCard(deck, card)]
+        : widget.app.buildMixedSession(widget.mixedLang!, now, practiceMore: widget.practiceMore);
     _prepareCurrent();
   }
 
   /// New cards are shown with the answer, so there is something to learn.
   void _prepareCurrent() {
-    _currentIsNew = _queue.isNotEmpty && widget.app.isNew(widget.deck, _queue.first);
+    _currentIsNew =
+        _queue.isNotEmpty && widget.app.isNew(_queue.first.deck, _queue.first.card);
     _revealed = _currentIsNew;
   }
 
   Future<void> _speak() async {
     if (_queue.isEmpty) return;
     final messenger = ScaffoldMessenger.of(context);
-    final ok = await widget.app.speaker.speak(_queue.first.front, widget.deck.lang);
+    final item = _queue.first;
+    final ok = await widget.app.speaker.speak(item.card.front, item.deck.lang);
     if (!ok) {
       messenger.showSnackBar(
-        SnackBar(content: Text('No ${languageName(widget.deck.lang)} voice on this device.')),
+        SnackBar(content: Text('No ${languageName(item.deck.lang)} voice on this device.')),
       );
     }
   }
@@ -55,13 +72,13 @@ class _StudyScreenState extends State<StudyScreen> {
   Future<void> _grade(Grade grade) async {
     if (_saving || _queue.isEmpty) return;
     setState(() => _saving = true);
-    final card = _queue.first;
-    await widget.app.grade(widget.deck, card, grade, DateTime.now());
+    final item = _queue.first;
+    await widget.app.grade(item.deck, item.card, grade, DateTime.now());
     if (!mounted) return;
     setState(() {
       _queue.removeAt(0);
       if (grade == Grade.again) {
-        _queue.add(card);
+        _queue.add(item);
       } else {
         _done++;
       }
@@ -73,7 +90,9 @@ class _StudyScreenState extends State<StudyScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(widget.deck.title)),
+      appBar: AppBar(
+        title: Text(widget.deck != null ? widget.deck!.title : 'Mixed review: ${languageName(widget.mixedLang!)}'),
+      ),
       body: SafeArea(
         child: _queue.isEmpty ? _buildFinished(context) : _buildCard(context),
       ),
@@ -84,6 +103,10 @@ class _StudyScreenState extends State<StudyScreen> {
     final message = _done == 0
         ? 'Nothing due right now. Come back later.'
         : 'Session done. $_done cards reviewed.';
+    final mixed = widget.mixedLang != null;
+    final canPractice = mixed &&
+        !widget.practiceMore &&
+        widget.app.weakCards(widget.mixedLang!, DateTime.now()).isNotEmpty;
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(24),
@@ -96,6 +119,21 @@ class _StudyScreenState extends State<StudyScreen> {
               style: Theme.of(context).textTheme.titleMedium,
             ),
             const SizedBox(height: 16),
+            if (canPractice) ...[
+              OutlinedButton(
+                onPressed: () => Navigator.of(context).pushReplacement(
+                  MaterialPageRoute<void>(
+                    builder: (_) => StudyScreen(
+                      app: widget.app,
+                      mixedLang: widget.mixedLang,
+                      practiceMore: true,
+                    ),
+                  ),
+                ),
+                child: const Text('Practise the cards you forget most'),
+              ),
+              const SizedBox(height: 8),
+            ],
             FilledButton(
               onPressed: () => Navigator.of(context).pop(),
               child: const Text('Back'),
@@ -107,7 +145,8 @@ class _StudyScreenState extends State<StudyScreen> {
   }
 
   Widget _buildCard(BuildContext context) {
-    final card = _queue.first;
+    final item = _queue.first;
+    final card = item.card;
     final theme = Theme.of(context);
     final total = _done + _queue.length;
     return Padding(
@@ -120,6 +159,7 @@ class _StudyScreenState extends State<StudyScreen> {
             _currentIsNew ? 'New' : '${_queue.length} left',
             style: theme.textTheme.labelLarge,
           ),
+          if (widget.deck == null) Text(item.deck.title, style: theme.textTheme.bodySmall),
           Expanded(
             child: Center(
               child: SingleChildScrollView(
@@ -130,7 +170,7 @@ class _StudyScreenState extends State<StudyScreen> {
                       fit: BoxFit.scaleDown,
                       child: Text(
                         card.front,
-                        locale: scriptLocale(widget.deck.lang),
+                        locale: scriptLocale(item.deck.lang),
                         style: const TextStyle(fontSize: 96),
                       ),
                     ),

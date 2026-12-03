@@ -9,13 +9,17 @@ import '../models/course.dart';
 const List<String> courseFiles = [
   'ja_speaking_course',
   'ja_sentences_course',
+  'ja_words_course',
   'ja_hiragana_course',
   'ja_hiragana_extra_course',
   'ja_katakana_course',
   'ja_katakana_extra_course',
   'ja_reading_sentences_course',
+  'ja_kanji_course',
   'zh_speaking_course',
   'zh_sentences_course',
+  'zh_words_course',
+  'zh_pinyin_course',
   'zh_basics_course',
   'zh_reading_sentences_course',
 ];

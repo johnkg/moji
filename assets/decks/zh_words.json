@@ -1,0 +1,578 @@
+{
+ "id": "zh_words",
+ "lang": "zh",
+ "title": "Everyday words",
+ "description": "Numbers, days, months, colours, food, places and more.",
+ "cards": [
+  {
+   "id": "1",
+   "front": "一",
+   "reading": "yī",
+   "meaning": "one"
+  },
+  {
+   "id": "2",
+   "front": "二",
+   "reading": "èr",
+   "meaning": "two"
+  },
+  {
+   "id": "3",
+   "front": "三",
+   "reading": "sān",
+   "meaning": "three"
+  },
+  {
+   "id": "4",
+   "front": "四",
+   "reading": "sì",
+   "meaning": "four"
+  },
+  {
+   "id": "5",
+   "front": "五",
+   "reading": "wǔ",
+   "meaning": "five"
+  },
+  {
+   "id": "6",
+   "front": "六",
+   "reading": "liù",
+   "meaning": "six"
+  },
+  {
+   "id": "7",
+   "front": "七",
+   "reading": "qī",
+   "meaning": "seven"
+  },
+  {
+   "id": "8",
+   "front": "八",
+   "reading": "bā",
+   "meaning": "eight"
+  },
+  {
+   "id": "9",
+   "front": "九",
+   "reading": "jiǔ",
+   "meaning": "nine"
+  },
+  {
+   "id": "10",
+   "front": "十",
+   "reading": "shí",
+   "meaning": "ten"
+  },
+  {
+   "id": "11",
+   "front": "十一",
+   "reading": "shíyī",
+   "meaning": "eleven"
+  },
+  {
+   "id": "12",
+   "front": "二十",
+   "reading": "èrshí",
+   "meaning": "twenty"
+  },
+  {
+   "id": "13",
+   "front": "五十",
+   "reading": "wǔshí",
+   "meaning": "fifty"
+  },
+  {
+   "id": "14",
+   "front": "一百",
+   "reading": "yìbǎi",
+   "meaning": "one hundred"
+  },
+  {
+   "id": "15",
+   "front": "一千",
+   "reading": "yìqiān",
+   "meaning": "one thousand"
+  },
+  {
+   "id": "16",
+   "front": "一万",
+   "reading": "yíwàn",
+   "meaning": "ten thousand"
+  },
+  {
+   "id": "17",
+   "front": "星期一",
+   "reading": "xīngqīyī",
+   "meaning": "Monday"
+  },
+  {
+   "id": "18",
+   "front": "星期二",
+   "reading": "xīngqī'èr",
+   "meaning": "Tuesday"
+  },
+  {
+   "id": "19",
+   "front": "星期三",
+   "reading": "xīngqīsān",
+   "meaning": "Wednesday"
+  },
+  {
+   "id": "20",
+   "front": "星期四",
+   "reading": "xīngqīsì",
+   "meaning": "Thursday"
+  },
+  {
+   "id": "21",
+   "front": "星期五",
+   "reading": "xīngqīwǔ",
+   "meaning": "Friday"
+  },
+  {
+   "id": "22",
+   "front": "星期六",
+   "reading": "xīngqīliù",
+   "meaning": "Saturday"
+  },
+  {
+   "id": "23",
+   "front": "星期日",
+   "reading": "xīngqīrì",
+   "meaning": "Sunday"
+  },
+  {
+   "id": "24",
+   "front": "星期几",
+   "reading": "xīngqī jǐ",
+   "meaning": "what day of the week?"
+  },
+  {
+   "id": "25",
+   "front": "今天",
+   "reading": "jīntiān",
+   "meaning": "today"
+  },
+  {
+   "id": "26",
+   "front": "明天",
+   "reading": "míngtiān",
+   "meaning": "tomorrow"
+  },
+  {
+   "id": "27",
+   "front": "昨天",
+   "reading": "zuótiān",
+   "meaning": "yesterday"
+  },
+  {
+   "id": "28",
+   "front": "每天",
+   "reading": "měitiān",
+   "meaning": "every day"
+  },
+  {
+   "id": "29",
+   "front": "现在",
+   "reading": "xiànzài",
+   "meaning": "now"
+  },
+  {
+   "id": "30",
+   "front": "一月",
+   "reading": "yīyuè",
+   "meaning": "January"
+  },
+  {
+   "id": "31",
+   "front": "二月",
+   "reading": "èryuè",
+   "meaning": "February"
+  },
+  {
+   "id": "32",
+   "front": "三月",
+   "reading": "sānyuè",
+   "meaning": "March"
+  },
+  {
+   "id": "33",
+   "front": "四月",
+   "reading": "sìyuè",
+   "meaning": "April"
+  },
+  {
+   "id": "34",
+   "front": "五月",
+   "reading": "wǔyuè",
+   "meaning": "May"
+  },
+  {
+   "id": "35",
+   "front": "六月",
+   "reading": "liùyuè",
+   "meaning": "June"
+  },
+  {
+   "id": "36",
+   "front": "七月",
+   "reading": "qīyuè",
+   "meaning": "July"
+  },
+  {
+   "id": "37",
+   "front": "八月",
+   "reading": "bāyuè",
+   "meaning": "August"
+  },
+  {
+   "id": "38",
+   "front": "九月",
+   "reading": "jiǔyuè",
+   "meaning": "September"
+  },
+  {
+   "id": "39",
+   "front": "十月",
+   "reading": "shíyuè",
+   "meaning": "October"
+  },
+  {
+   "id": "40",
+   "front": "十一月",
+   "reading": "shíyīyuè",
+   "meaning": "November"
+  },
+  {
+   "id": "41",
+   "front": "十二月",
+   "reading": "shí'èryuè",
+   "meaning": "December"
+  },
+  {
+   "id": "42",
+   "front": "红色",
+   "reading": "hóngsè",
+   "meaning": "red"
+  },
+  {
+   "id": "43",
+   "front": "蓝色",
+   "reading": "lánsè",
+   "meaning": "blue"
+  },
+  {
+   "id": "44",
+   "front": "黄色",
+   "reading": "huángsè",
+   "meaning": "yellow"
+  },
+  {
+   "id": "45",
+   "front": "绿色",
+   "reading": "lǜsè",
+   "meaning": "green"
+  },
+  {
+   "id": "46",
+   "front": "白色",
+   "reading": "báisè",
+   "meaning": "white"
+  },
+  {
+   "id": "47",
+   "front": "黑色",
+   "reading": "hēisè",
+   "meaning": "black"
+  },
+  {
+   "id": "48",
+   "front": "米饭",
+   "reading": "mǐfàn",
+   "meaning": "cooked rice"
+  },
+  {
+   "id": "49",
+   "front": "面包",
+   "reading": "miànbāo",
+   "meaning": "bread"
+  },
+  {
+   "id": "50",
+   "front": "鸡蛋",
+   "reading": "jīdàn",
+   "meaning": "egg"
+  },
+  {
+   "id": "51",
+   "front": "鱼",
+   "reading": "yú",
+   "meaning": "fish"
+  },
+  {
+   "id": "52",
+   "front": "肉",
+   "reading": "ròu",
+   "meaning": "meat"
+  },
+  {
+   "id": "53",
+   "front": "蔬菜",
+   "reading": "shūcài",
+   "meaning": "vegetables"
+  },
+  {
+   "id": "54",
+   "front": "水",
+   "reading": "shuǐ",
+   "meaning": "water"
+  },
+  {
+   "id": "55",
+   "front": "茶",
+   "reading": "chá",
+   "meaning": "tea"
+  },
+  {
+   "id": "56",
+   "front": "咖啡",
+   "reading": "kāfēi",
+   "meaning": "coffee"
+  },
+  {
+   "id": "57",
+   "front": "牛奶",
+   "reading": "niúnǎi",
+   "meaning": "milk"
+  },
+  {
+   "id": "58",
+   "front": "啤酒",
+   "reading": "píjiǔ",
+   "meaning": "beer"
+  },
+  {
+   "id": "59",
+   "front": "苹果",
+   "reading": "píngguǒ",
+   "meaning": "apple"
+  },
+  {
+   "id": "60",
+   "front": "妈妈",
+   "reading": "māma",
+   "meaning": "mother"
+  },
+  {
+   "id": "61",
+   "front": "爸爸",
+   "reading": "bàba",
+   "meaning": "father"
+  },
+  {
+   "id": "62",
+   "front": "哥哥",
+   "reading": "gēge",
+   "meaning": "older brother"
+  },
+  {
+   "id": "63",
+   "front": "姐姐",
+   "reading": "jiějie",
+   "meaning": "older sister"
+  },
+  {
+   "id": "64",
+   "front": "弟弟",
+   "reading": "dìdi",
+   "meaning": "younger brother"
+  },
+  {
+   "id": "65",
+   "front": "妹妹",
+   "reading": "mèimei",
+   "meaning": "younger sister"
+  },
+  {
+   "id": "66",
+   "front": "车站",
+   "reading": "chēzhàn",
+   "meaning": "station"
+  },
+  {
+   "id": "67",
+   "front": "学校",
+   "reading": "xuéxiào",
+   "meaning": "school"
+  },
+  {
+   "id": "68",
+   "front": "医院",
+   "reading": "yīyuàn",
+   "meaning": "hospital"
+  },
+  {
+   "id": "69",
+   "front": "银行",
+   "reading": "yínháng",
+   "meaning": "bank"
+  },
+  {
+   "id": "70",
+   "front": "酒店",
+   "reading": "jiǔdiàn",
+   "meaning": "hotel"
+  },
+  {
+   "id": "71",
+   "front": "厕所",
+   "reading": "cèsuǒ",
+   "meaning": "toilet"
+  },
+  {
+   "id": "72",
+   "front": "商店",
+   "reading": "shāngdiàn",
+   "meaning": "shop"
+  },
+  {
+   "id": "73",
+   "front": "餐厅",
+   "reading": "cāntīng",
+   "meaning": "restaurant"
+  },
+  {
+   "id": "74",
+   "front": "机场",
+   "reading": "jīchǎng",
+   "meaning": "airport"
+  },
+  {
+   "id": "75",
+   "front": "公交站",
+   "reading": "gōngjiāozhàn",
+   "meaning": "bus stop"
+  },
+  {
+   "id": "76",
+   "front": "公园",
+   "reading": "gōngyuán",
+   "meaning": "park"
+  },
+  {
+   "id": "77",
+   "front": "邮局",
+   "reading": "yóujú",
+   "meaning": "post office"
+  },
+  {
+   "id": "78",
+   "front": "火车",
+   "reading": "huǒchē",
+   "meaning": "train"
+  },
+  {
+   "id": "79",
+   "front": "公交车",
+   "reading": "gōngjiāochē",
+   "meaning": "bus"
+  },
+  {
+   "id": "80",
+   "front": "出租车",
+   "reading": "chūzūchē",
+   "meaning": "taxi"
+  },
+  {
+   "id": "81",
+   "front": "飞机",
+   "reading": "fēijī",
+   "meaning": "airplane"
+  },
+  {
+   "id": "82",
+   "front": "自行车",
+   "reading": "zìxíngchē",
+   "meaning": "bicycle"
+  },
+  {
+   "id": "83",
+   "front": "汽车",
+   "reading": "qìchē",
+   "meaning": "car"
+  },
+  {
+   "id": "84",
+   "front": "钱",
+   "reading": "qián",
+   "meaning": "money"
+  },
+  {
+   "id": "85",
+   "front": "块",
+   "reading": "kuài",
+   "meaning": "yuan (kuài)"
+  },
+  {
+   "id": "86",
+   "front": "多少",
+   "reading": "duōshao",
+   "meaning": "how many?"
+  },
+  {
+   "id": "87",
+   "front": "贵",
+   "reading": "guì",
+   "meaning": "expensive"
+  },
+  {
+   "id": "88",
+   "front": "便宜",
+   "reading": "piányi",
+   "meaning": "cheap"
+  },
+  {
+   "id": "89",
+   "front": "请给我",
+   "reading": "qǐng gěi wǒ",
+   "meaning": "please give me"
+  },
+  {
+   "id": "90",
+   "front": "晴天",
+   "reading": "qíngtiān",
+   "meaning": "sunny"
+  },
+  {
+   "id": "91",
+   "front": "下雨",
+   "reading": "xiàyǔ",
+   "meaning": "to rain"
+  },
+  {
+   "id": "92",
+   "front": "下雪",
+   "reading": "xiàxuě",
+   "meaning": "to snow"
+  },
+  {
+   "id": "93",
+   "front": "阴天",
+   "reading": "yīntiān",
+   "meaning": "cloudy"
+  },
+  {
+   "id": "94",
+   "front": "热",
+   "reading": "rè",
+   "meaning": "hot"
+  },
+  {
+   "id": "95",
+   "front": "冷",
+   "reading": "lěng",
+   "meaning": "cold"
+  }
+ ]
+}
