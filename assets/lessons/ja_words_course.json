@@ -1,0 +1,961 @@
+{
+ "id": "ja_words_course",
+ "lang": "ja",
+ "mode": "speaking",
+ "title": "Speak: everyday words",
+ "description": "Topic words by theme: numbers, days, colours, food, places. Sound first.",
+ "units": [
+  {
+   "id": "numbers_1_5",
+   "title": "Numbers 1 to 5",
+   "intro": [
+    "Numbers come first. Learn them as sounds before worrying about how they are written.",
+    "Japanese keeps two sets of numbers. These are the everyday ones, used for counting and for prices."
+   ],
+   "items": [
+    {
+     "id": "1",
+     "front": "いち",
+     "reading": "ichi",
+     "meaning": "one",
+     "hint": "Say 'ee-chee', short and even.",
+     "card": "ja_words:1"
+    },
+    {
+     "id": "2",
+     "front": "に",
+     "reading": "ni",
+     "meaning": "two",
+     "hint": "Sounds like 'knee'.",
+     "card": "ja_words:2"
+    },
+    {
+     "id": "3",
+     "front": "さん",
+     "reading": "san",
+     "meaning": "three",
+     "hint": "Sounds like 'sahn', with a light n at the end.",
+     "card": "ja_words:3"
+    },
+    {
+     "id": "4",
+     "front": "よん",
+     "reading": "yon",
+     "meaning": "four",
+     "hint": "Also said し (shi), but よん is the usual word because し can sound like 'death'.",
+     "card": "ja_words:4"
+    },
+    {
+     "id": "5",
+     "front": "ご",
+     "reading": "go",
+     "meaning": "five",
+     "hint": "Sounds like the English 'go'.",
+     "card": "ja_words:5"
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "numbers_6_10",
+   "title": "Numbers 6 to 10",
+   "intro": [
+    "Five more and you can count to ten.",
+    "Seven and nine each have two readings. なな and きゅう are the safe, usual choices."
+   ],
+   "items": [
+    {
+     "id": "6",
+     "front": "ろく",
+     "reading": "roku",
+     "meaning": "six",
+     "hint": "The r is a quick tap of the tongue.",
+     "card": "ja_words:6"
+    },
+    {
+     "id": "7",
+     "front": "なな",
+     "reading": "nana",
+     "meaning": "seven",
+     "hint": "Also said しち (shichi). なな is clearer on the phone.",
+     "card": "ja_words:7"
+    },
+    {
+     "id": "8",
+     "front": "はち",
+     "reading": "hachi",
+     "meaning": "eight",
+     "hint": "Sounds like 'hah-chee'.",
+     "card": "ja_words:8"
+    },
+    {
+     "id": "9",
+     "front": "きゅう",
+     "reading": "kyuu",
+     "meaning": "nine",
+     "hint": "Also said く (ku). きゅう is a long 'kyoo'.",
+     "card": "ja_words:9"
+    },
+    {
+     "id": "10",
+     "front": "じゅう",
+     "reading": "juu",
+     "meaning": "ten",
+     "hint": "A long 'joo'.",
+     "card": "ja_words:10"
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "numbers_higher",
+   "title": "Counting higher",
+   "intro": [
+    "Bigger numbers are built from pieces: じゅういち is ten-one, which is eleven, and にじゅう is two-ten, which is twenty.",
+    "Then the round numbers: 100 and 1000 are single words, and 10,000 is its own unit, まん."
+   ],
+   "items": [
+    {
+     "id": "11",
+     "front": "じゅういち",
+     "reading": "juuichi",
+     "meaning": "eleven",
+     "hint": "Ten plus one: じゅう + いち.",
+     "card": "ja_words:11"
+    },
+    {
+     "id": "12",
+     "front": "にじゅう",
+     "reading": "nijuu",
+     "meaning": "twenty",
+     "hint": "Two tens: に + じゅう.",
+     "card": "ja_words:12"
+    },
+    {
+     "id": "13",
+     "front": "ごじゅう",
+     "reading": "gojuu",
+     "meaning": "fifty",
+     "hint": "Five tens.",
+     "card": "ja_words:13"
+    },
+    {
+     "id": "14",
+     "front": "ひゃく",
+     "reading": "hyaku",
+     "meaning": "one hundred",
+     "hint": "Starts with a quick 'hyah'.",
+     "card": "ja_words:14"
+    },
+    {
+     "id": "15",
+     "front": "せん",
+     "reading": "sen",
+     "meaning": "one thousand",
+     "hint": "Sounds like 'sen' in 'sentence'.",
+     "card": "ja_words:15"
+    },
+    {
+     "id": "16",
+     "front": "いちまん",
+     "reading": "ichiman",
+     "meaning": "ten thousand",
+     "hint": "Japanese counts in 10,000s: one man, not ten thousand.",
+     "card": "ja_words:16"
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "days_1",
+   "title": "Days of the week 1",
+   "intro": [
+    "Every day name ends in ようび (youbi), which means day of the week. Only the first part changes.",
+    "The first part comes from the sun, the moon, fire and water, so the days of the week are named after them."
+   ],
+   "items": [
+    {
+     "id": "17",
+     "front": "にちようび",
+     "reading": "nichiyoubi",
+     "meaning": "Sunday",
+     "hint": "Sun day. ようび is 'yoh-bee'.",
+     "card": "ja_words:17"
+    },
+    {
+     "id": "18",
+     "front": "げつようび",
+     "reading": "getsuyoubi",
+     "meaning": "Monday",
+     "hint": "Moon day. The つ is the 'ts' sound.",
+     "card": "ja_words:18"
+    },
+    {
+     "id": "19",
+     "front": "かようび",
+     "reading": "kayoubi",
+     "meaning": "Tuesday",
+     "hint": "Fire day.",
+     "card": "ja_words:19"
+    },
+    {
+     "id": "20",
+     "front": "すいようび",
+     "reading": "suiyoubi",
+     "meaning": "Wednesday",
+     "hint": "Water day.",
+     "card": "ja_words:20"
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "days_2",
+   "title": "Days of the week 2",
+   "intro": [
+    "Three more days, and the question word you need to ask which day it is."
+   ],
+   "items": [
+    {
+     "id": "21",
+     "front": "もくようび",
+     "reading": "mokuyoubi",
+     "meaning": "Thursday",
+     "hint": "Wood day.",
+     "card": "ja_words:21"
+    },
+    {
+     "id": "22",
+     "front": "きんようび",
+     "reading": "kinyoubi",
+     "meaning": "Friday",
+     "hint": "Gold or money day.",
+     "card": "ja_words:22"
+    },
+    {
+     "id": "23",
+     "front": "どようび",
+     "reading": "doyoubi",
+     "meaning": "Saturday",
+     "hint": "Earth day.",
+     "card": "ja_words:23"
+    },
+    {
+     "id": "24",
+     "front": "なんようび",
+     "reading": "nanyoubi",
+     "meaning": "what day of the week?",
+     "hint": "なん is what. Ask: きょうはなんようびですか.",
+     "card": "ja_words:24"
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "today_tomorrow",
+   "title": "Today and tomorrow",
+   "intro": [
+    "Time words you will use every day.",
+    "Many of these are used alone: あした on its own can already answer a question."
+   ],
+   "items": [
+    {
+     "id": "25",
+     "front": "きょう",
+     "reading": "kyou",
+     "meaning": "today",
+     "hint": "A long 'kyoh'.",
+     "card": "ja_words:25"
+    },
+    {
+     "id": "26",
+     "front": "あした",
+     "reading": "ashita",
+     "meaning": "tomorrow",
+     "hint": "Even beats: a-shi-ta.",
+     "card": "ja_words:26"
+    },
+    {
+     "id": "27",
+     "front": "きのう",
+     "reading": "kinou",
+     "meaning": "yesterday",
+     "hint": "'kee-noh', with a long o.",
+     "card": "ja_words:27"
+    },
+    {
+     "id": "28",
+     "front": "まいにち",
+     "reading": "mainichi",
+     "meaning": "every day",
+     "hint": "まい means every.",
+     "card": "ja_words:28"
+    },
+    {
+     "id": "29",
+     "front": "いま",
+     "reading": "ima",
+     "meaning": "now",
+     "hint": "Two short beats: i-ma.",
+     "card": "ja_words:29"
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "months_1_4",
+   "title": "Months 1 to 4",
+   "intro": [
+    "Months are simple: the number, then がつ (gatsu), which means month. いちがつ is one-month, January.",
+    "The only trap is April. It is しがつ, using し for four, not よん."
+   ],
+   "items": [
+    {
+     "id": "30",
+     "front": "いちがつ",
+     "reading": "ichigatsu",
+     "meaning": "January",
+     "hint": "One + month.",
+     "card": "ja_words:30"
+    },
+    {
+     "id": "31",
+     "front": "にがつ",
+     "reading": "nigatsu",
+     "meaning": "February",
+     "hint": "Two + month.",
+     "card": "ja_words:31"
+    },
+    {
+     "id": "32",
+     "front": "さんがつ",
+     "reading": "sangatsu",
+     "meaning": "March",
+     "hint": "Three + month.",
+     "card": "ja_words:32"
+    },
+    {
+     "id": "33",
+     "front": "しがつ",
+     "reading": "shigatsu",
+     "meaning": "April",
+     "hint": "Four is し here, never よん.",
+     "card": "ja_words:33"
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "months_5_8",
+   "title": "Months 5 to 8",
+   "intro": [
+    "Four more months. July uses しち for seven, not なな."
+   ],
+   "items": [
+    {
+     "id": "34",
+     "front": "ごがつ",
+     "reading": "gogatsu",
+     "meaning": "May",
+     "hint": "Five + month.",
+     "card": "ja_words:34"
+    },
+    {
+     "id": "35",
+     "front": "ろくがつ",
+     "reading": "rokugatsu",
+     "meaning": "June",
+     "hint": "Six + month.",
+     "card": "ja_words:35"
+    },
+    {
+     "id": "36",
+     "front": "しちがつ",
+     "reading": "shichigatsu",
+     "meaning": "July",
+     "hint": "Seven is しち here, not なな.",
+     "card": "ja_words:36"
+    },
+    {
+     "id": "37",
+     "front": "はちがつ",
+     "reading": "hachigatsu",
+     "meaning": "August",
+     "hint": "Eight + month.",
+     "card": "ja_words:37"
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "months_9_12",
+   "title": "Months 9 to 12",
+   "intro": [
+    "The last four months. September uses く for nine, not きゅう."
+   ],
+   "items": [
+    {
+     "id": "38",
+     "front": "くがつ",
+     "reading": "kugatsu",
+     "meaning": "September",
+     "hint": "Nine is く here, not きゅう.",
+     "card": "ja_words:38"
+    },
+    {
+     "id": "39",
+     "front": "じゅうがつ",
+     "reading": "juugatsu",
+     "meaning": "October",
+     "hint": "Ten + month.",
+     "card": "ja_words:39"
+    },
+    {
+     "id": "40",
+     "front": "じゅういちがつ",
+     "reading": "juuichigatsu",
+     "meaning": "November",
+     "hint": "Eleven + month.",
+     "card": "ja_words:40"
+    },
+    {
+     "id": "41",
+     "front": "じゅうにがつ",
+     "reading": "juunigatsu",
+     "meaning": "December",
+     "hint": "Twelve + month.",
+     "card": "ja_words:41"
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "colours",
+   "title": "Colours",
+   "intro": [
+    "Colour words are short and useful. Most can also be nouns, like あか (the colour red)."
+   ],
+   "items": [
+    {
+     "id": "42",
+     "front": "あか",
+     "reading": "aka",
+     "meaning": "red",
+     "hint": "Two short beats.",
+     "card": "ja_words:42"
+    },
+    {
+     "id": "43",
+     "front": "あお",
+     "reading": "ao",
+     "meaning": "blue",
+     "hint": "Also covers green things like traffic lights.",
+     "card": "ja_words:43"
+    },
+    {
+     "id": "44",
+     "front": "きいろ",
+     "reading": "kiiro",
+     "meaning": "yellow",
+     "hint": "The ii is held for two beats.",
+     "card": "ja_words:44"
+    },
+    {
+     "id": "45",
+     "front": "みどり",
+     "reading": "midori",
+     "meaning": "green",
+     "hint": "mi-do-ri.",
+     "card": "ja_words:45"
+    },
+    {
+     "id": "46",
+     "front": "しろ",
+     "reading": "shiro",
+     "meaning": "white",
+     "hint": "Sounds like 'shee-roh'.",
+     "card": "ja_words:46"
+    },
+    {
+     "id": "47",
+     "front": "くろ",
+     "reading": "kuro",
+     "meaning": "black",
+     "hint": "Sounds like 'koo-roh'.",
+     "card": "ja_words:47"
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "food",
+   "title": "Food",
+   "intro": [
+    "Everyday food words. ごはん means cooked rice and also a meal, so it can mean both 'rice' and 'dinner'.",
+    "パン is bread, borrowed from Portuguese, which is why it is written in katakana."
+   ],
+   "items": [
+    {
+     "id": "48",
+     "front": "ごはん",
+     "reading": "gohan",
+     "meaning": "cooked rice",
+     "hint": "Also means a meal in general.",
+     "card": "ja_words:48"
+    },
+    {
+     "id": "49",
+     "front": "パン",
+     "reading": "pan",
+     "meaning": "bread",
+     "hint": "A borrowed word, like the English 'pan' but short.",
+     "card": "ja_words:49"
+    },
+    {
+     "id": "50",
+     "front": "たまご",
+     "reading": "tamago",
+     "meaning": "egg",
+     "hint": "ta-ma-go.",
+     "card": "ja_words:50"
+    },
+    {
+     "id": "51",
+     "front": "さかな",
+     "reading": "sakana",
+     "meaning": "fish",
+     "hint": "sa-ka-na.",
+     "card": "ja_words:51"
+    },
+    {
+     "id": "52",
+     "front": "にく",
+     "reading": "niku",
+     "meaning": "meat",
+     "hint": "ni-ku, the u is almost silent.",
+     "card": "ja_words:52"
+    },
+    {
+     "id": "53",
+     "front": "やさい",
+     "reading": "yasai",
+     "meaning": "vegetables",
+     "hint": "ya-sa-i.",
+     "card": "ja_words:53"
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "drinks",
+   "title": "Drinks and fruit",
+   "intro": [
+    "Drinks you can order anywhere, and one fruit.",
+    "コーヒー and ビール are borrowed words, so they are in katakana and have long vowels."
+   ],
+   "items": [
+    {
+     "id": "54",
+     "front": "みず",
+     "reading": "mizu",
+     "meaning": "water",
+     "hint": "mi-zu. You will ask for it in every restaurant.",
+     "card": "ja_words:54"
+    },
+    {
+     "id": "55",
+     "front": "おちゃ",
+     "reading": "ocha",
+     "meaning": "tea",
+     "hint": "The お in front is polite.",
+     "card": "ja_words:55"
+    },
+    {
+     "id": "56",
+     "front": "コーヒー",
+     "reading": "koohii",
+     "meaning": "coffee",
+     "hint": "Both long vowels last two beats.",
+     "card": "ja_words:56"
+    },
+    {
+     "id": "57",
+     "front": "ぎゅうにゅう",
+     "reading": "gyuunyuu",
+     "meaning": "milk",
+     "hint": "Cow milk: 'gyoo-nyoo'.",
+     "card": "ja_words:57"
+    },
+    {
+     "id": "58",
+     "front": "ビール",
+     "reading": "biiru",
+     "meaning": "beer",
+     "hint": "One long ii.",
+     "card": "ja_words:58"
+    },
+    {
+     "id": "59",
+     "front": "りんご",
+     "reading": "ringo",
+     "meaning": "apple",
+     "hint": "rin-go.",
+     "card": "ja_words:59"
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "family",
+   "title": "Family",
+   "intro": [
+    "When you talk about someone else's family, add お and さん: おかあさん is your mother or someone else's.",
+    "For your own family, Japanese uses plain words like はは. We learn the polite set first, because you will use it most."
+   ],
+   "items": [
+    {
+     "id": "60",
+     "front": "おかあさん",
+     "reading": "okaasan",
+     "meaning": "mother",
+     "hint": "o-kaa-san, long aa.",
+     "card": "ja_words:60"
+    },
+    {
+     "id": "61",
+     "front": "おとうさん",
+     "reading": "otousan",
+     "meaning": "father",
+     "hint": "o-tou-san, long ou.",
+     "card": "ja_words:61"
+    },
+    {
+     "id": "62",
+     "front": "おにいさん",
+     "reading": "oniisan",
+     "meaning": "older brother",
+     "hint": "o-nii-san, long ii.",
+     "card": "ja_words:62"
+    },
+    {
+     "id": "63",
+     "front": "おねえさん",
+     "reading": "oneesan",
+     "meaning": "older sister",
+     "hint": "o-nee-san, long ee.",
+     "card": "ja_words:63"
+    },
+    {
+     "id": "64",
+     "front": "おとうと",
+     "reading": "otouto",
+     "meaning": "younger brother",
+     "hint": "o-tou-to.",
+     "card": "ja_words:64"
+    },
+    {
+     "id": "65",
+     "front": "いもうと",
+     "reading": "imouto",
+     "meaning": "younger sister",
+     "hint": "i-mou-to.",
+     "card": "ja_words:65"
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "places_1",
+   "title": "Places",
+   "intro": [
+    "Places you will look for early on.",
+    "ホテル and トイレ are borrowed words, so they are written in katakana."
+   ],
+   "items": [
+    {
+     "id": "66",
+     "front": "えき",
+     "reading": "eki",
+     "meaning": "station",
+     "hint": "The most useful place word in Japan.",
+     "card": "ja_words:66"
+    },
+    {
+     "id": "67",
+     "front": "がっこう",
+     "reading": "gakkou",
+     "meaning": "school",
+     "hint": "The small っ is a held beat: gak-kou.",
+     "card": "ja_words:67"
+    },
+    {
+     "id": "68",
+     "front": "びょういん",
+     "reading": "byouin",
+     "meaning": "hospital",
+     "hint": "A long 'byoh' then in.",
+     "card": "ja_words:68"
+    },
+    {
+     "id": "69",
+     "front": "ぎんこう",
+     "reading": "ginkou",
+     "meaning": "bank",
+     "hint": "gin-kou.",
+     "card": "ja_words:69"
+    },
+    {
+     "id": "70",
+     "front": "ホテル",
+     "reading": "hoteru",
+     "meaning": "hotel",
+     "hint": "ho-te-ru.",
+     "card": "ja_words:70"
+    },
+    {
+     "id": "71",
+     "front": "トイレ",
+     "reading": "toire",
+     "meaning": "toilet",
+     "hint": "to-i-re.",
+     "card": "ja_words:71"
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "places_2",
+   "title": "Shops and travel",
+   "intro": [
+    "More places for getting around a town."
+   ],
+   "items": [
+    {
+     "id": "72",
+     "front": "みせ",
+     "reading": "mise",
+     "meaning": "shop",
+     "hint": "mi-se.",
+     "card": "ja_words:72"
+    },
+    {
+     "id": "73",
+     "front": "レストラン",
+     "reading": "resutoran",
+     "meaning": "restaurant",
+     "hint": "re-su-to-ran.",
+     "card": "ja_words:73"
+    },
+    {
+     "id": "74",
+     "front": "くうこう",
+     "reading": "kuukou",
+     "meaning": "airport",
+     "hint": "kuu-kou, two long vowels.",
+     "card": "ja_words:74"
+    },
+    {
+     "id": "75",
+     "front": "バスてい",
+     "reading": "basutei",
+     "meaning": "bus stop",
+     "hint": "Bus plus stop: バス + てい.",
+     "card": "ja_words:75"
+    },
+    {
+     "id": "76",
+     "front": "こうえん",
+     "reading": "kouen",
+     "meaning": "park",
+     "hint": "kou-en.",
+     "card": "ja_words:76"
+    },
+    {
+     "id": "77",
+     "front": "ゆうびんきょく",
+     "reading": "yuubinkyoku",
+     "meaning": "post office",
+     "hint": "yuu-bin-kyo-ku.",
+     "card": "ja_words:77"
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "transport",
+   "title": "Getting around",
+   "intro": [
+    "Ways to travel.",
+    "Add に のります (ni norimasu) to ride one: でんしゃにのります, I ride the train."
+   ],
+   "items": [
+    {
+     "id": "78",
+     "front": "でんしゃ",
+     "reading": "densha",
+     "meaning": "train",
+     "hint": "den-sha.",
+     "card": "ja_words:78"
+    },
+    {
+     "id": "79",
+     "front": "バス",
+     "reading": "basu",
+     "meaning": "bus",
+     "hint": "ba-su.",
+     "card": "ja_words:79"
+    },
+    {
+     "id": "80",
+     "front": "タクシー",
+     "reading": "takushii",
+     "meaning": "taxi",
+     "hint": "ta-ku-shii, long ii.",
+     "card": "ja_words:80"
+    },
+    {
+     "id": "81",
+     "front": "ひこうき",
+     "reading": "hikouki",
+     "meaning": "airplane",
+     "hint": "hi-kou-ki.",
+     "card": "ja_words:81"
+    },
+    {
+     "id": "82",
+     "front": "じてんしゃ",
+     "reading": "jitensha",
+     "meaning": "bicycle",
+     "hint": "ji-ten-sha.",
+     "card": "ja_words:82"
+    },
+    {
+     "id": "83",
+     "front": "くるま",
+     "reading": "kuruma",
+     "meaning": "car",
+     "hint": "ku-ru-ma.",
+     "card": "ja_words:83"
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "shopping",
+   "title": "Shopping",
+   "intro": [
+    "Words for buying things.",
+    "The price word えん (en) comes after the number: ひゃくえん is 100 yen."
+   ],
+   "items": [
+    {
+     "id": "84",
+     "front": "おかね",
+     "reading": "okane",
+     "meaning": "money",
+     "hint": "o-ka-ne.",
+     "card": "ja_words:84"
+    },
+    {
+     "id": "85",
+     "front": "えん",
+     "reading": "en",
+     "meaning": "yen",
+     "hint": "The Japanese currency, said 'en'.",
+     "card": "ja_words:85"
+    },
+    {
+     "id": "86",
+     "front": "いくつ",
+     "reading": "ikutsu",
+     "meaning": "how many?",
+     "hint": "Ask it when you point at things to count.",
+     "card": "ja_words:86"
+    },
+    {
+     "id": "87",
+     "front": "たかい",
+     "reading": "takai",
+     "meaning": "expensive",
+     "hint": "ta-ka-i. Also means tall or high.",
+     "card": "ja_words:87"
+    },
+    {
+     "id": "88",
+     "front": "やすい",
+     "reading": "yasui",
+     "meaning": "cheap",
+     "hint": "ya-su-i.",
+     "card": "ja_words:88"
+    },
+    {
+     "id": "89",
+     "front": "ください",
+     "reading": "kudasai",
+     "meaning": "please give me",
+     "hint": "Put it after what you want: これをください.",
+     "card": "ja_words:89"
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "weather",
+   "title": "Weather",
+   "intro": [
+    "Talk about the weather with these. い-adjectives like あつい (hot) and さむい (cold) go before です."
+   ],
+   "items": [
+    {
+     "id": "90",
+     "front": "はれ",
+     "reading": "hare",
+     "meaning": "sunny",
+     "hint": "ha-re.",
+     "card": "ja_words:90"
+    },
+    {
+     "id": "91",
+     "front": "あめ",
+     "reading": "ame",
+     "meaning": "rain",
+     "hint": "a-me. あめ also means candy: only the pitch differs.",
+     "card": "ja_words:91"
+    },
+    {
+     "id": "92",
+     "front": "ゆき",
+     "reading": "yuki",
+     "meaning": "snow",
+     "hint": "yu-ki.",
+     "card": "ja_words:92"
+    },
+    {
+     "id": "93",
+     "front": "くもり",
+     "reading": "kumori",
+     "meaning": "cloudy",
+     "hint": "ku-mo-ri.",
+     "card": "ja_words:93"
+    },
+    {
+     "id": "94",
+     "front": "あつい",
+     "reading": "atsui",
+     "meaning": "hot",
+     "hint": "a-tsu-i.",
+     "card": "ja_words:94"
+    },
+    {
+     "id": "95",
+     "front": "さむい",
+     "reading": "samui",
+     "meaning": "cold",
+     "hint": "sa-mu-i.",
+     "card": "ja_words:95"
+    }
+   ],
+   "words": []
+  }
+ ]
+}

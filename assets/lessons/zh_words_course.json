@@ -1,0 +1,952 @@
+{
+ "id": "zh_words_course",
+ "lang": "zh",
+ "mode": "speaking",
+ "title": "Speak: everyday words",
+ "description": "Topic words by theme: numbers, days, colours, food, places. Sound first.",
+ "units": [
+  {
+   "id": "numbers_1_5",
+   "title": "Numbers 1 to 5",
+   "intro": [
+    "Numbers come first. Say them out loud and listen for the tones."
+   ],
+   "items": [
+    {
+     "id": "1",
+     "front": "一",
+     "reading": "yī",
+     "meaning": "one",
+     "hint": "Say 'ee', high and flat.",
+     "card": "zh_words:1"
+    },
+    {
+     "id": "2",
+     "front": "二",
+     "reading": "èr",
+     "meaning": "two",
+     "hint": "Close to 'are', with a sharp fall.",
+     "card": "zh_words:2"
+    },
+    {
+     "id": "3",
+     "front": "三",
+     "reading": "sān",
+     "meaning": "three",
+     "hint": "Close to 'sahn', high and flat.",
+     "card": "zh_words:3"
+    },
+    {
+     "id": "4",
+     "front": "四",
+     "reading": "sì",
+     "meaning": "four",
+     "hint": "A buzzing 's' with a sharp fall.",
+     "card": "zh_words:4"
+    },
+    {
+     "id": "5",
+     "front": "五",
+     "reading": "wǔ",
+     "meaning": "five",
+     "hint": "Close to 'woo', dipping.",
+     "card": "zh_words:5"
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "numbers_6_10",
+   "title": "Numbers 6 to 10",
+   "intro": [
+    "Five more and you can count to ten."
+   ],
+   "items": [
+    {
+     "id": "6",
+     "front": "六",
+     "reading": "liù",
+     "meaning": "six",
+     "hint": "Close to 'lyoh', with a sharp fall.",
+     "card": "zh_words:6"
+    },
+    {
+     "id": "7",
+     "front": "七",
+     "reading": "qī",
+     "meaning": "seven",
+     "hint": "Close to 'chee', high and flat.",
+     "card": "zh_words:7"
+    },
+    {
+     "id": "8",
+     "front": "八",
+     "reading": "bā",
+     "meaning": "eight",
+     "hint": "Close to 'bah', high and flat.",
+     "card": "zh_words:8"
+    },
+    {
+     "id": "9",
+     "front": "九",
+     "reading": "jiǔ",
+     "meaning": "nine",
+     "hint": "Close to 'jyoh', dipping.",
+     "card": "zh_words:9"
+    },
+    {
+     "id": "10",
+     "front": "十",
+     "reading": "shí",
+     "meaning": "ten",
+     "hint": "Close to 'shr', rising.",
+     "card": "zh_words:10"
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "numbers_higher",
+   "title": "Counting higher",
+   "intro": [
+    "Bigger numbers are built from pieces: 十一 is ten-one, eleven, and 二十 is two-ten, twenty.",
+    "For 100, 1,000 and 10,000, say one first: 一百, 一千, 一万. 一 changes its tone: before a falling tone it rises (yí), before the others it falls (yì)."
+   ],
+   "items": [
+    {
+     "id": "11",
+     "front": "十一",
+     "reading": "shíyī",
+     "meaning": "eleven",
+     "hint": "Ten plus one.",
+     "card": "zh_words:11"
+    },
+    {
+     "id": "12",
+     "front": "二十",
+     "reading": "èrshí",
+     "meaning": "twenty",
+     "hint": "Two tens.",
+     "card": "zh_words:12"
+    },
+    {
+     "id": "13",
+     "front": "五十",
+     "reading": "wǔshí",
+     "meaning": "fifty",
+     "hint": "Five tens.",
+     "card": "zh_words:13"
+    },
+    {
+     "id": "14",
+     "front": "一百",
+     "reading": "yìbǎi",
+     "meaning": "one hundred",
+     "hint": "一 is said yì here.",
+     "card": "zh_words:14"
+    },
+    {
+     "id": "15",
+     "front": "一千",
+     "reading": "yìqiān",
+     "meaning": "one thousand",
+     "hint": "一 is said yì here.",
+     "card": "zh_words:15"
+    },
+    {
+     "id": "16",
+     "front": "一万",
+     "reading": "yíwàn",
+     "meaning": "ten thousand",
+     "hint": "一 is said yí before a falling tone. 万 is ten thousand.",
+     "card": "zh_words:16"
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "days_1",
+   "title": "Days of the week 1",
+   "intro": [
+    "Days of the week are 星期 (xīngqī, week) plus a number. Monday is week-one, 星期一.",
+    "Only Sunday breaks the pattern: it is 星期日, or 星期天 in speech."
+   ],
+   "items": [
+    {
+     "id": "17",
+     "front": "星期一",
+     "reading": "xīngqīyī",
+     "meaning": "Monday",
+     "hint": "Week one.",
+     "card": "zh_words:17"
+    },
+    {
+     "id": "18",
+     "front": "星期二",
+     "reading": "xīngqī'èr",
+     "meaning": "Tuesday",
+     "hint": "Week two. The ' marks the break before èr.",
+     "card": "zh_words:18"
+    },
+    {
+     "id": "19",
+     "front": "星期三",
+     "reading": "xīngqīsān",
+     "meaning": "Wednesday",
+     "hint": "Week three.",
+     "card": "zh_words:19"
+    },
+    {
+     "id": "20",
+     "front": "星期四",
+     "reading": "xīngqīsì",
+     "meaning": "Thursday",
+     "hint": "Week four.",
+     "card": "zh_words:20"
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "days_2",
+   "title": "Days of the week 2",
+   "intro": [
+    "Two more weekdays, Sunday, and the question that asks which day it is."
+   ],
+   "items": [
+    {
+     "id": "21",
+     "front": "星期五",
+     "reading": "xīngqīwǔ",
+     "meaning": "Friday",
+     "hint": "Week five.",
+     "card": "zh_words:21"
+    },
+    {
+     "id": "22",
+     "front": "星期六",
+     "reading": "xīngqīliù",
+     "meaning": "Saturday",
+     "hint": "Week six.",
+     "card": "zh_words:22"
+    },
+    {
+     "id": "23",
+     "front": "星期日",
+     "reading": "xīngqīrì",
+     "meaning": "Sunday",
+     "hint": "日 is sun or day. In speech you hear 星期天 too.",
+     "card": "zh_words:23"
+    },
+    {
+     "id": "24",
+     "front": "星期几",
+     "reading": "xīngqī jǐ",
+     "meaning": "what day of the week?",
+     "hint": "几 asks 'which number'. Ask: 今天星期几?",
+     "card": "zh_words:24"
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "today_tomorrow",
+   "title": "Today and tomorrow",
+   "intro": [
+    "Time words you will use every day. Say them first in a sentence: 今天我去学校."
+   ],
+   "items": [
+    {
+     "id": "25",
+     "front": "今天",
+     "reading": "jīntiān",
+     "meaning": "today",
+     "hint": "Both syllables are high and flat.",
+     "card": "zh_words:25"
+    },
+    {
+     "id": "26",
+     "front": "明天",
+     "reading": "míngtiān",
+     "meaning": "tomorrow",
+     "hint": "Rising, then high and flat.",
+     "card": "zh_words:26"
+    },
+    {
+     "id": "27",
+     "front": "昨天",
+     "reading": "zuótiān",
+     "meaning": "yesterday",
+     "hint": "Rising, then high and flat.",
+     "card": "zh_words:27"
+    },
+    {
+     "id": "28",
+     "front": "每天",
+     "reading": "měitiān",
+     "meaning": "every day",
+     "hint": "每 is every.",
+     "card": "zh_words:28"
+    },
+    {
+     "id": "29",
+     "front": "现在",
+     "reading": "xiànzài",
+     "meaning": "now",
+     "hint": "Two falling tones in a row.",
+     "card": "zh_words:29"
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "months_1_4",
+   "title": "Months 1 to 4",
+   "intro": [
+    "Months are the easiest of all: the number, then 月 (yuè), month. 一月 is month one, January."
+   ],
+   "items": [
+    {
+     "id": "30",
+     "front": "一月",
+     "reading": "yīyuè",
+     "meaning": "January",
+     "hint": "One + month.",
+     "card": "zh_words:30"
+    },
+    {
+     "id": "31",
+     "front": "二月",
+     "reading": "èryuè",
+     "meaning": "February",
+     "hint": "Two + month.",
+     "card": "zh_words:31"
+    },
+    {
+     "id": "32",
+     "front": "三月",
+     "reading": "sānyuè",
+     "meaning": "March",
+     "hint": "Three + month.",
+     "card": "zh_words:32"
+    },
+    {
+     "id": "33",
+     "front": "四月",
+     "reading": "sìyuè",
+     "meaning": "April",
+     "hint": "Four + month.",
+     "card": "zh_words:33"
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "months_5_8",
+   "title": "Months 5 to 8",
+   "intro": [
+    "Four more months, built the same way."
+   ],
+   "items": [
+    {
+     "id": "34",
+     "front": "五月",
+     "reading": "wǔyuè",
+     "meaning": "May",
+     "hint": "Five + month.",
+     "card": "zh_words:34"
+    },
+    {
+     "id": "35",
+     "front": "六月",
+     "reading": "liùyuè",
+     "meaning": "June",
+     "hint": "Six + month.",
+     "card": "zh_words:35"
+    },
+    {
+     "id": "36",
+     "front": "七月",
+     "reading": "qīyuè",
+     "meaning": "July",
+     "hint": "Seven + month.",
+     "card": "zh_words:36"
+    },
+    {
+     "id": "37",
+     "front": "八月",
+     "reading": "bāyuè",
+     "meaning": "August",
+     "hint": "Eight + month.",
+     "card": "zh_words:37"
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "months_9_12",
+   "title": "Months 9 to 12",
+   "intro": [
+    "The last four months. Ten, eleven and twelve are built from 十."
+   ],
+   "items": [
+    {
+     "id": "38",
+     "front": "九月",
+     "reading": "jiǔyuè",
+     "meaning": "September",
+     "hint": "Nine + month.",
+     "card": "zh_words:38"
+    },
+    {
+     "id": "39",
+     "front": "十月",
+     "reading": "shíyuè",
+     "meaning": "October",
+     "hint": "Ten + month.",
+     "card": "zh_words:39"
+    },
+    {
+     "id": "40",
+     "front": "十一月",
+     "reading": "shíyīyuè",
+     "meaning": "November",
+     "hint": "Eleven + month.",
+     "card": "zh_words:40"
+    },
+    {
+     "id": "41",
+     "front": "十二月",
+     "reading": "shí'èryuè",
+     "meaning": "December",
+     "hint": "Twelve + month. The ' marks the break before èr.",
+     "card": "zh_words:41"
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "colours",
+   "title": "Colours",
+   "intro": [
+    "Colour words usually end in 色 (sè), which means colour: 红色 is red-colour."
+   ],
+   "items": [
+    {
+     "id": "42",
+     "front": "红色",
+     "reading": "hóngsè",
+     "meaning": "red",
+     "hint": "A lucky colour in China.",
+     "card": "zh_words:42"
+    },
+    {
+     "id": "43",
+     "front": "蓝色",
+     "reading": "lánsè",
+     "meaning": "blue",
+     "hint": "蓝 is blue.",
+     "card": "zh_words:43"
+    },
+    {
+     "id": "44",
+     "front": "黄色",
+     "reading": "huángsè",
+     "meaning": "yellow",
+     "hint": "黄 is yellow.",
+     "card": "zh_words:44"
+    },
+    {
+     "id": "45",
+     "front": "绿色",
+     "reading": "lǜsè",
+     "meaning": "green",
+     "hint": "ü sounds like saying 'ee' with rounded lips.",
+     "card": "zh_words:45"
+    },
+    {
+     "id": "46",
+     "front": "白色",
+     "reading": "báisè",
+     "meaning": "white",
+     "hint": "白 is white, and 白天 is daytime.",
+     "card": "zh_words:46"
+    },
+    {
+     "id": "47",
+     "front": "黑色",
+     "reading": "hēisè",
+     "meaning": "black",
+     "hint": "黑 is black.",
+     "card": "zh_words:47"
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "food",
+   "title": "Food",
+   "intro": [
+    "Everyday food words. 米饭 is cooked rice, the heart of many meals."
+   ],
+   "items": [
+    {
+     "id": "48",
+     "front": "米饭",
+     "reading": "mǐfàn",
+     "meaning": "cooked rice",
+     "hint": "Rice grains plus meal.",
+     "card": "zh_words:48"
+    },
+    {
+     "id": "49",
+     "front": "面包",
+     "reading": "miànbāo",
+     "meaning": "bread",
+     "hint": "Wheat flour plus a wrapped parcel.",
+     "card": "zh_words:49"
+    },
+    {
+     "id": "50",
+     "front": "鸡蛋",
+     "reading": "jīdàn",
+     "meaning": "egg",
+     "hint": "Chicken egg.",
+     "card": "zh_words:50"
+    },
+    {
+     "id": "51",
+     "front": "鱼",
+     "reading": "yú",
+     "meaning": "fish",
+     "hint": "Rising tone.",
+     "card": "zh_words:51"
+    },
+    {
+     "id": "52",
+     "front": "肉",
+     "reading": "ròu",
+     "meaning": "meat",
+     "hint": "Starts with a buzzing r, falling.",
+     "card": "zh_words:52"
+    },
+    {
+     "id": "53",
+     "front": "蔬菜",
+     "reading": "shūcài",
+     "meaning": "vegetables",
+     "hint": "Greens you can eat.",
+     "card": "zh_words:53"
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "drinks",
+   "title": "Drinks and fruit",
+   "intro": [
+    "Drinks you can order anywhere, and one fruit.",
+    "咖啡 (kāfēi) and 啤酒 (píjiǔ) are drinks the world shares: 咖啡 sounds like 'coffee'."
+   ],
+   "items": [
+    {
+     "id": "54",
+     "front": "水",
+     "reading": "shuǐ",
+     "meaning": "water",
+     "hint": "Close to 'shway', dipping.",
+     "card": "zh_words:54"
+    },
+    {
+     "id": "55",
+     "front": "茶",
+     "reading": "chá",
+     "meaning": "tea",
+     "hint": "Close to 'chah', rising. The English word 'cha' comes from it.",
+     "card": "zh_words:55"
+    },
+    {
+     "id": "56",
+     "front": "咖啡",
+     "reading": "kāfēi",
+     "meaning": "coffee",
+     "hint": "Both high and flat, like 'kah-fay'.",
+     "card": "zh_words:56"
+    },
+    {
+     "id": "57",
+     "front": "牛奶",
+     "reading": "niúnǎi",
+     "meaning": "milk",
+     "hint": "Cow milk.",
+     "card": "zh_words:57"
+    },
+    {
+     "id": "58",
+     "front": "啤酒",
+     "reading": "píjiǔ",
+     "meaning": "beer",
+     "hint": "Rising, then dipping.",
+     "card": "zh_words:58"
+    },
+    {
+     "id": "59",
+     "front": "苹果",
+     "reading": "píngguǒ",
+     "meaning": "apple",
+     "hint": "Rising, then dipping.",
+     "card": "zh_words:59"
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "family",
+   "title": "Family",
+   "intro": [
+    "Family words are doubled for close relatives: 妈妈, 爸爸, 哥哥. The second syllable is light and short."
+   ],
+   "items": [
+    {
+     "id": "60",
+     "front": "妈妈",
+     "reading": "māma",
+     "meaning": "mother",
+     "hint": "High and flat, then light.",
+     "card": "zh_words:60"
+    },
+    {
+     "id": "61",
+     "front": "爸爸",
+     "reading": "bàba",
+     "meaning": "father",
+     "hint": "Falling, then light.",
+     "card": "zh_words:61"
+    },
+    {
+     "id": "62",
+     "front": "哥哥",
+     "reading": "gēge",
+     "meaning": "older brother",
+     "hint": "High and flat, then light.",
+     "card": "zh_words:62"
+    },
+    {
+     "id": "63",
+     "front": "姐姐",
+     "reading": "jiějie",
+     "meaning": "older sister",
+     "hint": "Dipping, then light.",
+     "card": "zh_words:63"
+    },
+    {
+     "id": "64",
+     "front": "弟弟",
+     "reading": "dìdi",
+     "meaning": "younger brother",
+     "hint": "Falling, then light.",
+     "card": "zh_words:64"
+    },
+    {
+     "id": "65",
+     "front": "妹妹",
+     "reading": "mèimei",
+     "meaning": "younger sister",
+     "hint": "Falling, then light.",
+     "card": "zh_words:65"
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "places_1",
+   "title": "Places",
+   "intro": [
+    "Places you will look for early on."
+   ],
+   "items": [
+    {
+     "id": "66",
+     "front": "车站",
+     "reading": "chēzhàn",
+     "meaning": "station",
+     "hint": "Car plus stand: a place where vehicles stop.",
+     "card": "zh_words:66"
+    },
+    {
+     "id": "67",
+     "front": "学校",
+     "reading": "xuéxiào",
+     "meaning": "school",
+     "hint": "Study plus school.",
+     "card": "zh_words:67"
+    },
+    {
+     "id": "68",
+     "front": "医院",
+     "reading": "yīyuàn",
+     "meaning": "hospital",
+     "hint": "Doctor plus place.",
+     "card": "zh_words:68"
+    },
+    {
+     "id": "69",
+     "front": "银行",
+     "reading": "yínháng",
+     "meaning": "bank",
+     "hint": "Silver plus row: a bank.",
+     "card": "zh_words:69"
+    },
+    {
+     "id": "70",
+     "front": "酒店",
+     "reading": "jiǔdiàn",
+     "meaning": "hotel",
+     "hint": "Literally a liquor shop, but now the word for hotel.",
+     "card": "zh_words:70"
+    },
+    {
+     "id": "71",
+     "front": "厕所",
+     "reading": "cèsuǒ",
+     "meaning": "toilet",
+     "hint": "A useful word to know on day one.",
+     "card": "zh_words:71"
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "places_2",
+   "title": "Shops and travel",
+   "intro": [
+    "More places for getting around a town. 站 (zhàn) is a stop or station."
+   ],
+   "items": [
+    {
+     "id": "72",
+     "front": "商店",
+     "reading": "shāngdiàn",
+     "meaning": "shop",
+     "hint": "Trade plus shop.",
+     "card": "zh_words:72"
+    },
+    {
+     "id": "73",
+     "front": "餐厅",
+     "reading": "cāntīng",
+     "meaning": "restaurant",
+     "hint": "Meal plus hall.",
+     "card": "zh_words:73"
+    },
+    {
+     "id": "74",
+     "front": "机场",
+     "reading": "jīchǎng",
+     "meaning": "airport",
+     "hint": "Machine plus field.",
+     "card": "zh_words:74"
+    },
+    {
+     "id": "75",
+     "front": "公交站",
+     "reading": "gōngjiāozhàn",
+     "meaning": "bus stop",
+     "hint": "Public transport plus stop.",
+     "card": "zh_words:75"
+    },
+    {
+     "id": "76",
+     "front": "公园",
+     "reading": "gōngyuán",
+     "meaning": "park",
+     "hint": "Public plus garden.",
+     "card": "zh_words:76"
+    },
+    {
+     "id": "77",
+     "front": "邮局",
+     "reading": "yóujú",
+     "meaning": "post office",
+     "hint": "Post plus office.",
+     "card": "zh_words:77"
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "transport",
+   "title": "Getting around",
+   "intro": [
+    "Ways to travel. Many end in 车 (chē), which means vehicle."
+   ],
+   "items": [
+    {
+     "id": "78",
+     "front": "火车",
+     "reading": "huǒchē",
+     "meaning": "train",
+     "hint": "Fire vehicle: a steam train.",
+     "card": "zh_words:78"
+    },
+    {
+     "id": "79",
+     "front": "公交车",
+     "reading": "gōngjiāochē",
+     "meaning": "bus",
+     "hint": "Public transport vehicle.",
+     "card": "zh_words:79"
+    },
+    {
+     "id": "80",
+     "front": "出租车",
+     "reading": "chūzūchē",
+     "meaning": "taxi",
+     "hint": "Vehicle for rent.",
+     "card": "zh_words:80"
+    },
+    {
+     "id": "81",
+     "front": "飞机",
+     "reading": "fēijī",
+     "meaning": "airplane",
+     "hint": "Flying machine.",
+     "card": "zh_words:81"
+    },
+    {
+     "id": "82",
+     "front": "自行车",
+     "reading": "zìxíngchē",
+     "meaning": "bicycle",
+     "hint": "Self-moving vehicle.",
+     "card": "zh_words:82"
+    },
+    {
+     "id": "83",
+     "front": "汽车",
+     "reading": "qìchē",
+     "meaning": "car",
+     "hint": "Steam vehicle.",
+     "card": "zh_words:83"
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "shopping",
+   "title": "Shopping",
+   "intro": [
+    "Words for buying things. In speech, prices use 块 (kuài) for yuan: 十块 is ten yuan."
+   ],
+   "items": [
+    {
+     "id": "84",
+     "front": "钱",
+     "reading": "qián",
+     "meaning": "money",
+     "hint": "Rising tone.",
+     "card": "zh_words:84"
+    },
+    {
+     "id": "85",
+     "front": "块",
+     "reading": "kuài",
+     "meaning": "yuan (kuài)",
+     "hint": "The spoken word for the yuan, the Chinese currency.",
+     "card": "zh_words:85"
+    },
+    {
+     "id": "86",
+     "front": "多少",
+     "reading": "duōshao",
+     "meaning": "how many?",
+     "hint": "Ask it when you point at things to count.",
+     "card": "zh_words:86"
+    },
+    {
+     "id": "87",
+     "front": "贵",
+     "reading": "guì",
+     "meaning": "expensive",
+     "hint": "Close to 'gway', with a sharp fall.",
+     "card": "zh_words:87"
+    },
+    {
+     "id": "88",
+     "front": "便宜",
+     "reading": "piányi",
+     "meaning": "cheap",
+     "hint": "Rising, then light.",
+     "card": "zh_words:88"
+    },
+    {
+     "id": "89",
+     "front": "请给我",
+     "reading": "qǐng gěi wǒ",
+     "meaning": "please give me",
+     "hint": "Put it before what you want: 请给我水.",
+     "card": "zh_words:89"
+    }
+   ],
+   "words": []
+  },
+  {
+   "id": "weather",
+   "title": "Weather",
+   "intro": [
+    "Talk about the weather. 下 (xià) means to fall, so 下雨 is 'rain falls', and 下雪 is 'snow falls'."
+   ],
+   "items": [
+    {
+     "id": "90",
+     "front": "晴天",
+     "reading": "qíngtiān",
+     "meaning": "sunny",
+     "hint": "Clear sky.",
+     "card": "zh_words:90"
+    },
+    {
+     "id": "91",
+     "front": "下雨",
+     "reading": "xiàyǔ",
+     "meaning": "to rain",
+     "hint": "Rain falls.",
+     "card": "zh_words:91"
+    },
+    {
+     "id": "92",
+     "front": "下雪",
+     "reading": "xiàxuě",
+     "meaning": "to snow",
+     "hint": "Snow falls.",
+     "card": "zh_words:92"
+    },
+    {
+     "id": "93",
+     "front": "阴天",
+     "reading": "yīntiān",
+     "meaning": "cloudy",
+     "hint": "Overcast sky.",
+     "card": "zh_words:93"
+    },
+    {
+     "id": "94",
+     "front": "热",
+     "reading": "rè",
+     "meaning": "hot",
+     "hint": "A buzzing r, falling.",
+     "card": "zh_words:94"
+    },
+    {
+     "id": "95",
+     "front": "冷",
+     "reading": "lěng",
+     "meaning": "cold",
+     "hint": "Close to 'lung', dipping.",
+     "card": "zh_words:95"
+    }
+   ],
+   "words": []
+  }
+ ]
+}

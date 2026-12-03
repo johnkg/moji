@@ -1,0 +1,578 @@
+{
+ "id": "ja_words",
+ "lang": "ja",
+ "title": "Everyday words",
+ "description": "Numbers, days, months, colours, food, places and more.",
+ "cards": [
+  {
+   "id": "1",
+   "front": "いち",
+   "reading": "ichi",
+   "meaning": "one"
+  },
+  {
+   "id": "2",
+   "front": "に",
+   "reading": "ni",
+   "meaning": "two"
+  },
+  {
+   "id": "3",
+   "front": "さん",
+   "reading": "san",
+   "meaning": "three"
+  },
+  {
+   "id": "4",
+   "front": "よん",
+   "reading": "yon",
+   "meaning": "four"
+  },
+  {
+   "id": "5",
+   "front": "ご",
+   "reading": "go",
+   "meaning": "five"
+  },
+  {
+   "id": "6",
+   "front": "ろく",
+   "reading": "roku",
+   "meaning": "six"
+  },
+  {
+   "id": "7",
+   "front": "なな",
+   "reading": "nana",
+   "meaning": "seven"
+  },
+  {
+   "id": "8",
+   "front": "はち",
+   "reading": "hachi",
+   "meaning": "eight"
+  },
+  {
+   "id": "9",
+   "front": "きゅう",
+   "reading": "kyuu",
+   "meaning": "nine"
+  },
+  {
+   "id": "10",
+   "front": "じゅう",
+   "reading": "juu",
+   "meaning": "ten"
+  },
+  {
+   "id": "11",
+   "front": "じゅういち",
+   "reading": "juuichi",
+   "meaning": "eleven"
+  },
+  {
+   "id": "12",
+   "front": "にじゅう",
+   "reading": "nijuu",
+   "meaning": "twenty"
+  },
+  {
+   "id": "13",
+   "front": "ごじゅう",
+   "reading": "gojuu",
+   "meaning": "fifty"
+  },
+  {
+   "id": "14",
+   "front": "ひゃく",
+   "reading": "hyaku",
+   "meaning": "one hundred"
+  },
+  {
+   "id": "15",
+   "front": "せん",
+   "reading": "sen",
+   "meaning": "one thousand"
+  },
+  {
+   "id": "16",
+   "front": "いちまん",
+   "reading": "ichiman",
+   "meaning": "ten thousand"
+  },
+  {
+   "id": "17",
+   "front": "にちようび",
+   "reading": "nichiyoubi",
+   "meaning": "Sunday"
+  },
+  {
+   "id": "18",
+   "front": "げつようび",
+   "reading": "getsuyoubi",
+   "meaning": "Monday"
+  },
+  {
+   "id": "19",
+   "front": "かようび",
+   "reading": "kayoubi",
+   "meaning": "Tuesday"
+  },
+  {
+   "id": "20",
+   "front": "すいようび",
+   "reading": "suiyoubi",
+   "meaning": "Wednesday"
+  },
+  {
+   "id": "21",
+   "front": "もくようび",
+   "reading": "mokuyoubi",
+   "meaning": "Thursday"
+  },
+  {
+   "id": "22",
+   "front": "きんようび",
+   "reading": "kinyoubi",
+   "meaning": "Friday"
+  },
+  {
+   "id": "23",
+   "front": "どようび",
+   "reading": "doyoubi",
+   "meaning": "Saturday"
+  },
+  {
+   "id": "24",
+   "front": "なんようび",
+   "reading": "nanyoubi",
+   "meaning": "what day of the week?"
+  },
+  {
+   "id": "25",
+   "front": "きょう",
+   "reading": "kyou",
+   "meaning": "today"
+  },
+  {
+   "id": "26",
+   "front": "あした",
+   "reading": "ashita",
+   "meaning": "tomorrow"
+  },
+  {
+   "id": "27",
+   "front": "きのう",
+   "reading": "kinou",
+   "meaning": "yesterday"
+  },
+  {
+   "id": "28",
+   "front": "まいにち",
+   "reading": "mainichi",
+   "meaning": "every day"
+  },
+  {
+   "id": "29",
+   "front": "いま",
+   "reading": "ima",
+   "meaning": "now"
+  },
+  {
+   "id": "30",
+   "front": "いちがつ",
+   "reading": "ichigatsu",
+   "meaning": "January"
+  },
+  {
+   "id": "31",
+   "front": "にがつ",
+   "reading": "nigatsu",
+   "meaning": "February"
+  },
+  {
+   "id": "32",
+   "front": "さんがつ",
+   "reading": "sangatsu",
+   "meaning": "March"
+  },
+  {
+   "id": "33",
+   "front": "しがつ",
+   "reading": "shigatsu",
+   "meaning": "April"
+  },
+  {
+   "id": "34",
+   "front": "ごがつ",
+   "reading": "gogatsu",
+   "meaning": "May"
+  },
+  {
+   "id": "35",
+   "front": "ろくがつ",
+   "reading": "rokugatsu",
+   "meaning": "June"
+  },
+  {
+   "id": "36",
+   "front": "しちがつ",
+   "reading": "shichigatsu",
+   "meaning": "July"
+  },
+  {
+   "id": "37",
+   "front": "はちがつ",
+   "reading": "hachigatsu",
+   "meaning": "August"
+  },
+  {
+   "id": "38",
+   "front": "くがつ",
+   "reading": "kugatsu",
+   "meaning": "September"
+  },
+  {
+   "id": "39",
+   "front": "じゅうがつ",
+   "reading": "juugatsu",
+   "meaning": "October"
+  },
+  {
+   "id": "40",
+   "front": "じゅういちがつ",
+   "reading": "juuichigatsu",
+   "meaning": "November"
+  },
+  {
+   "id": "41",
+   "front": "じゅうにがつ",
+   "reading": "juunigatsu",
+   "meaning": "December"
+  },
+  {
+   "id": "42",
+   "front": "あか",
+   "reading": "aka",
+   "meaning": "red"
+  },
+  {
+   "id": "43",
+   "front": "あお",
+   "reading": "ao",
+   "meaning": "blue"
+  },
+  {
+   "id": "44",
+   "front": "きいろ",
+   "reading": "kiiro",
+   "meaning": "yellow"
+  },
+  {
+   "id": "45",
+   "front": "みどり",
+   "reading": "midori",
+   "meaning": "green"
+  },
+  {
+   "id": "46",
+   "front": "しろ",
+   "reading": "shiro",
+   "meaning": "white"
+  },
+  {
+   "id": "47",
+   "front": "くろ",
+   "reading": "kuro",
+   "meaning": "black"
+  },
+  {
+   "id": "48",
+   "front": "ごはん",
+   "reading": "gohan",
+   "meaning": "cooked rice"
+  },
+  {
+   "id": "49",
+   "front": "パン",
+   "reading": "pan",
+   "meaning": "bread"
+  },
+  {
+   "id": "50",
+   "front": "たまご",
+   "reading": "tamago",
+   "meaning": "egg"
+  },
+  {
+   "id": "51",
+   "front": "さかな",
+   "reading": "sakana",
+   "meaning": "fish"
+  },
+  {
+   "id": "52",
+   "front": "にく",
+   "reading": "niku",
+   "meaning": "meat"
+  },
+  {
+   "id": "53",
+   "front": "やさい",
+   "reading": "yasai",
+   "meaning": "vegetables"
+  },
+  {
+   "id": "54",
+   "front": "みず",
+   "reading": "mizu",
+   "meaning": "water"
+  },
+  {
+   "id": "55",
+   "front": "おちゃ",
+   "reading": "ocha",
+   "meaning": "tea"
+  },
+  {
+   "id": "56",
+   "front": "コーヒー",
+   "reading": "koohii",
+   "meaning": "coffee"
+  },
+  {
+   "id": "57",
+   "front": "ぎゅうにゅう",
+   "reading": "gyuunyuu",
+   "meaning": "milk"
+  },
+  {
+   "id": "58",
+   "front": "ビール",
+   "reading": "biiru",
+   "meaning": "beer"
+  },
+  {
+   "id": "59",
+   "front": "りんご",
+   "reading": "ringo",
+   "meaning": "apple"
+  },
+  {
+   "id": "60",
+   "front": "おかあさん",
+   "reading": "okaasan",
+   "meaning": "mother"
+  },
+  {
+   "id": "61",
+   "front": "おとうさん",
+   "reading": "otousan",
+   "meaning": "father"
+  },
+  {
+   "id": "62",
+   "front": "おにいさん",
+   "reading": "oniisan",
+   "meaning": "older brother"
+  },
+  {
+   "id": "63",
+   "front": "おねえさん",
+   "reading": "oneesan",
+   "meaning": "older sister"
+  },
+  {
+   "id": "64",
+   "front": "おとうと",
+   "reading": "otouto",
+   "meaning": "younger brother"
+  },
+  {
+   "id": "65",
+   "front": "いもうと",
+   "reading": "imouto",
+   "meaning": "younger sister"
+  },
+  {
+   "id": "66",
+   "front": "えき",
+   "reading": "eki",
+   "meaning": "station"
+  },
+  {
+   "id": "67",
+   "front": "がっこう",
+   "reading": "gakkou",
+   "meaning": "school"
+  },
+  {
+   "id": "68",
+   "front": "びょういん",
+   "reading": "byouin",
+   "meaning": "hospital"
+  },
+  {
+   "id": "69",
+   "front": "ぎんこう",
+   "reading": "ginkou",
+   "meaning": "bank"
+  },
+  {
+   "id": "70",
+   "front": "ホテル",
+   "reading": "hoteru",
+   "meaning": "hotel"
+  },
+  {
+   "id": "71",
+   "front": "トイレ",
+   "reading": "toire",
+   "meaning": "toilet"
+  },
+  {
+   "id": "72",
+   "front": "みせ",
+   "reading": "mise",
+   "meaning": "shop"
+  },
+  {
+   "id": "73",
+   "front": "レストラン",
+   "reading": "resutoran",
+   "meaning": "restaurant"
+  },
+  {
+   "id": "74",
+   "front": "くうこう",
+   "reading": "kuukou",
+   "meaning": "airport"
+  },
+  {
+   "id": "75",
+   "front": "バスてい",
+   "reading": "basutei",
+   "meaning": "bus stop"
+  },
+  {
+   "id": "76",
+   "front": "こうえん",
+   "reading": "kouen",
+   "meaning": "park"
+  },
+  {
+   "id": "77",
+   "front": "ゆうびんきょく",
+   "reading": "yuubinkyoku",
+   "meaning": "post office"
+  },
+  {
+   "id": "78",
+   "front": "でんしゃ",
+   "reading": "densha",
+   "meaning": "train"
+  },
+  {
+   "id": "79",
+   "front": "バス",
+   "reading": "basu",
+   "meaning": "bus"
+  },
+  {
+   "id": "80",
+   "front": "タクシー",
+   "reading": "takushii",
+   "meaning": "taxi"
+  },
+  {
+   "id": "81",
+   "front": "ひこうき",
+   "reading": "hikouki",
+   "meaning": "airplane"
+  },
+  {
+   "id": "82",
+   "front": "じてんしゃ",
+   "reading": "jitensha",
+   "meaning": "bicycle"
+  },
+  {
+   "id": "83",
+   "front": "くるま",
+   "reading": "kuruma",
+   "meaning": "car"
+  },
+  {
+   "id": "84",
+   "front": "おかね",
+   "reading": "okane",
+   "meaning": "money"
+  },
+  {
+   "id": "85",
+   "front": "えん",
+   "reading": "en",
+   "meaning": "yen"
+  },
+  {
+   "id": "86",
+   "front": "いくつ",
+   "reading": "ikutsu",
+   "meaning": "how many?"
+  },
+  {
+   "id": "87",
+   "front": "たかい",
+   "reading": "takai",
+   "meaning": "expensive"
+  },
+  {
+   "id": "88",
+   "front": "やすい",
+   "reading": "yasui",
+   "meaning": "cheap"
+  },
+  {
+   "id": "89",
+   "front": "ください",
+   "reading": "kudasai",
+   "meaning": "please give me"
+  },
+  {
+   "id": "90",
+   "front": "はれ",
+   "reading": "hare",
+   "meaning": "sunny"
+  },
+  {
+   "id": "91",
+   "front": "あめ",
+   "reading": "ame",
+   "meaning": "rain"
+  },
+  {
+   "id": "92",
+   "front": "ゆき",
+   "reading": "yuki",
+   "meaning": "snow"
+  },
+  {
+   "id": "93",
+   "front": "くもり",
+   "reading": "kumori",
+   "meaning": "cloudy"
+  },
+  {
+   "id": "94",
+   "front": "あつい",
+   "reading": "atsui",
+   "meaning": "hot"
+  },
+  {
+   "id": "95",
+   "front": "さむい",
+   "reading": "samui",
+   "meaning": "cold"
+  }
+ ]
+}

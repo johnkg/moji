@@ -255,6 +255,18 @@ void main() {
     }
   });
 
+  test('everyday word courses cover numbers, days, months and more in both languages', () {
+    for (final lang in ['ja', 'zh']) {
+      final course = courses.firstWhere((c) => c.id == '${lang}_words_course');
+      expect(course.isSpeaking, isTrue);
+      expect(course.units.length, greaterThanOrEqualTo(15));
+      final ids = course.units.map((u) => u.id).toList();
+      expect(ids, containsAll(['numbers_1_5', 'days_1', 'months_1_4', 'colours', 'food', 'family']));
+      final items = [for (final u in course.units) ...u.items];
+      expect(items.length, greaterThanOrEqualTo(90));
+    }
+  });
+
   test('the Mandarin reading course teaches about a hundred distinct hanzi', () {
     final course = courses.firstWhere((c) => c.id == 'zh_basics_course');
     expect(course.units.length, greaterThanOrEqualTo(18));

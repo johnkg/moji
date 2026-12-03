@@ -12,11 +12,13 @@ const List<String> deckFiles = [
   'ja_katakana_extra',
   'ja_phrases',
   'ja_sentences',
+  'ja_words',
   'ja_read_sentences',
   'zh_tones',
   'zh_hanzi',
   'zh_phrases',
   'zh_sentences',
+  'zh_words',
   'zh_read_sentences',
 ];
 

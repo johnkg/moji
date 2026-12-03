@@ -656,8 +656,25 @@ def sentence_reading_course(lang, units, deck, title):
 ja_read_sentences = sentence_reading_course("ja", RS.JA, "ja_read_sentences", "Read: sentences")
 zh_read_sentences = sentence_reading_course("zh", RS.ZH, "zh_read_sentences", "Read: sentences")
 
+
+import topic_words as TW
+
+def word_course(lang, units, deck, title):
+    hints = {}
+    for cid, text, reading, meaning, hint, uid in TW.flat(units):
+        hints.setdefault(uid, []).append((cid, hint))
+    return {"id": f"{lang}_words_course", "lang": lang, "mode": "speaking", "title": title,
+            "description": "Topic words by theme: numbers, days, colours, food, places. Sound first.",
+            "units": [unit(uid, utitle, intro, items(deck, hints[uid])) for uid, utitle, intro, _ in units]}
+
+ja_words = word_course("ja", TW.JA, "ja_words", "Speak: everyday words")
+zh_words = word_course("zh", TW.ZH, "zh_words", "Speak: everyday words")
+for c in (ja_words, zh_words):
+    ms = [i["meaning"] for u in c["units"] for i in u["items"]]
+    assert len(ms) == len(set(ms)), "duplicate meanings in " + c["id"]
+
 os.makedirs(OUT, exist_ok=True)
-for course in (ja_speaking, ja_sentences, hiragana, hiragana_extra, katakana, katakana_extra, ja_read_sentences, zh_speaking, zh_sentences, mandarin, zh_read_sentences):
+for course in (ja_speaking, ja_sentences, ja_words, hiragana, hiragana_extra, katakana, katakana_extra, ja_read_sentences, zh_speaking, zh_sentences, zh_words, mandarin, zh_read_sentences):
     for u in course["units"]:
         ids = [i["id"] for i in u["items"]]
         assert len(ids) == len(set(ids)), u["id"]
