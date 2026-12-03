@@ -83,7 +83,8 @@ void main() {
   });
 
   test('stroke data looks sane: each stroke has a start and end inside the grid', () {
-    expect(kana.chars.length, 146);
+    // 146 kana (basic, voiced, small, extras) and the 60 first kanji.
+    expect(kana.chars.length, 206);
     expect(hanzi.size, kana.size);
     for (final entry in data.chars.entries) {
       for (final stroke in entry.value) {
