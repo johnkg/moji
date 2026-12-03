@@ -1,0 +1,272 @@
+{
+ "id": "zh_pinyin",
+ "lang": "zh",
+ "title": "Pinyin sounds",
+ "description": "Initials and finals you hear and pick.",
+ "cards": [
+  {
+   "id": "1",
+   "front": "bā",
+   "reading": "bah (p as in spin)",
+   "meaning": "b: no puff of air"
+  },
+  {
+   "id": "2",
+   "front": "pā",
+   "reading": "pah (p with a puff)",
+   "meaning": "p: a strong puff of air"
+  },
+  {
+   "id": "3",
+   "front": "mā",
+   "reading": "mah",
+   "meaning": "m: as in English"
+  },
+  {
+   "id": "4",
+   "front": "fā",
+   "reading": "fah",
+   "meaning": "f: as in English"
+  },
+  {
+   "id": "5",
+   "front": "dā",
+   "reading": "dah (t as in star)",
+   "meaning": "d: no puff of air"
+  },
+  {
+   "id": "6",
+   "front": "tā",
+   "reading": "tah (t with a puff)",
+   "meaning": "t: a strong puff of air"
+  },
+  {
+   "id": "7",
+   "front": "nā",
+   "reading": "nah",
+   "meaning": "n: as in English"
+  },
+  {
+   "id": "8",
+   "front": "lā",
+   "reading": "lah",
+   "meaning": "l: as in English"
+  },
+  {
+   "id": "9",
+   "front": "gā",
+   "reading": "gah (k as in sky)",
+   "meaning": "g: no puff of air"
+  },
+  {
+   "id": "10",
+   "front": "kā",
+   "reading": "kah (k with a puff)",
+   "meaning": "k: a strong puff of air"
+  },
+  {
+   "id": "11",
+   "front": "hā",
+   "reading": "hah (rough, from the throat)",
+   "meaning": "h: rougher than English"
+  },
+  {
+   "id": "12",
+   "front": "jī",
+   "reading": "jee (soft j)",
+   "meaning": "j: a soft, unpuffed 'j'"
+  },
+  {
+   "id": "13",
+   "front": "qī",
+   "reading": "chee (soft ch)",
+   "meaning": "q: a soft 'ch' with a puff"
+  },
+  {
+   "id": "14",
+   "front": "xī",
+   "reading": "shee (soft sh)",
+   "meaning": "x: a soft 'sh'"
+  },
+  {
+   "id": "15",
+   "front": "zhī",
+   "reading": "jr (curl the tongue back)",
+   "meaning": "zh: curled tongue, no puff"
+  },
+  {
+   "id": "16",
+   "front": "chī",
+   "reading": "chr (curled tongue, puff)",
+   "meaning": "ch: curled tongue, puff"
+  },
+  {
+   "id": "17",
+   "front": "shī",
+   "reading": "shr (curled tongue)",
+   "meaning": "sh: curled tongue"
+  },
+  {
+   "id": "18",
+   "front": "rì",
+   "reading": "r (buzzing, curled tongue)",
+   "meaning": "r: a buzzing, curled-tongue sound"
+  },
+  {
+   "id": "19",
+   "front": "zī",
+   "reading": "dz (ds in kids)",
+   "meaning": "z: unpuffed 'ds'"
+  },
+  {
+   "id": "20",
+   "front": "cī",
+   "reading": "ts (ts in cats)",
+   "meaning": "c: a puffed 'ts'"
+  },
+  {
+   "id": "21",
+   "front": "sī",
+   "reading": "sz (buzzing s)",
+   "meaning": "s: an English s"
+  },
+  {
+   "id": "22",
+   "front": "ā",
+   "reading": "ah",
+   "meaning": "a: 'ah'"
+  },
+  {
+   "id": "23",
+   "front": "ō",
+   "reading": "aw (round lips)",
+   "meaning": "o: 'aw', with rounded lips"
+  },
+  {
+   "id": "24",
+   "front": "ē",
+   "reading": "uh (from the throat)",
+   "meaning": "e: 'uh', from the throat"
+  },
+  {
+   "id": "25",
+   "front": "yī",
+   "reading": "ee",
+   "meaning": "i: 'ee'"
+  },
+  {
+   "id": "26",
+   "front": "wū",
+   "reading": "oo",
+   "meaning": "u: 'oo'"
+  },
+  {
+   "id": "27",
+   "front": "yū",
+   "reading": "ü (ee with round lips)",
+   "meaning": "ü: 'ee' with round lips"
+  },
+  {
+   "id": "28",
+   "front": "mǎi",
+   "reading": "my (dipping)",
+   "meaning": "ai: like 'eye'"
+  },
+  {
+   "id": "29",
+   "front": "méi",
+   "reading": "may (rising)",
+   "meaning": "ei: like 'ay' in 'day'"
+  },
+  {
+   "id": "30",
+   "front": "máo",
+   "reading": "mow (rising)",
+   "meaning": "ao: like 'ow' in 'cow'"
+  },
+  {
+   "id": "31",
+   "front": "dōu",
+   "reading": "doh-u (high and flat)",
+   "meaning": "ou: 'oh' with a glide"
+  },
+  {
+   "id": "32",
+   "front": "fàn",
+   "reading": "fahn (falling)",
+   "meaning": "an: 'ahn'"
+  },
+  {
+   "id": "33",
+   "front": "hěn",
+   "reading": "hun (dipping)",
+   "meaning": "en: 'un'"
+  },
+  {
+   "id": "34",
+   "front": "cháng",
+   "reading": "chahng (rising)",
+   "meaning": "ang: 'ahng'"
+  },
+  {
+   "id": "35",
+   "front": "péng",
+   "reading": "pung (rising)",
+   "meaning": "eng: 'ung'"
+  },
+  {
+   "id": "36",
+   "front": "tiān",
+   "reading": "tyen (high and flat)",
+   "meaning": "ian: 'yen'"
+  },
+  {
+   "id": "37",
+   "front": "yuán",
+   "reading": "ywen (rising)",
+   "meaning": "üan: 'ü' + 'en'"
+  },
+  {
+   "id": "38",
+   "front": "xīng",
+   "reading": "sheeng (high and flat)",
+   "meaning": "ing: 'eeng'"
+  },
+  {
+   "id": "39",
+   "front": "liù",
+   "reading": "lyoh (falling)",
+   "meaning": "iu: 'yoh'"
+  },
+  {
+   "id": "40",
+   "front": "lǜ",
+   "reading": "lew (round lips, dipping)",
+   "meaning": "ü after l: written with dots"
+  },
+  {
+   "id": "41",
+   "front": "nǚ",
+   "reading": "nyew (round lips)",
+   "meaning": "ü after n: written with dots"
+  },
+  {
+   "id": "42",
+   "front": "qù",
+   "reading": "chyew (round lips)",
+   "meaning": "u after q is ü"
+  },
+  {
+   "id": "43",
+   "front": "xué",
+   "reading": "shweh (round lips)",
+   "meaning": "u after x is ü"
+  },
+  {
+   "id": "44",
+   "front": "yuè",
+   "reading": "yweh (round lips)",
+   "meaning": "u after y is ü"
+  }
+ ]
+}

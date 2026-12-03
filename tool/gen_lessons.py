@@ -691,8 +691,22 @@ def _kanji_course():
 
 ja_kanji = _kanji_course()
 
+
+import pinyin_sounds as PS
+
+def _pinyin_course():
+    hints = {}
+    for cid, py, sound, tip, hint, uid in PS.flat():
+        hints.setdefault(uid, []).append((cid, hint))
+    units = [unit(uid, title, intro, items("zh_pinyin", hints[uid])) for uid, title, intro, _ in PS.UNITS]
+    return {"id": "zh_pinyin_course", "lang": "zh", "mode": "reading", "title": "Read: pinyin sounds",
+            "description": "Hear a syllable and pick the pinyin. Trains the sounds learners confuse most.",
+            "units": units}
+
+zh_pinyin = _pinyin_course()
+
 os.makedirs(OUT, exist_ok=True)
-for course in (ja_speaking, ja_sentences, ja_words, hiragana, hiragana_extra, katakana, katakana_extra, ja_read_sentences, ja_kanji, zh_speaking, zh_sentences, zh_words, mandarin, zh_read_sentences):
+for course in (ja_speaking, ja_sentences, ja_words, hiragana, hiragana_extra, katakana, katakana_extra, ja_read_sentences, ja_kanji, zh_speaking, zh_sentences, zh_words, zh_pinyin, mandarin, zh_read_sentences):
     for u in course["units"]:
         ids = [i["id"] for i in u["items"]]
         assert len(ids) == len(set(ids)), u["id"]

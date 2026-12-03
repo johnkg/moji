@@ -19,6 +19,7 @@ const List<String> courseFiles = [
   'zh_speaking_course',
   'zh_sentences_course',
   'zh_words_course',
+  'zh_pinyin_course',
   'zh_basics_course',
   'zh_reading_sentences_course',
 ];

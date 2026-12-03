@@ -7,6 +7,7 @@ import zh_extra as ZX
 import read_sentences as RS
 import topic_words as TW
 import kanji as KJ
+import pinyin_sounds as PS
 OUT = os.path.join(os.path.dirname(__file__), '..', 'assets', 'decks')
 ROMAJI = ("a i u e o ka ki ku ke ko sa shi su se so ta chi tsu te to na ni nu ne no "
           "ha hi fu he ho ma mi mu me mo ya yu yo ra ri ru re ro wa wo n").split()
@@ -56,6 +57,8 @@ decks = [
   {"id": i, "front": t, "reading": r, "meaning": m} for i, t, r, m, _, _ in TW.flat(TW.ZH)]},
  {"id": "ja_kanji", "lang": "ja", "title": "First kanji", "description": "60 common kanji: numbers, days, nature, people, school, verbs.", "cards": [
   {"id": i, "front": k, "reading": r, "meaning": m, "say": kana} for i, k, r, kana, m, _, _ in KJ.flat()]},
+ {"id": "zh_pinyin", "lang": "zh", "title": "Pinyin sounds", "description": "Initials and finals you hear and pick.", "cards": [
+  {"id": i, "front": py, "reading": sound, "meaning": tip} for i, py, sound, tip, _, _ in PS.flat()]},
  {"id": "zh_tones", "lang": "zh", "title": "Tones", "description": "The four tones plus neutral, on the syllable ma.", "cards": rows([
   ("妈", "mā", "mother (1st tone: high and flat)"), ("麻", "má", "hemp (2nd tone: rising)"),
   ("马", "mǎ", "horse (3rd tone: dips low, then rises)"), ("骂", "mà", "to scold (4th tone: sharp fall)"),

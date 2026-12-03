@@ -266,6 +266,19 @@ void main() {
     }
   });
 
+  test('the pinyin course groups confusable sounds and every syllable sounds different', () {
+    final course = courses.firstWhere((c) => c.id == 'zh_pinyin_course');
+    expect(course.mode, CourseMode.reading);
+    final ids = course.units.map((u) => u.id).toList();
+    expect(ids.first, 'py_bpmf');
+    expect(ids, containsAll(['py_dtnl', 'py_jqx', 'py_zhchshr', 'py_zcs', 'py_nasal']));
+    final items = [for (final u in course.units) ...u.items];
+    expect(items.length, greaterThanOrEqualTo(40));
+    expect(items.map((i) => i.front).toSet().length, items.length);
+    // The approximate English sound is what is quizzed, so no two may match.
+    expect(items.map((i) => i.reading).toSet().length, items.length);
+  });
+
   test('the first-kanji course teaches 60 distinct kanji with words made from them', () {
     final course = courses.firstWhere((c) => c.id == 'ja_kanji_course');
     expect(course.mode, CourseMode.reading);

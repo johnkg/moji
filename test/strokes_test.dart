@@ -73,6 +73,8 @@ void main() {
           if (item.front == 'ー') continue;
           // Combined sounds (きゃ) are written one character at a time.
           for (final rune in item.front.runes) {
+            // Latin letters (the pinyin course) are not written with strokes.
+            if (rune < 0x3000) continue;
             expect(data.has(String.fromCharCode(rune)), isTrue, reason: item.front);
           }
         }

@@ -77,7 +77,12 @@ def main():
             manifest[lang][text] = cid; kept += 1; continue
         voice, speed, stretch = VOICE[lang]
         try:
-            ph = g.ja_phonemes(say or text) if lang == 'ja' else g.zh_phonemes(text, reading)
+            if lang == 'ja':
+                ph = g.ja_phonemes(say or text)
+            elif any('\u4e00' <= c <= '\u9fff' for c in text):
+                ph = g.zh_phonemes(text, reading)
+            else:
+                ph = g.pinyin_phonemes(text)   # a pinyin syllable shown as text, as in the pinyin course
             audio = tidy(k.create(ph, voice=voice, speed=speed, lang='ja', is_phonemes=True)[0])
             with tempfile.NamedTemporaryFile(suffix='.wav') as tmp:
                 sf.write(tmp.name, audio, SR)

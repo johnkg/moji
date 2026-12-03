@@ -2,7 +2,7 @@
 
 Learn to read and speak basic Japanese and Mandarin. Flutter, web-first.
 
-**Status: v1.1. Compiled, tested and deployed by CI. Katakana, XP/streak and writing practice are new and not yet run by hand.**
+**Status: v1.2. Compiled, tested and deployed by CI. Katakana, XP/streak and writing practice are new and not yet run by hand.**
 
 ## First run
 
@@ -22,7 +22,7 @@ One-time setup: repo Settings > Pages > Source: **GitHub Actions**. Free Pages n
 
 Site: https://johnkg.github.io/moji/
 
-## What v1.1 does
+## What v1.2 does
 
 Each language has two paths. Units unlock in order inside each path.
 
@@ -37,6 +37,7 @@ Each language has two paths. Units unlock in order inside each path.
 - Audio: recorded voice clips for every Japanese and Mandarin character, word, phrase and sentence (generated with the open-source Kokoro model, see `tool/AUDIO_NOTES.md`), with device or browser text-to-speech as the fallback
 - **Everyday words** (a speaking path for each language): 18 units, 95 words each. Numbers, days of the week, today and tomorrow, months, colours, food, drinks, family, places, travel, shopping and weather.
 - **Mixed review**: a tile above each language's flashcard decks that mixes the cards needing the most work from every deck of that language (forgotten before, then most overdue), up to 20 at a time.
+- **Pinyin sounds** (a reading path for Mandarin, 44 syllables in 11 units): hear a syllable and pick the pinyin, with the confusable sounds grouped together (b p m f, d t n l, g k h, j q x, zh ch sh r, z c s), then vowels, compound and nasal endings, and ü. Each syllable has its own recorded clip.
 - **Read: sentences** (new path for each language): 8 units of 5 sentences each, in kana for Japanese (は, です, か, の, を, に, で, も, と, い-adjectives, not and past) and in the hanzi already learned for Mandarin (是, 吗, 不, 很, 的, 想, question words, time words). Each sentence is read and matched to its meaning, completed by picking the missing particle, heard and matched to the written sentence, and built by tapping word chips into the right order.
 - **Write** (pencil button on kana and Mandarin hanzi units; combined sounds like きゃ are written one character at a time, and the long mark ー has no pencil button): for each character, watch the strokes in order, trace over a guide, then write from memory. The check is loose: each stroke must start and end near the right place and go the right way. 5 XP per character written from memory.
 - XP, levels and a daily streak. A unit gives 20 XP (5 on a redo) plus 2 per exercise right first try; a flashcard not marked Again gives 2. A level is 100 XP. The streak counts days in a row with any activity.
@@ -66,4 +67,4 @@ When adding CC-CEDICT, JMdict, KanjiVG or Tatoeba data, record the licence here.
 ## Next
 
 1. Speech check (say it aloud)
-3. Voice follow-ups: Korean needs another voice source; Japanese word-final ん and combined sounds are the weakest clips (tool/AUDIO_NOTES.md)
+2. Voice follow-ups: Korean needs another voice source; Japanese word-final ん and combined sounds are the weakest clips (tool/AUDIO_NOTES.md)

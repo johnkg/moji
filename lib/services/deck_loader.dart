@@ -15,6 +15,7 @@ const List<String> deckFiles = [
   'ja_words',
   'ja_read_sentences',
   'ja_kanji',
+  'zh_pinyin',
   'zh_tones',
   'zh_hanzi',
   'zh_phrases',
