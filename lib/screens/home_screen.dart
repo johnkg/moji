@@ -1,12 +1,15 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../app_state.dart';
 import '../models/course.dart';
 import '../models/deck.dart';
-import '../models/stats.dart';
 import 'browse_screen.dart';
+import 'goal_dialog.dart';
 import 'lesson_screen.dart';
 import 'locales.dart';
+import 'progress_screen.dart';
 import 'study_screen.dart';
 import 'write_screen.dart';
 
@@ -17,57 +20,259 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Moji')),
+      appBar: AppBar(
+        title: const Text('Moji'),
+        actions: [
+          IconButton(
+            tooltip: 'Your progress',
+            icon: const Icon(Icons.insights),
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => ProgressScreen(app: app)),
+              );
+            },
+          ),
+        ],
+      ),
       body: AnimatedBuilder(
         animation: app,
         builder: (context, _) {
           final now = DateTime.now();
-          final children = <Widget>[_StatsBar(stats: app.stats, now: now)];
-          for (final lang in const ['ja', 'zh']) {
-            final courses = app.courses.where((c) => c.lang == lang).toList();
-            final decks = app.decks.where((d) => d.lang == lang).toList();
-            if (courses.isEmpty && decks.isEmpty) continue;
-            children.add(
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 24, 16, 4),
-                child: Text(languageName(lang), style: theme.textTheme.headlineSmall),
-              ),
-            );
-            for (final course in courses) {
-              children.add(_sectionLabel(theme, course.title, course.description));
-              for (var i = 0; i < course.units.length; i++) {
-                children.add(_UnitTile(app: app, course: course, unitIndex: i));
-              }
-            }
-            if (decks.isNotEmpty) {
-              children.add(_sectionLabel(
-                theme,
-                'Flashcard review',
-                'Finished lessons come back here. Opening a deck also adds untaught cards.',
-              ));
-              children.add(_MixedTile(app: app, lang: lang, now: now));
-              for (final deck in decks) {
-                children.add(_DeckTile(app: app, deck: deck, now: now));
-              }
-            }
-          }
-          children.add(const SizedBox(height: 24));
-          return ListView(children: children);
+          final lang = app.stats.lang;
+          final courses = app.courses.where((c) => c.lang == lang).toList();
+          final decks = app.decks.where((d) => d.lang == lang).toList();
+          final next = app.nextUnit(lang);
+          final speak = courses.where((c) => c.isSpeaking).toList();
+          final read = courses.where((c) => !c.isSpeaking).toList();
+          return ListView(
+            padding: const EdgeInsets.only(bottom: 24),
+            children: [
+              _Dashboard(app: app, now: now),
+              _LanguageSwitch(app: app),
+              if (courses.isNotEmpty) _ContinueCard(app: app, next: next),
+              if (decks.isNotEmpty) _MixedTile(app: app, lang: lang, now: now),
+              if (speak.isNotEmpty) ...[
+                _heading(context, 'Speak', 'Sound first. Say useful phrases and words out loud.'),
+                for (final course in speak)
+                  _CourseTile(app: app, course: course, open: next?.course.id == course.id),
+              ],
+              if (read.isNotEmpty) ...[
+                _heading(context, 'Read', 'Characters, words and sentences. Units unlock in order.'),
+                for (final course in read)
+                  _CourseTile(app: app, course: course, open: next?.course.id == course.id),
+              ],
+              if (decks.isNotEmpty) ...[
+                _heading(context, 'Flashcards', 'Finished lessons come back here for review.'),
+                Card(
+                  margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                  clipBehavior: Clip.antiAlias,
+                  child: ExpansionTile(
+                    key: const PageStorageKey<String>('decks'),
+                    shape: const Border(),
+                    collapsedShape: const Border(),
+                    title: const Text('All flashcard decks'),
+                    subtitle: Text('${decks.length} decks'),
+                    children: [for (final deck in decks) _DeckTile(app: app, deck: deck, now: now)],
+                  ),
+                ),
+              ],
+            ],
+          );
         },
       ),
     );
   }
 
-  Widget _sectionLabel(ThemeData theme, String title, String caption) {
+  Widget _heading(BuildContext context, String title, String caption) {
+    final theme = Theme.of(context);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+      padding: const EdgeInsets.fromLTRB(16, 20, 16, 4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(title, style: theme.textTheme.titleMedium),
-          if (caption.isNotEmpty) Text(caption, style: theme.textTheme.bodySmall),
+          Text(title, style: theme.textTheme.titleLarge),
+          Text(caption, style: theme.textTheme.bodySmall),
+        ],
+      ),
+    );
+  }
+}
+
+/// Streak, level and today's progress towards the daily goal.
+class _Dashboard extends StatelessWidget {
+  const _Dashboard({required this.app, required this.now});
+
+  final AppState app;
+  final DateTime now;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final stats = app.stats;
+    final streak = stats.currentStreak(now);
+    final String streakText;
+    if (streak == 0) {
+      streakText = 'Start a streak today';
+    } else if (stats.activeToday(now)) {
+      streakText = '🔥 $streak-day streak';
+    } else {
+      streakText = '🔥 $streak-day streak: study today to keep it';
+    }
+    final today = stats.xpToday(now);
+    final met = stats.goalMetToday(now);
+    return Card(
+      margin: const EdgeInsets.fromLTRB(12, 12, 12, 0),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => showGoalDialog(context, app),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(streakText, style: theme.textTheme.titleMedium),
+              const SizedBox(height: 12),
+              Text(
+                met ? 'Daily goal reached: $today / ${stats.goal} XP' : 'Today: $today / ${stats.goal} XP',
+                style: theme.textTheme.bodyMedium,
+              ),
+              const SizedBox(height: 6),
+              LinearProgressIndicator(value: math.min(1.0, today / stats.goal)),
+              const SizedBox(height: 10),
+              Text(
+                'Level ${stats.level} · ${stats.xpIntoLevel}/${100} XP to the next',
+                style: theme.textTheme.bodySmall,
+              ),
+              Text('Tap to change your daily goal', style: theme.textTheme.bodySmall),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _LanguageSwitch extends StatelessWidget {
+  const _LanguageSwitch({required this.app});
+
+  final AppState app;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
+      child: SizedBox(
+        width: double.infinity,
+        child: SegmentedButton<String>(
+          segments: [
+            ButtonSegment<String>(
+              value: 'ja',
+              label: Text('日本語', locale: scriptLocale('ja')),
+            ),
+            ButtonSegment<String>(
+              value: 'zh',
+              label: Text('中文', locale: scriptLocale('zh')),
+            ),
+          ],
+          selected: {app.stats.lang},
+          onSelectionChanged: (selection) => app.setLanguage(selection.first),
+        ),
+      ),
+    );
+  }
+}
+
+/// The next unit to do, so you never have to hunt for your place.
+class _ContinueCard extends StatelessWidget {
+  const _ContinueCard({required this.app, required this.next});
+
+  final AppState app;
+  final ({Course course, int index})? next;
+
+  @override
+  Widget build(BuildContext context) {
+    final target = next;
+    final scheme = Theme.of(context).colorScheme;
+    if (target == null) {
+      return Card(
+        margin: const EdgeInsets.fromLTRB(12, 12, 12, 0),
+        child: const ListTile(
+          leading: Icon(Icons.celebration),
+          title: Text('Every unit finished'),
+          subtitle: Text('Keep your cards fresh with mixed review.'),
+        ),
+      );
+    }
+    final unit = target.course.units[target.index];
+    return Card(
+      margin: const EdgeInsets.fromLTRB(12, 12, 12, 0),
+      color: scheme.primary,
+      child: ListTile(
+        iconColor: scheme.onPrimary,
+        textColor: scheme.onPrimary,
+        leading: const Icon(Icons.play_circle_fill, size: 36),
+        title: const Text('Continue'),
+        subtitle: Text(
+          '${target.course.title}\nUnit ${target.index + 1}: ${unit.title}',
+          style: TextStyle(color: scheme.onPrimary),
+        ),
+        isThreeLine: true,
+        onTap: () {
+          Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => LessonScreen(app: app, course: target.course, unitIndex: target.index),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+/// One course: its progress, and its units when opened.
+class _CourseTile extends StatelessWidget {
+  const _CourseTile({required this.app, required this.course, required this.open});
+
+  final AppState app;
+  final Course course;
+  final bool open;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final done = app.unitsDoneIn(course);
+    final total = course.units.length;
+    return Card(
+      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+      clipBehavior: Clip.antiAlias,
+      child: ExpansionTile(
+        key: PageStorageKey<String>('course:${course.id}'),
+        initiallyExpanded: open,
+        shape: const Border(),
+        collapsedShape: const Border(),
+        title: Text(course.title),
+        subtitle: Padding(
+          padding: const EdgeInsets.only(top: 4),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(done == total && total > 0 ? 'All $total units finished' : '$done of $total units', style: theme.textTheme.bodySmall),
+              const SizedBox(height: 4),
+              LinearProgressIndicator(value: total == 0 ? 0 : done / total),
+            ],
+          ),
+        ),
+        children: [
+          if (course.description.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: Text(course.description, style: theme.textTheme.bodySmall),
+              ),
+            ),
+          for (var i = 0; i < total; i++) _UnitTile(app: app, course: course, unitIndex: i),
         ],
       ),
     );
@@ -176,47 +381,6 @@ class _DeckTile extends StatelessWidget {
             ),
           );
         },
-      ),
-    );
-  }
-}
-
-/// Streak, level and XP toward the next level.
-class _StatsBar extends StatelessWidget {
-  const _StatsBar({required this.stats, required this.now});
-
-  final Stats stats;
-  final DateTime now;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final streak = stats.currentStreak(now);
-    final String streakText;
-    if (streak == 0) {
-      streakText = 'Start a streak today';
-    } else if (stats.activeToday(now)) {
-      streakText = '🔥 $streak-day streak';
-    } else {
-      streakText = '🔥 $streak-day streak: study today to keep it';
-    }
-    return Card(
-      margin: const EdgeInsets.fromLTRB(12, 12, 12, 0),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(streakText, style: theme.textTheme.titleMedium),
-            const SizedBox(height: 12),
-            Text(
-              'Level ${stats.level} · ${stats.xpIntoLevel}/${Stats.xpPerLevel} XP',
-              style: theme.textTheme.bodyMedium,
-            ),
-            const SizedBox(height: 6),
-            LinearProgressIndicator(value: stats.xpIntoLevel / Stats.xpPerLevel),
-          ],
-        ),
       ),
     );
   }

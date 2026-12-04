@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../app_state.dart';
+import '../models/badges.dart';
 import '../models/course.dart';
 import '../writing/strokes.dart';
+import '../widgets/rewards.dart';
 import 'locales.dart';
 
 enum _Phase { watch, trace, free }
@@ -70,6 +72,8 @@ class _WriteScreenState extends State<WriteScreen> with SingleTickerProviderStat
   double _side = 1;
   bool _allDone = false;
   int _earned = 0;
+  bool _goalMet = false;
+  final List<BadgeDef> _badges = [];
 
   _Target get _target => _targets[_index];
   LessonItem get _item => _target.item;
@@ -128,8 +132,13 @@ class _WriteScreenState extends State<WriteScreen> with SingleTickerProviderStat
   Future<void> _characterDone() async {
     if (!_target.isLast) return; // XP once the whole item is written
     final earned = AppState.writeXp;
-    await widget.app.awardXp(earned, DateTime.now());
-    if (mounted) setState(() => _earned += earned);
+    await widget.app.awardXp(earned, DateTime.now(), written: 1);
+    if (!mounted) return;
+    setState(() {
+      _earned += earned;
+      _goalMet = _goalMet || widget.app.takeGoalMet();
+      _badges.addAll(widget.app.takeNewBadges());
+    });
   }
 
   void _penDown(Offset p) {
@@ -308,19 +317,28 @@ class _WriteScreenState extends State<WriteScreen> with SingleTickerProviderStat
           padding: const EdgeInsets.all(24),
           child: Column(
             children: [
-              const SizedBox(height: 24),
-              const Icon(Icons.check_circle, size: 72, color: Colors.green),
-              const SizedBox(height: 16),
-              Text('Writing practice done', style: theme.textTheme.headlineSmall),
-              const SizedBox(height: 12),
-              Text(
-                _items.map((i) => i.front).join('  '),
-                locale: scriptLocale(widget.course.lang),
-                style: const TextStyle(fontSize: 40),
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      const SizedBox(height: 24),
+                      const Icon(Icons.check_circle, size: 72, color: Colors.green),
+                      const SizedBox(height: 16),
+                      Text('Writing practice done', style: theme.textTheme.headlineSmall),
+                      const SizedBox(height: 12),
+                      Text(
+                        _items.map((i) => i.front).join('  '),
+                        textAlign: TextAlign.center,
+                        locale: scriptLocale(widget.course.lang),
+                        style: const TextStyle(fontSize: 40),
+                      ),
+                      const SizedBox(height: 16),
+                      Text('+$_earned XP', style: theme.textTheme.headlineSmall),
+                      RewardsBanner(goalMet: _goalMet, badges: _badges),
+                    ],
+                  ),
+                ),
               ),
-              const SizedBox(height: 16),
-              Text('+$_earned XP', style: theme.textTheme.headlineSmall),
-              const Spacer(),
               _bottomButton('Done', () => Navigator.of(context).pop()),
             ],
           ),

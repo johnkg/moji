@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../app_state.dart';
+import '../models/badges.dart';
 import '../models/deck.dart';
 import '../srs/scheduler.dart';
+import '../widgets/rewards.dart';
 import 'locales.dart';
 
 /// One review session. For a [deck]: due cards, then a few new ones. For [mixedLang]: the
@@ -33,6 +35,8 @@ class _StudyScreenState extends State<StudyScreen> {
   bool _revealed = false;
   bool _currentIsNew = false;
   bool _saving = false;
+  bool _goalMet = false;
+  final List<BadgeDef> _badges = [];
 
   @override
   void initState() {
@@ -76,6 +80,8 @@ class _StudyScreenState extends State<StudyScreen> {
     await widget.app.grade(item.deck, item.card, grade, DateTime.now());
     if (!mounted) return;
     setState(() {
+      _goalMet = _goalMet || widget.app.takeGoalMet();
+      _badges.addAll(widget.app.takeNewBadges());
       _queue.removeAt(0);
       if (grade == Grade.again) {
         _queue.add(item);
@@ -118,6 +124,7 @@ class _StudyScreenState extends State<StudyScreen> {
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.titleMedium,
             ),
+            RewardsBanner(goalMet: _goalMet, badges: _badges),
             const SizedBox(height: 16),
             if (canPractice) ...[
               OutlinedButton(
