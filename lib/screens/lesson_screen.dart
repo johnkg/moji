@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 
 import '../app_state.dart';
 import '../lessons/exercise.dart';
+import '../models/badges.dart';
 import '../models/course.dart';
+import '../widgets/rewards.dart';
 import 'locales.dart';
 
 enum _StepKind { intro, meet, exercise }
@@ -66,6 +68,8 @@ class _LessonScreenState extends State<LessonScreen> {
   List<int> _placed = [];
   int _earnedXp = 0;
   int _streak = 0;
+  bool _goalMet = false;
+  List<BadgeDef> _newBadges = [];
 
   String get _lang => widget.course.lang;
 
@@ -128,6 +132,8 @@ class _LessonScreenState extends State<LessonScreen> {
       setState(() {
         _earnedXp = earned;
         _streak = widget.app.stats.currentStreak(now);
+        _goalMet = widget.app.takeGoalMet();
+        _newBadges = widget.app.takeNewBadges();
         _finished = true;
         _busy = false;
       });
@@ -541,6 +547,7 @@ class _LessonScreenState extends State<LessonScreen> {
         const SizedBox(height: 16),
         Text('+$_earnedXp XP', style: theme.textTheme.headlineSmall),
         if (_streak > 0) Text('🔥 $_streak-day streak', style: theme.textTheme.titleMedium),
+        RewardsBanner(goalMet: _goalMet, badges: _newBadges),
         if (hasNext) ...[
           const SizedBox(height: 8),
           Text(

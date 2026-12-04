@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 
+import 'models/badges.dart';
 import 'models/course.dart';
 import 'models/deck.dart';
 import 'models/stats.dart';
@@ -18,6 +19,29 @@ class ReviewCard {
 
   final Deck deck;
   final StudyCard card;
+}
+
+/// Totals for one language, for the progress screen.
+class LanguageSummary {
+  const LanguageSummary({
+    required this.unitsDone,
+    required this.unitsTotal,
+    required this.cardsLearned,
+    required this.cardsTotal,
+    required this.cardsMature,
+    required this.cardsDue,
+  });
+
+  final int unitsDone;
+  final int unitsTotal;
+
+  /// Cards reviewed at least once, out of all cards in the language's decks.
+  final int cardsLearned;
+  final int cardsTotal;
+
+  /// Cards you can already wait three weeks or more to see again.
+  final int cardsMature;
+  final int cardsDue;
 }
 
 class AppState extends ChangeNotifier {
@@ -50,6 +74,56 @@ class AppState extends ChangeNotifier {
 
   /// XP for a flashcard that was not marked Again.
   static const int cardXp = 2;
+
+  // Rewards waiting to be shown on the next finished screen.
+  final List<BadgeDef> _pendingBadges = [];
+  bool _goalJustMet = false;
+
+  /// Badges earned since the last call. A finished screen shows them once.
+  List<BadgeDef> takeNewBadges() {
+    final out = List<BadgeDef>.of(_pendingBadges);
+    _pendingBadges.clear();
+    return out;
+  }
+
+  /// True once after the daily goal is reached.
+  bool takeGoalMet() {
+    final out = _goalJustMet;
+    _goalJustMet = false;
+    return out;
+  }
+
+  /// Adds XP and counters, checks the daily goal and the badges, and keeps the
+  /// course last worked on. The caller saves.
+  void _record(int xp, DateTime now, {int reviews = 0, int written = 0, String? course}) {
+    final today = Stats.dayKey(now);
+    final counted = stats.goalDay == today;
+    stats = stats.earn(xp, now, reviews: reviews, written: written);
+    if (!counted && stats.goalDay == today) _goalJustMet = true;
+    if (course != null) stats = stats.copyWith(lastCourse: course);
+    final context = BadgeContext(stats: stats, completedUnits: completedUnits, courses: courses);
+    final earned = {...stats.badges};
+    for (final badge in buildBadges(courses)) {
+      if (!earned.contains(badge.id) && badge.earned(context)) {
+        earned.add(badge.id);
+        _pendingBadges.add(badge);
+      }
+    }
+    if (earned.length != stats.badges.length) stats = stats.copyWith(badges: earned);
+  }
+
+  Future<void> setGoal(int goal) async {
+    stats = stats.copyWith(goal: goal);
+    notifyListeners();
+    await store.saveStats(stats);
+  }
+
+  Future<void> setLanguage(String lang) async {
+    if (stats.lang == lang) return;
+    stats = stats.copyWith(lang: lang);
+    notifyListeners();
+    await store.saveStats(stats);
+  }
 
   Future<void> load() async {
     courses = await loadCourses();
@@ -85,7 +159,7 @@ class AppState extends ChangeNotifier {
     final wasDone = completedUnits.contains(course.keyFor(unit));
     final earned = (wasDone ? redoXp : unitXp) + firstTryCorrect * exerciseXp;
     completedUnits.add(course.keyFor(unit));
-    stats = stats.earn(earned, now);
+    _record(earned, now, course: course.id);
     for (final item in unit.items) {
       final key = item.card;
       if (key != null && !progress.containsKey(key)) {
@@ -100,8 +174,8 @@ class AppState extends ChangeNotifier {
   }
 
   /// Adds XP outside a lesson or review, for example after a writing exercise.
-  Future<void> awardXp(int amount, DateTime now) async {
-    stats = stats.earn(amount, now);
+  Future<void> awardXp(int amount, DateTime now, {int written = 0}) async {
+    _record(amount, now, written: written);
     notifyListeners();
     await store.saveStats(stats);
   }
@@ -199,9 +273,85 @@ class AppState extends ChangeNotifier {
   Future<void> grade(Deck deck, StudyCard card, Grade grade, DateTime now) async {
     final key = deck.keyFor(card);
     progress[key] = scheduler.review(progress[key], grade, now);
-    stats = stats.earn(grade == Grade.again ? 0 : cardXp, now);
+    _record(grade == Grade.again ? 0 : cardXp, now, reviews: 1);
     notifyListeners();
     await store.save(progress);
     await store.saveStats(stats);
+  }
+
+  // Progress
+
+  /// The next unfinished unit in [lang]: in the course last worked on if it has one, else the
+  /// first course that does. Null when everything is finished.
+  ({Course course, int index})? nextUnit(String lang) {
+    final inLanguage = courses.where((c) => c.lang == lang).toList();
+    final last = stats.lastCourse;
+    final ordered = [
+      ...inLanguage.where((c) => c.id == last),
+      ...inLanguage.where((c) => c.id != last),
+    ];
+    for (final course in ordered) {
+      for (var i = 0; i < course.units.length; i++) {
+        if (!isUnitDone(course, i) && isUnitUnlocked(course, i)) {
+          return (course: course, index: i);
+        }
+      }
+    }
+    return null;
+  }
+
+  int unitsDoneIn(Course course) {
+    var done = 0;
+    for (var i = 0; i < course.units.length; i++) {
+      if (isUnitDone(course, i)) done++;
+    }
+    return done;
+  }
+
+  LanguageSummary summaryFor(String lang, DateTime now) {
+    var unitsDone = 0;
+    var unitsTotal = 0;
+    for (final course in courses.where((c) => c.lang == lang)) {
+      unitsTotal += course.units.length;
+      unitsDone += unitsDoneIn(course);
+    }
+    var learned = 0;
+    var total = 0;
+    var mature = 0;
+    var due = 0;
+    for (final deck in decks.where((d) => d.lang == lang)) {
+      total += deck.cards.length;
+      for (final card in deck.cards) {
+        final state = progress[deck.keyFor(card)];
+        if (state == null) continue;
+        learned++;
+        if (state.intervalDays >= 21) mature++;
+        if (state.isDue(now)) due++;
+      }
+    }
+    return LanguageSummary(
+      unitsDone: unitsDone,
+      unitsTotal: unitsTotal,
+      cardsLearned: learned,
+      cardsTotal: total,
+      cardsMature: mature,
+      cardsDue: due,
+    );
+  }
+
+  /// The cards forgotten most often, across every deck.
+  List<ReviewCard> weakestCards({int limit = 8}) {
+    final weak = [
+      for (final deck in decks)
+        for (final card in deck.cards)
+          if ((progress[deck.keyFor(card)]?.lapses ?? 0) > 0) ReviewCard(deck, card),
+    ];
+    weak.sort((a, b) {
+      final sa = progress[a.deck.keyFor(a.card)]!;
+      final sb = progress[b.deck.keyFor(b.card)]!;
+      final byLapses = sb.lapses.compareTo(sa.lapses);
+      return byLapses != 0 ? byLapses : sa.ease.compareTo(sb.ease);
+    });
+    return weak.take(limit).toList();
   }
 }

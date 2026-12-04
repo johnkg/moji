@@ -2,7 +2,7 @@
 
 Learn to read and speak basic Japanese and Mandarin. Flutter, web-first.
 
-**Status: v1.2. Compiled, tested and deployed by CI. Katakana, XP/streak and writing practice are new and not yet run by hand.**
+**Status: v1.3. Compiled, tested and deployed by CI. Katakana, XP/streak and writing practice are new and not yet run by hand.**
 
 ## First run
 
@@ -22,7 +22,7 @@ One-time setup: repo Settings > Pages > Source: **GitHub Actions**. Free Pages n
 
 Site: https://johnkg.github.io/moji/
 
-## What v1.2 does
+## What v1.3 does
 
 Each language has two paths. Units unlock in order inside each path.
 
@@ -40,6 +40,10 @@ Each language has two paths. Units unlock in order inside each path.
 - **Pinyin sounds** (a reading path for Mandarin, 44 syllables in 11 units): hear a syllable and pick the pinyin, with the confusable sounds grouped together (b p m f, d t n l, g k h, j q x, zh ch sh r, z c s), then vowels, compound and nasal endings, and ü. Each syllable has its own recorded clip.
 - **Read: sentences** (new path for each language): 8 units of 5 sentences each, in kana for Japanese (は, です, か, の, を, に, で, も, と, い-adjectives, not and past) and in the hanzi already learned for Mandarin (是, 吗, 不, 很, 的, 想, question words, time words). Each sentence is read and matched to its meaning, completed by picking the missing particle, heard and matched to the written sentence, and built by tapping word chips into the right order.
 - **Write** (pencil button on kana and Mandarin hanzi units; combined sounds like きゃ are written one character at a time, and the long mark ー has no pencil button): for each character, watch the strokes in order, trace over a guide, then write from memory. The check is loose: each stroke must start and end near the right place and go the right way. 5 XP per character written from memory.
+- **Home screen**: a language switch (Japanese or Mandarin), today's progress towards your daily goal, a Continue card that jumps to your next unfinished unit, then collapsible course sections (Speak, Read) with a progress bar each, and the flashcard decks folded away.
+- **Daily goal**: pick 20, 30, 50 or 100 XP a day. Today's progress shows on the home screen, and reaching it is celebrated on the finished screen.
+- **Progress screen** (the chart icon): level, current and best streak, days the goal was reached, XP for the last 7 days, lessons and flashcards per language (including how many are well known), the cards you forget most, and your badges.
+- **Badges**: milestones for lessons finished, streaks, daily goals, levels, flashcards reviewed and characters written, plus one for finishing each course.
 - XP, levels and a daily streak. A unit gives 20 XP (5 on a redo) plus 2 per exercise right first try; a flashcard not marked Again gives 2. A level is 100 XP. The streak counts days in a row with any activity.
 - Progress saved on device
 
