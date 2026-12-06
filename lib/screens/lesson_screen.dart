@@ -1,3 +1,4 @@
+import '../widgets/icon_label.dart';
 import '../widgets/title_text.dart';
 import 'dart:math' as math;
 
@@ -547,7 +548,7 @@ class _LessonScreenState extends State<LessonScreen> {
         ),
         const SizedBox(height: 16),
         Text('+$_earnedXp XP', style: theme.textTheme.headlineSmall),
-        if (_streak > 0) Text('🔥 $_streak-day streak', style: theme.textTheme.titleMedium),
+        if (_streak > 0) IconLabel.streak(context, '$_streak-day streak', style: theme.textTheme.titleMedium),
         RewardsBanner(goalMet: _goalMet, badges: _newBadges),
         if (hasNext) ...[
           const SizedBox(height: 8),

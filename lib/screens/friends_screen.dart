@@ -216,11 +216,11 @@ class _FriendsScreenState extends State<FriendsScreen> {
     final xp = weekXp(f, now);
     final String detail;
     if (f.me || me == null) {
-      detail = 'Level ${f.level} · ${f.streak > 0 ? '🔥 ${f.streak}-day streak' : 'no streak'}';
+      detail = 'Level ${f.level} · ${f.streak > 0 ? '${f.streak}-day streak' : 'no streak'}';
     } else {
       final together = togetherStreak(me, f, now);
-      final today = f.studiedOn(now) ? 'studied today ✓' : 'not yet today';
-      detail = 'Level ${f.level} · ${f.streak > 0 ? '🔥 ${f.streak}' : 'no streak'} · $today'
+      final today = f.studiedOn(now) ? 'studied today' : 'not yet today';
+      detail = 'Level ${f.level} · ${f.streak > 0 ? '${f.streak}-day streak' : 'no streak'} · $today'
           '${together > 0 ? ' · together $together ${together == 1 ? 'day' : 'days'}' : ''}';
     }
     return Card(

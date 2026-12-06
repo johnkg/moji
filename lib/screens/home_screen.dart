@@ -9,6 +9,7 @@ import '../models/story.dart';
 import '../social/social_controller.dart';
 import '../widgets/day_rollover.dart';
 import 'browse_screen.dart';
+import '../widgets/icon_label.dart';
 import 'friends_screen.dart';
 import 'goal_dialog.dart';
 import 'lesson_screen.dart';
@@ -126,15 +127,18 @@ class _Dashboard extends StatelessWidget {
     final theme = Theme.of(context);
     final stats = app.stats;
     final streak = stats.currentStreak(now);
-    final String streakText;
+    final Widget streakLine;
+    final titleStyle = theme.textTheme.titleMedium;
     if (streak == 0) {
-      streakText = 'Start a streak today';
+      streakLine = Text('Start a streak today', style: titleStyle);
     } else if (stats.activeToday(now)) {
-      streakText = '🔥 $streak-day streak';
+      streakLine = IconLabel.streak(context, '$streak-day streak', style: titleStyle);
     } else if (stats.streakNeedsFreeze(now)) {
-      streakText = '🧊 $streak-day streak: a freeze covered your missed day. Study today.';
+      streakLine = IconLabel.freeze(
+          context, '$streak-day streak: a freeze covered your missed day. Study today.',
+          style: titleStyle);
     } else {
-      streakText = '🔥 $streak-day streak: study today to keep it';
+      streakLine = IconLabel.streak(context, '$streak-day streak: study today to keep it', style: titleStyle);
     }
     final today = stats.xpToday(now);
     final met = stats.goalMetToday(now);
@@ -148,7 +152,7 @@ class _Dashboard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(streakText, style: theme.textTheme.titleMedium),
+              streakLine,
               const SizedBox(height: 12),
               Text(
                 met ? 'Daily goal reached: $today / ${stats.goal} XP' : 'Today: $today / ${stats.goal} XP',
@@ -162,8 +166,9 @@ class _Dashboard extends StatelessWidget {
                 style: theme.textTheme.bodySmall,
               ),
               if (stats.freezes > 0)
-                Text(
-                  '🧊 ${stats.freezes} streak ${stats.freezes == 1 ? 'freeze' : 'freezes'} saved',
+                IconLabel.freeze(
+                  context,
+                  '${stats.freezes} streak ${stats.freezes == 1 ? 'freeze' : 'freezes'} saved',
                   style: theme.textTheme.bodySmall,
                 ),
               Text('Tap to change your daily goal', style: theme.textTheme.bodySmall),
@@ -518,21 +523,28 @@ class _MixedTile extends StatelessWidget {
     } else {
       subtitle = 'Nothing due yet. Finish a lesson to start';
     }
+    // Nothing to review: a quiet card with readable text, not a faded-out one. Disabled colours on
+    // the tinted card fall well below 4.5:1.
+    final ready = due > 0 || weak > 0;
+    final scheme = Theme.of(context).colorScheme;
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-      color: Theme.of(context).colorScheme.primaryContainer,
+      color: ready ? scheme.primaryContainer : scheme.surfaceContainerHigh,
       child: ListTile(
         leading: const Icon(Icons.shuffle),
         title: const Text('Mixed review'),
         subtitle: Text(subtitle),
-        enabled: due > 0 || weak > 0,
-        onTap: () {
-          Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (_) => StudyScreen(app: app, mixedLang: lang, practiceMore: due == 0),
-            ),
-          );
-        },
+        textColor: ready ? null : scheme.onSurfaceVariant,
+        iconColor: ready ? null : scheme.onSurfaceVariant,
+        onTap: ready
+            ? () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => StudyScreen(app: app, mixedLang: lang, practiceMore: due == 0),
+                  ),
+                );
+              }
+            : null,
       ),
     );
   }

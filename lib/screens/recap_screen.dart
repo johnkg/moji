@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../app_state.dart';
+import '../widgets/icon_label.dart';
+import '../widgets/xp_bars.dart';
 import '../models/stats.dart';
 
 /// The last seven days in one place, with a line to copy and share.
@@ -63,45 +65,16 @@ class RecapScreen extends StatelessWidget {
                 children: [
                   Text('Day by day', style: theme.textTheme.titleMedium),
                   const SizedBox(height: 12),
-                  SizedBox(
-                    height: 140,
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        for (final day in days)
-                          Expanded(
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.end,
-                              children: [
-                                Text('${day.value}', style: theme.textTheme.labelSmall),
-                                const SizedBox(height: 2),
-                                Container(
-                                  height: 4 + 70.0 * day.value / top,
-                                  margin: const EdgeInsets.symmetric(horizontal: 6),
-                                  decoration: BoxDecoration(
-                                    color: day.value >= app.stats.goal
-                                        ? theme.colorScheme.primary
-                                        : theme.colorScheme.primary.withValues(alpha: 0.35),
-                                    borderRadius: BorderRadius.circular(4),
-                                  ),
-                                ),
-                                const SizedBox(height: 4),
-                                Text(letters[day.key.weekday - 1], style: theme.textTheme.labelSmall),
-                              ],
-                            ),
-                          ),
-                      ],
-                    ),
-                  ),
+                  XpBars(days: days, goal: app.stats.goal, barArea: 80, barWidth: 28),
                   const SizedBox(height: 4),
-                  Text('A full-colour bar means you reached your goal.', style: theme.textTheme.bodySmall),
+                  Text('A bar with a tick means you reached your goal.', style: theme.textTheme.bodySmall),
                 ],
               ),
             ),
           ),
           Card(
             child: ListTile(
-              leading: const Text('🔥', style: TextStyle(fontSize: 24)),
+              leading: Icon(Icons.local_fire_department, size: 28, color: streakColor(context)),
               title: Text(recap.streak > 0 ? '${recap.streak}-day streak' : 'No streak right now'),
               subtitle: Text(_streakNote(recap)),
             ),
