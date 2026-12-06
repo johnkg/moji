@@ -1,3 +1,4 @@
+import '../widgets/title_text.dart';
 import 'package:flutter/material.dart';
 
 import '../app_state.dart';
@@ -140,7 +141,7 @@ class _SpeakScreenState extends State<SpeakScreen> {
     final total = _unit.items.length;
     final canListen = _available != false;
     return Scaffold(
-      appBar: AppBar(title: Text('Say it: ${_unit.title}')),
+      appBar: AppBar(title: TitleText('Say it: ${_unit.title}')),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(16),
@@ -267,7 +268,7 @@ class _SpeakScreenState extends State<SpeakScreen> {
   Widget _buildFinished(ThemeData theme) {
     final total = _unit.items.length;
     return Scaffold(
-      appBar: AppBar(title: Text('Say it: ${_unit.title}')),
+      appBar: AppBar(title: TitleText('Say it: ${_unit.title}')),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(24),

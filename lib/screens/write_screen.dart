@@ -1,3 +1,4 @@
+import '../widgets/title_text.dart';
 import 'package:flutter/material.dart';
 
 import '../app_state.dart';
@@ -203,7 +204,7 @@ class _WriteScreenState extends State<WriteScreen> with SingleTickerProviderStat
     final theme = Theme.of(context);
     if (_targets.isEmpty) {
       return Scaffold(
-        appBar: AppBar(title: Text('Write: ${_unit.title}')),
+        appBar: AppBar(title: TitleText('Write: ${_unit.title}')),
         body: const Center(child: Text('No stroke data for these characters yet.')),
       );
     }
@@ -227,7 +228,7 @@ class _WriteScreenState extends State<WriteScreen> with SingleTickerProviderStat
     }
 
     return Scaffold(
-      appBar: AppBar(title: Text('Write: ${_unit.title}')),
+      appBar: AppBar(title: TitleText('Write: ${_unit.title}')),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(16),
@@ -323,7 +324,7 @@ class _WriteScreenState extends State<WriteScreen> with SingleTickerProviderStat
 
   Widget _buildFinished(ThemeData theme) {
     return Scaffold(
-      appBar: AppBar(title: Text('Write: ${_unit.title}')),
+      appBar: AppBar(title: TitleText('Write: ${_unit.title}')),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(24),

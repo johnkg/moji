@@ -1,3 +1,4 @@
+import '../widgets/title_text.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -179,7 +180,7 @@ class _LessonScreenState extends State<LessonScreen> {
     }
 
     return Scaffold(
-      appBar: AppBar(title: Text(_unit.title)),
+      appBar: AppBar(title: TitleText(_unit.title)),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(16),

@@ -1,3 +1,4 @@
+import '../widgets/title_text.dart';
 import 'package:flutter/material.dart';
 
 import '../app_state.dart';
@@ -15,7 +16,7 @@ class StoryScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(story.title)),
+      appBar: AppBar(title: TitleText(story.title)),
       body: AnimatedBuilder(
         animation: app,
         builder: (context, _) {
@@ -102,7 +103,7 @@ class _ChapterScreenState extends State<ChapterScreen> {
     final lang = widget.story.lang;
     final hasNext = widget.index + 1 < widget.story.chapters.length;
     return Scaffold(
-      appBar: AppBar(title: Text('${widget.index + 1}. ${_chapter.title}')),
+      appBar: AppBar(title: TitleText('${widget.index + 1}. ${_chapter.title}')),
       body: ListView(
         padding: const EdgeInsets.all(12),
         children: [
