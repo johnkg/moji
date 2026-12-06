@@ -4,11 +4,17 @@ import 'app_state.dart';
 import 'screens/home_screen.dart';
 import 'services/progress_store.dart';
 import 'services/speaker.dart';
+import 'social/social_controller.dart';
+import 'social/social_service.dart';
+import 'speech/device_listener.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   runApp(const MojiApp());
 }
+
+const String _supabaseUrl = String.fromEnvironment('SUPABASE_URL');
+const String _supabaseKey = String.fromEnvironment('SUPABASE_ANON_KEY');
 
 class MojiApp extends StatefulWidget {
   const MojiApp({super.key});
@@ -21,8 +27,16 @@ class _MojiAppState extends State<MojiApp> {
   late final AppState _app = AppState(
     store: SharedPrefsProgressStore(),
     speaker: RecordedSpeaker.standard(),
+    listener: DeviceSpeechListener(),
   );
-  late final Future<void> _loading = _app.load();
+  late final Future<void> _loading = () {
+    // The friends server is set when building: --dart-define=SUPABASE_URL=... --dart-define=SUPABASE_ANON_KEY=...
+    final service = SupabaseSocialService(url: _supabaseUrl, anonKey: _supabaseKey);
+    if (service.configured) {
+      _app.social = SocialController(service: service, store: SharedPrefsSocialStore(), stats: () => _app.stats);
+    }
+    return _app.load();
+  }();
 
   @override
   Widget build(BuildContext context) {

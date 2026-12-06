@@ -15,6 +15,7 @@ class Stats {
     this.goalDay,
     this.reviews = 0,
     this.written = 0,
+    this.spoken = 0,
     this.badges = const {},
     this.history = const {},
     this.lang = 'ja',
@@ -61,6 +62,9 @@ class Stats {
   /// Flashcards graded and characters written, for badges.
   final int reviews;
   final int written;
+
+  /// Phrases said aloud and recognised as right, for badges.
+  final int spoken;
 
   /// Ids of earned badges.
   final Set<String> badges;
@@ -148,7 +152,7 @@ class Stats {
 
   /// Adds [amount] XP for activity at [now], updates the streak, the daily total and
   /// the history, and counts [reviews] graded cards and [written] written characters.
-  Stats earn(int amount, DateTime now, {int reviews = 0, int written = 0}) {
+  Stats earn(int amount, DateTime now, {int reviews = 0, int written = 0, int spoken = 0}) {
     final today = dayKey(now);
     var nextStreak = streak;
     var nextFreezes = freezes;
@@ -185,6 +189,7 @@ class Stats {
       goalDay: reached ? today : goalDay,
       reviews: this.reviews + reviews,
       written: this.written + written,
+      spoken: this.spoken + spoken,
       badges: badges,
       history: kept,
       lang: lang,
@@ -207,6 +212,7 @@ class Stats {
       goalDay: goalDay,
       reviews: reviews,
       written: written,
+      spoken: spoken,
       badges: badges ?? this.badges,
       history: history,
       lang: lang ?? this.lang,
@@ -228,6 +234,7 @@ class Stats {
         'gday': goalDay,
         'rev': reviews,
         'wr': written,
+        'sp': spoken,
         'badges': badges.toList()..sort(),
         'hist': history,
         'lang': lang,
@@ -251,6 +258,7 @@ class Stats {
       goalDay: json['gday'] as String?,
       reviews: (json['rev'] as num?)?.toInt() ?? 0,
       written: (json['wr'] as num?)?.toInt() ?? 0,
+      spoken: (json['sp'] as num?)?.toInt() ?? 0,
       badges: ((json['badges'] as List<dynamic>?) ?? const <dynamic>[]).cast<String>().toSet(),
       history: {
         for (final e in ((json['hist'] as Map<String, dynamic>?) ?? const <String, dynamic>{}).entries)

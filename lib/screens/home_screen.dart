@@ -6,12 +6,15 @@ import '../app_state.dart';
 import '../models/course.dart';
 import '../models/deck.dart';
 import '../models/story.dart';
+import '../social/social_controller.dart';
 import '../widgets/day_rollover.dart';
 import 'browse_screen.dart';
+import 'friends_screen.dart';
 import 'goal_dialog.dart';
 import 'lesson_screen.dart';
 import 'locales.dart';
 import 'progress_screen.dart';
+import 'speak_screen.dart';
 import 'story_screen.dart';
 import 'study_screen.dart';
 import 'write_screen.dart';
@@ -63,6 +66,7 @@ class HomeScreen extends StatelessWidget {
               if (courses.isNotEmpty) _ContinueCard(app: app, next: next),
               if (decks.isNotEmpty) _MixedTile(app: app, lang: lang, now: now),
               if (app.storyFor(lang) != null) _StoryCard(app: app, story: app.storyFor(lang)!),
+              if (app.social != null) _FriendsCard(social: app.social!),
               if (speak.isNotEmpty) ...[
                 _heading(context, 'Speak', 'Sound first. Say useful phrases and words out loud.'),
                 for (final course in speak)
@@ -204,6 +208,47 @@ class _StoryCard extends StatelessWidget {
           MaterialPageRoute<void>(builder: (_) => StoryScreen(app: app, story: story)),
         ),
       ),
+    );
+  }
+}
+
+/// Friends and the weekly ranking. Shown only where a friends server is set up.
+class _FriendsCard extends StatelessWidget {
+  const _FriendsCard({required this.social});
+
+  final SocialController social;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: social,
+      builder: (context, _) {
+        final place = social.place;
+        final friends = social.friends.length;
+        final String subtitle;
+        if (!social.joined) {
+          subtitle = 'Study with friends and see a weekly ranking.';
+        } else if (friends == 0) {
+          subtitle = 'Add a friend with their code to compare weeks.';
+        } else if (place != null) {
+          subtitle = 'You are number $place this week among ${friends + 1}.';
+        } else {
+          subtitle = '$friends ${friends == 1 ? 'friend' : 'friends'}';
+        }
+        return Card(
+          margin: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+          clipBehavior: Clip.antiAlias,
+          child: ListTile(
+            leading: const Icon(Icons.group),
+            title: const Text('Friends'),
+            subtitle: Text(subtitle),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => FriendsScreen(social: social)),
+            ),
+          ),
+        );
+      },
     );
   }
 }
@@ -375,6 +420,18 @@ class _UnitTile extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             if (done) const Text('Redo'),
+            if (unlocked && course.isSpeaking)
+              IconButton(
+                tooltip: 'Say these aloud',
+                icon: const Icon(Icons.mic),
+                onPressed: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => SpeakScreen(app: app, course: course, unitIndex: unitIndex),
+                    ),
+                  );
+                },
+              ),
             if (unlocked && !course.isSpeaking && canWrite)
               IconButton(
                 tooltip: 'Learn to write these',

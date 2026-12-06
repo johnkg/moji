@@ -47,6 +47,8 @@ Each language has two paths. Units unlock in order inside each path.
 - **Streak freeze**: reaching a 7-day streak earns a freeze (up to two saved). A freeze covers one missed day, so a single slip does not end a long streak. The home screen says when one has covered a day.
 - **Story** (each language): a trip told in 8 chapters (Mike in Tokyo, Mark in Beijing). Each chapter is a short scene and 4 to 6 spoken lines taken from the Everyday sentences path, so every line has a recorded clip. A chapter opens as you finish lessons in that language, and the English can be hidden to read and listen first.
 - **Your week** (on the progress screen): XP, days studied, days at your goal, a day-by-day chart, the streak and freezes, and a line comparing with the week before. "Copy my week" puts a one-line summary on the clipboard to share.
+- **Say it aloud** (speaking units): the microphone listens, and the phrase is scored loosely against what you should have said, so an accent is not penalised, only wrong words. Each phrase said well earns 3 XP once. If the browser has no speech recognition (Firefox) or the microphone is blocked, it falls back to repeat-after-me with no XP. Skip and Try again are always there. Best in Chrome or Edge; recognition runs on the browser's own service, so it needs a connection.
+- **Friends and weekly ranking** (optional): add friends by a private code and compare XP from Monday, streaks and a "together" streak. It needs a small server and is hidden until one is configured: see [docs/social-setup.md](docs/social-setup.md). The server SQL is `backend/schema.sql`.
 - XP, levels and a daily streak. A unit gives 20 XP (5 on a redo) plus 2 per exercise right first try; a flashcard not marked Again gives 2. A level is 100 XP. The streak counts days in a row with any activity.
 - Progress saved on device
 
@@ -74,6 +76,6 @@ When adding CC-CEDICT, JMdict, KanjiVG or Tatoeba data, record the licence here.
 
 ## Next
 
-1. Speech check (say it aloud)
-2. Study buddy and weekly leagues: these need accounts and a server, and the app keeps everything on the device. Not built.
+1. Check speech recognition and the friends server on real devices (both were only tested with fakes and a local Postgres here).
+2. Friends hardening if it opens widely: rate limits and name moderation (docs/social-setup.md, "Limits").
 3. Voice follow-ups: Korean needs another voice source; Japanese word-final ん and combined sounds are the weakest clips (tool/AUDIO_NOTES.md)
