@@ -29,7 +29,15 @@ class _MojiAppState extends State<MojiApp> {
     return MaterialApp(
       title: 'Moji',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(colorSchemeSeed: Colors.teal, useMaterial3: true),
+      theme: ThemeData(
+        colorSchemeSeed: Colors.teal,
+        useMaterial3: true,
+        // Buttons keep a 48 px tap target, also in a desktop browser, where
+        // the adaptive defaults shrink them (compact density, no padding).
+        visualDensity: VisualDensity.standard,
+        materialTapTargetSize: MaterialTapTargetSize.padded,
+      ),
+      builder: (context, child) => _WidthLimit(child: child!),
       home: FutureBuilder<void>(
         future: _loading,
         builder: (context, snapshot) {
@@ -48,6 +56,27 @@ class _MojiAppState extends State<MojiApp> {
           }
           return HomeScreen(app: _app);
         },
+      ),
+    );
+  }
+}
+
+/// Keeps the app a readable column on wide screens instead of stretching it.
+class _WidthLimit extends StatelessWidget {
+  const _WidthLimit({required this.child});
+
+  /// Wide enough for a tablet in portrait, narrow enough to read on a desktop.
+  static const double maxWidth = 640;
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return ColoredBox(
+      color: Theme.of(context).colorScheme.surfaceContainer,
+      child: Align(
+        alignment: Alignment.topCenter,
+        child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: maxWidth), child: child),
       ),
     );
   }

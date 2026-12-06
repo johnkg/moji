@@ -75,6 +75,9 @@ class _WriteScreenState extends State<WriteScreen> with SingleTickerProviderStat
   bool _goalMet = false;
   final List<BadgeDef> _badges = [];
 
+  /// Room for the instruction (up to two lines) and the hint (up to two lines).
+  static const double _messageHeight = 96;
+
   _Target get _target => _targets[_index];
   LessonItem get _item => _target.item;
   List<List<Offset>> get _model => widget.app.strokes.strokesOf(_target.char);
@@ -238,16 +241,25 @@ class _WriteScreenState extends State<WriteScreen> with SingleTickerProviderStat
                 style: theme.textTheme.headlineSmall,
               ),
               const SizedBox(height: 4),
-              Text(_instruction(), textAlign: TextAlign.center, style: theme.textTheme.bodyLarge),
-              if (_rejected != null)
-                Padding(
-                  padding: const EdgeInsets.only(top: 4),
-                  child: Text(
-                    'Not quite. Start at the green dot and follow the numbered direction.',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(color: theme.colorScheme.error),
-                  ),
+              // Room is kept for the hint, so the "Not quite" line does not move
+              // the canvas while you write. Very large text can still grow it.
+              ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: _messageHeight),
+                child: Column(
+                  children: [
+                    Text(_instruction(), textAlign: TextAlign.center, style: theme.textTheme.bodyLarge),
+                    if (_rejected != null)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 4),
+                        child: Text(
+                          'Not quite. Start at the green dot and follow the numbered direction.',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(color: theme.colorScheme.error),
+                        ),
+                      ),
+                  ],
                 ),
+              ),
               const SizedBox(height: 12),
               Expanded(
                 child: Center(
