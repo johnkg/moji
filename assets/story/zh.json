@@ -1,0 +1,323 @@
+{
+ "lang": "zh",
+ "title": "A week in Beijing",
+ "intro": "Mark has just landed in China to stay with a friend, Lin. Each chapter opens as you finish more lessons, and uses sentences you meet in the Everyday sentences path.",
+ "chapters": [
+  {
+   "id": "zh1",
+   "title": "Landing",
+   "unlockAt": 3,
+   "scene": "Mark lands in Beijing, tired and nervous. A woman holds a sign with his name. This is Lin, his friend's sister, and the first real Mandarin conversation of the trip.",
+   "lines": [
+    {
+     "who": "Lin",
+     "native": "很高兴认识你",
+     "reading": "hěn gāoxìng rènshi nǐ",
+     "meaning": "nice to meet you"
+    },
+    {
+     "who": "Mark",
+     "native": "我叫马克",
+     "reading": "wǒ jiào Mǎkè",
+     "meaning": "my name is Mark."
+    },
+    {
+     "who": "Lin",
+     "native": "你叫什么名字",
+     "reading": "nǐ jiào shénme míngzi",
+     "meaning": "what is your name?"
+    },
+    {
+     "who": "Mark",
+     "native": "我是美国人",
+     "reading": "wǒ shì Měiguó rén",
+     "meaning": "I am American."
+    },
+    {
+     "who": "Lin",
+     "native": "你是哪国人",
+     "reading": "nǐ shì nǎ guó rén",
+     "meaning": "which country are you from?"
+    }
+   ]
+  },
+  {
+   "id": "zh2",
+   "title": "What is this?",
+   "unlockAt": 7,
+   "scene": "At the airport shop Mark points at things he cannot name. Lin helps, and he finds the toilet at last.",
+   "lines": [
+    {
+     "who": "Mark",
+     "native": "这是什么",
+     "reading": "zhè shì shénme",
+     "meaning": "what is this?"
+    },
+    {
+     "who": "Lin",
+     "native": "那是书",
+     "reading": "nà shì shū",
+     "meaning": "that is a book."
+    },
+    {
+     "who": "Mark",
+     "native": "这个多少钱",
+     "reading": "zhège duōshao qián",
+     "meaning": "how much is this?"
+    },
+    {
+     "who": "Mark",
+     "native": "厕所在哪里",
+     "reading": "cèsuǒ zài nǎlǐ",
+     "meaning": "where is the toilet?"
+    },
+    {
+     "who": "Lin",
+     "native": "对，是的",
+     "reading": "duì, shì de",
+     "meaning": "yes, that's right."
+    }
+   ]
+  },
+  {
+   "id": "zh3",
+   "title": "Which day is it?",
+   "unlockAt": 12,
+   "scene": "In the taxi Mark loses track of time. What day is it, and what time? Lin is patient.",
+   "lines": [
+    {
+     "who": "Mark",
+     "native": "现在几点",
+     "reading": "xiànzài jǐ diǎn",
+     "meaning": "what time is it now?"
+    },
+    {
+     "who": "Mark",
+     "native": "今天星期几",
+     "reading": "jīntiān xīngqī jǐ",
+     "meaning": "what day is it today?"
+    },
+    {
+     "who": "Lin",
+     "native": "明天是星期日",
+     "reading": "míngtiān shì xīngqīrì",
+     "meaning": "tomorrow is Sunday."
+    },
+    {
+     "who": "Lin",
+     "native": "我在这里",
+     "reading": "wǒ zài zhèlǐ",
+     "meaning": "I'm here."
+    },
+    {
+     "who": "Mark",
+     "native": "他是谁",
+     "reading": "tā shì shéi",
+     "meaning": "who is he?"
+    }
+   ]
+  },
+  {
+   "id": "zh4",
+   "title": "Hungry and thirsty",
+   "unlockAt": 19,
+   "scene": "After the long flight Mark is starving. He asks for what he needs, one small sentence at a time.",
+   "lines": [
+    {
+     "who": "Mark",
+     "native": "我饿了",
+     "reading": "wǒ è le",
+     "meaning": "I'm hungry."
+    },
+    {
+     "who": "Mark",
+     "native": "我渴了",
+     "reading": "wǒ kě le",
+     "meaning": "I'm thirsty."
+    },
+    {
+     "who": "Mark",
+     "native": "我要水",
+     "reading": "wǒ yào shuǐ",
+     "meaning": "I want water."
+    },
+    {
+     "who": "Mark",
+     "native": "请给我咖啡",
+     "reading": "qǐng gěi wǒ kāfēi",
+     "meaning": "coffee, please."
+    },
+    {
+     "who": "Mark",
+     "native": "我要这个",
+     "reading": "wǒ yào zhège",
+     "meaning": "I'll take this one."
+    }
+   ]
+  },
+  {
+   "id": "zh5",
+   "title": "Dinner out",
+   "unlockAt": 27,
+   "scene": "Lin takes Mark to a small restaurant near her flat. This is his first meal ordered in Mandarin.",
+   "lines": [
+    {
+     "who": "Mark",
+     "native": "请给我菜单",
+     "reading": "qǐng gěi wǒ càidān",
+     "meaning": "the menu, please."
+    },
+    {
+     "who": "Mark",
+     "native": "我想吃面条",
+     "reading": "wǒ xiǎng chī miàntiáo",
+     "meaning": "I'd like to eat noodles."
+    },
+    {
+     "who": "Lin",
+     "native": "不要辣",
+     "reading": "bú yào là",
+     "meaning": "no spice, please."
+    },
+    {
+     "who": "Mark",
+     "native": "很好吃",
+     "reading": "hěn hǎochī",
+     "meaning": "it's delicious."
+    },
+    {
+     "who": "Mark",
+     "native": "买单",
+     "reading": "mǎidān",
+     "meaning": "the bill, please."
+    }
+   ]
+  },
+  {
+   "id": "zh6",
+   "title": "Lost",
+   "unlockAt": 36,
+   "scene": "Alone for the first time, Mark takes a wrong turn. No Lin, no map. He asks a stranger the way, then hails a taxi for the last stretch.",
+   "lines": [
+    {
+     "who": "Mark",
+     "native": "我迷路了",
+     "reading": "wǒ mílù le",
+     "meaning": "I'm lost."
+    },
+    {
+     "who": "Mark",
+     "native": "地铁站在哪里",
+     "reading": "dìtiězhàn zài nǎlǐ",
+     "meaning": "where is the subway station?"
+    },
+    {
+     "who": "Stranger",
+     "native": "一直走",
+     "reading": "yìzhí zǒu",
+     "meaning": "go straight."
+    },
+    {
+     "who": "Stranger",
+     "native": "左转",
+     "reading": "zuǒ zhuǎn",
+     "meaning": "turn left."
+    },
+    {
+     "who": "Mark",
+     "native": "请停在这里",
+     "reading": "qǐng tíng zài zhèlǐ",
+     "meaning": "please stop here."
+    }
+   ]
+  },
+  {
+   "id": "zh7",
+   "title": "Say it again, slowly",
+   "unlockAt": 46,
+   "scene": "At the station a clerk speaks fast. Mark takes a breath and asks for help the polite way.",
+   "lines": [
+    {
+     "who": "Mark",
+     "native": "请再说一遍",
+     "reading": "qǐng zài shuō yí biàn",
+     "meaning": "please say it once more."
+    },
+    {
+     "who": "Mark",
+     "native": "请说慢一点",
+     "reading": "qǐng shuō màn yìdiǎn",
+     "meaning": "please speak a little slower."
+    },
+    {
+     "who": "Mark",
+     "native": "你会说英语吗",
+     "reading": "nǐ huì shuō Yīngyǔ ma",
+     "meaning": "do you speak English?"
+    },
+    {
+     "who": "Mark",
+     "native": "我会说一点中文",
+     "reading": "wǒ huì shuō yìdiǎn Zhōngwén",
+     "meaning": "I can speak a little Chinese."
+    },
+    {
+     "who": "Mark",
+     "native": "请帮帮我",
+     "reading": "qǐng bāngbang wǒ",
+     "meaning": "please help me."
+    },
+    {
+     "who": "Clerk",
+     "native": "没问题",
+     "reading": "méi wèntí",
+     "meaning": "no problem."
+    }
+   ]
+  },
+  {
+   "id": "zh8",
+   "title": "Goodbye, Beijing",
+   "unlockAt": 58,
+   "scene": "The week is over. Lin and Mark say goodbye at the airport, and Mark notices he did it all in Mandarin.",
+   "lines": [
+    {
+     "who": "Lin",
+     "native": "你好吗",
+     "reading": "nǐ hǎo ma",
+     "meaning": "how are you?"
+    },
+    {
+     "who": "Mark",
+     "native": "我很好，谢谢",
+     "reading": "wǒ hěn hǎo, xièxie",
+     "meaning": "I'm fine, thank you."
+    },
+    {
+     "who": "Mark",
+     "native": "玩得很开心",
+     "reading": "wán de hěn kāixīn",
+     "meaning": "I had a great time."
+    },
+    {
+     "who": "Lin",
+     "native": "晚安",
+     "reading": "wǎn'ān",
+     "meaning": "good night."
+    },
+    {
+     "who": "Lin",
+     "native": "明天见",
+     "reading": "míngtiān jiàn",
+     "meaning": "see you tomorrow."
+    },
+    {
+     "who": "Mark",
+     "native": "再见",
+     "reading": "zàijiàn",
+     "meaning": "goodbye"
+    }
+   ]
+  }
+ ]
+}

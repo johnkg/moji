@@ -5,12 +5,14 @@ import 'package:flutter/material.dart';
 import '../app_state.dart';
 import '../models/course.dart';
 import '../models/deck.dart';
+import '../models/story.dart';
 import '../widgets/day_rollover.dart';
 import 'browse_screen.dart';
 import 'goal_dialog.dart';
 import 'lesson_screen.dart';
 import 'locales.dart';
 import 'progress_screen.dart';
+import 'story_screen.dart';
 import 'study_screen.dart';
 import 'write_screen.dart';
 
@@ -60,6 +62,7 @@ class HomeScreen extends StatelessWidget {
               _LanguageSwitch(app: app),
               if (courses.isNotEmpty) _ContinueCard(app: app, next: next),
               if (decks.isNotEmpty) _MixedTile(app: app, lang: lang, now: now),
+              if (app.storyFor(lang) != null) _StoryCard(app: app, story: app.storyFor(lang)!),
               if (speak.isNotEmpty) ...[
                 _heading(context, 'Speak', 'Sound first. Say useful phrases and words out loud.'),
                 for (final course in speak)
@@ -124,6 +127,8 @@ class _Dashboard extends StatelessWidget {
       streakText = 'Start a streak today';
     } else if (stats.activeToday(now)) {
       streakText = '🔥 $streak-day streak';
+    } else if (stats.streakNeedsFreeze(now)) {
+      streakText = '🧊 $streak-day streak: a freeze covered your missed day. Study today.';
     } else {
       streakText = '🔥 $streak-day streak: study today to keep it';
     }
@@ -152,9 +157,51 @@ class _Dashboard extends StatelessWidget {
                 'Level ${stats.level} · ${stats.xpIntoLevel}/${100} XP to the next',
                 style: theme.textTheme.bodySmall,
               ),
+              if (stats.freezes > 0)
+                Text(
+                  '🧊 ${stats.freezes} streak ${stats.freezes == 1 ? 'freeze' : 'freezes'} saved',
+                  style: theme.textTheme.bodySmall,
+                ),
               Text('Tap to change your daily goal', style: theme.textTheme.bodySmall),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The story for this language: how many chapters are open and what opens the next.
+class _StoryCard extends StatelessWidget {
+  const _StoryCard({required this.app, required this.story});
+
+  final AppState app;
+  final Story story;
+
+  @override
+  Widget build(BuildContext context) {
+    final done = app.lessonsDone(story.lang);
+    final open = story.openCount(done);
+    final next = story.nextClosed(done);
+    final String subtitle;
+    if (open == 0) {
+      subtitle = 'Finish ${story.chapters.first.unlockAt - done} more lessons to open chapter 1.';
+    } else if (next == null) {
+      subtitle = 'All ${story.chapters.length} chapters open.';
+    } else {
+      final left = next.unlockAt - done;
+      subtitle = '$open of ${story.chapters.length} chapters open · next after $left more ${left == 1 ? 'lesson' : 'lessons'}';
+    }
+    return Card(
+      margin: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+      clipBehavior: Clip.antiAlias,
+      child: ListTile(
+        leading: const Icon(Icons.auto_stories),
+        title: Text('Story: ${story.title}'),
+        subtitle: Text(subtitle),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => StoryScreen(app: app, story: story)),
         ),
       ),
     );

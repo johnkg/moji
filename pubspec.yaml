@@ -22,6 +22,7 @@ flutter:
   assets:
     - assets/decks/
     - assets/lessons/
+    - assets/story/
     - assets/strokes/
     - assets/audio/
     - assets/audio/ja/

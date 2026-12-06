@@ -6,10 +6,12 @@ import 'models/badges.dart';
 import 'models/course.dart';
 import 'models/deck.dart';
 import 'models/stats.dart';
+import 'models/story.dart';
 import 'services/course_loader.dart';
 import 'services/deck_loader.dart';
 import 'services/progress_store.dart';
 import 'services/speaker.dart';
+import 'services/story_loader.dart';
 import 'writing/strokes.dart';
 import 'srs/scheduler.dart';
 
@@ -61,6 +63,7 @@ class AppState extends ChangeNotifier {
 
   List<Course> courses = [];
   List<Deck> decks = [];
+  List<Story> stories = [];
   Map<String, CardState> progress = {};
   Set<String> completedUnits = {};
   Stats stats = const Stats();
@@ -132,6 +135,7 @@ class AppState extends ChangeNotifier {
   Future<void> load() async {
     courses = await loadCourses();
     decks = await loadDecks();
+    stories = await loadStories();
     progress = await store.load();
     completedUnits = await store.loadCompletedUnits();
     stats = await store.loadStats();
@@ -146,6 +150,26 @@ class AppState extends ChangeNotifier {
   }
 
   /// The first unit is always open; the rest open one at a time.
+  /// Units finished in the courses of [lang]. It decides which story chapters are open.
+  int lessonsDone(String lang) {
+    var n = 0;
+    for (final course in courses) {
+      if (course.lang != lang) continue;
+      for (final unit in course.units) {
+        if (completedUnits.contains(course.keyFor(unit))) n++;
+      }
+    }
+    return n;
+  }
+
+  /// The story for [lang], or null when there is none.
+  Story? storyFor(String lang) {
+    for (final story in stories) {
+      if (story.lang == lang) return story;
+    }
+    return null;
+  }
+
   bool isUnitUnlocked(Course course, int unitIndex) {
     return unitIndex == 0 || isUnitDone(course, unitIndex - 1);
   }

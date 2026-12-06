@@ -1,0 +1,317 @@
+{
+ "lang": "ja",
+ "title": "A week in Tokyo",
+ "intro": "Mike has just landed in Japan to stay with a friend, Aki. Each chapter opens as you finish more lessons, and uses sentences you meet in the Everyday sentences path.",
+ "chapters": [
+  {
+   "id": "ja1",
+   "title": "Landing",
+   "unlockAt": 3,
+   "scene": "Mike lands at Haneda airport, tired and nervous. A woman holds a sign with his name. This is Aki, his friend's sister, and the first real Japanese conversation of the trip.",
+   "lines": [
+    {
+     "who": "Aki",
+     "native": "はじめまして",
+     "reading": "hajimemashite",
+     "meaning": "nice to meet you (first meeting)"
+    },
+    {
+     "who": "Mike",
+     "native": "わたしはマイクです",
+     "reading": "watashi wa maiku desu",
+     "meaning": "I am Mike."
+    },
+    {
+     "who": "Aki",
+     "native": "おなまえはなんですか",
+     "reading": "onamae wa nan desu ka",
+     "meaning": "what is your name?"
+    },
+    {
+     "who": "Mike",
+     "native": "アメリカからきました",
+     "reading": "amerika kara kimashita",
+     "meaning": "I came from America."
+    },
+    {
+     "who": "Mike",
+     "native": "よろしくおねがいします",
+     "reading": "yoroshiku onegaishimasu",
+     "meaning": "pleased to meet you"
+    }
+   ]
+  },
+  {
+   "id": "ja2",
+   "title": "What is this?",
+   "unlockAt": 8,
+   "scene": "At the airport shop Mike points at things he cannot name. Aki helps, and he finds the toilet at last.",
+   "lines": [
+    {
+     "who": "Mike",
+     "native": "これはなんですか",
+     "reading": "kore wa nan desu ka",
+     "meaning": "what is this?"
+    },
+    {
+     "who": "Aki",
+     "native": "それはほんです",
+     "reading": "sore wa hon desu",
+     "meaning": "that is a book."
+    },
+    {
+     "who": "Mike",
+     "native": "これはいくらですか",
+     "reading": "kore wa ikura desu ka",
+     "meaning": "how much is this?"
+    },
+    {
+     "who": "Mike",
+     "native": "トイレはどこですか",
+     "reading": "toire wa doko desu ka",
+     "meaning": "where is the toilet?"
+    },
+    {
+     "who": "Aki",
+     "native": "ここです",
+     "reading": "koko desu",
+     "meaning": "it's here."
+    }
+   ]
+  },
+  {
+   "id": "ja3",
+   "title": "Which day is it?",
+   "unlockAt": 15,
+   "scene": "On the train Mike loses track of time. What day is it, and what time? Aki is patient.",
+   "lines": [
+    {
+     "who": "Mike",
+     "native": "いまなんじですか",
+     "reading": "ima nanji desu ka",
+     "meaning": "what time is it now?"
+    },
+    {
+     "who": "Mike",
+     "native": "きょうはなんようびですか",
+     "reading": "kyou wa nanyoubi desu ka",
+     "meaning": "what day is it today?"
+    },
+    {
+     "who": "Aki",
+     "native": "あしたはにちようびです",
+     "reading": "ashita wa nichiyoubi desu",
+     "meaning": "tomorrow is Sunday."
+    },
+    {
+     "who": "Mike",
+     "native": "はい、そうです",
+     "reading": "hai, sou desu",
+     "meaning": "yes, that's right."
+    }
+   ]
+  },
+  {
+   "id": "ja4",
+   "title": "Hungry and thirsty",
+   "unlockAt": 24,
+   "scene": "After the long flight Mike is starving. He asks for what he needs, one small sentence at a time.",
+   "lines": [
+    {
+     "who": "Mike",
+     "native": "おなかがすきました",
+     "reading": "onaka ga sukimashita",
+     "meaning": "I'm hungry."
+    },
+    {
+     "who": "Mike",
+     "native": "のどがかわきました",
+     "reading": "nodo ga kawakimashita",
+     "meaning": "I'm thirsty."
+    },
+    {
+     "who": "Mike",
+     "native": "みずをください",
+     "reading": "mizu o kudasai",
+     "meaning": "water, please."
+    },
+    {
+     "who": "Mike",
+     "native": "コーヒーをおねがいします",
+     "reading": "koohii o onegaishimasu",
+     "meaning": "coffee, please."
+    },
+    {
+     "who": "Mike",
+     "native": "これをください",
+     "reading": "kore o kudasai",
+     "meaning": "I'll take this, please."
+    }
+   ]
+  },
+  {
+   "id": "ja5",
+   "title": "Dinner out",
+   "unlockAt": 34,
+   "scene": "Aki takes Mike to a small restaurant near her flat. This is his first meal ordered in Japanese.",
+   "lines": [
+    {
+     "who": "Mike",
+     "native": "メニューをください",
+     "reading": "menyuu o kudasai",
+     "meaning": "the menu, please."
+    },
+    {
+     "who": "Aki",
+     "native": "いただきます",
+     "reading": "itadakimasu",
+     "meaning": "thanks for the food (said before eating)"
+    },
+    {
+     "who": "Mike",
+     "native": "おいしかったです",
+     "reading": "oishikatta desu",
+     "meaning": "it was delicious."
+    },
+    {
+     "who": "Mike",
+     "native": "おかいけいをおねがいします",
+     "reading": "okaikei o onegaishimasu",
+     "meaning": "the bill, please."
+    },
+    {
+     "who": "Aki",
+     "native": "ごちそうさまでした",
+     "reading": "gochisousama deshita",
+     "meaning": "thanks for the meal (said after eating)"
+    }
+   ]
+  },
+  {
+   "id": "ja6",
+   "title": "Lost",
+   "unlockAt": 46,
+   "scene": "Alone for the first time, Mike takes a wrong turn. No Aki, no map. He asks a stranger the way, then hails a taxi for the last stretch.",
+   "lines": [
+    {
+     "who": "Mike",
+     "native": "みちにまよいました",
+     "reading": "michi ni mayoimashita",
+     "meaning": "I'm lost."
+    },
+    {
+     "who": "Mike",
+     "native": "えきはどこですか",
+     "reading": "eki wa doko desu ka",
+     "meaning": "where is the station?"
+    },
+    {
+     "who": "Stranger",
+     "native": "まっすぐいってください",
+     "reading": "massugu itte kudasai",
+     "meaning": "please go straight."
+    },
+    {
+     "who": "Stranger",
+     "native": "ひだりにまがってください",
+     "reading": "hidari ni magatte kudasai",
+     "meaning": "please turn left."
+    },
+    {
+     "who": "Mike",
+     "native": "ここでとめてください",
+     "reading": "koko de tomete kudasai",
+     "meaning": "please stop here."
+    }
+   ]
+  },
+  {
+   "id": "ja7",
+   "title": "Say it again, slowly",
+   "unlockAt": 60,
+   "scene": "At the station a clerk speaks fast. Mike takes a breath and asks for help the polite way.",
+   "lines": [
+    {
+     "who": "Mike",
+     "native": "もういちどおねがいします",
+     "reading": "mou ichido onegaishimasu",
+     "meaning": "once more, please."
+    },
+    {
+     "who": "Mike",
+     "native": "ゆっくりおねがいします",
+     "reading": "yukkuri onegaishimasu",
+     "meaning": "slowly, please."
+    },
+    {
+     "who": "Mike",
+     "native": "えいごがわかりますか",
+     "reading": "eigo ga wakarimasu ka",
+     "meaning": "do you understand English?"
+    },
+    {
+     "who": "Mike",
+     "native": "にほんごがすこしはなせます",
+     "reading": "nihongo ga sukoshi hanasemasu",
+     "meaning": "I can speak a little Japanese."
+    },
+    {
+     "who": "Mike",
+     "native": "たすけてください",
+     "reading": "tasukete kudasai",
+     "meaning": "please help me."
+    },
+    {
+     "who": "Clerk",
+     "native": "だいじょうぶです",
+     "reading": "daijoubu desu",
+     "meaning": "it's okay, I'm fine."
+    }
+   ]
+  },
+  {
+   "id": "ja8",
+   "title": "Goodbye, Tokyo",
+   "unlockAt": 76,
+   "scene": "The week is over. Aki and Mike say goodbye at the airport, and Mike notices he did it all in Japanese.",
+   "lines": [
+    {
+     "who": "Aki",
+     "native": "おげんきですか",
+     "reading": "ogenki desu ka",
+     "meaning": "how are you?"
+    },
+    {
+     "who": "Mike",
+     "native": "げんきです、ありがとう",
+     "reading": "genki desu, arigatou",
+     "meaning": "I'm fine, thank you."
+    },
+    {
+     "who": "Mike",
+     "native": "たのしかったです",
+     "reading": "tanoshikatta desu",
+     "meaning": "it was fun."
+    },
+    {
+     "who": "Aki",
+     "native": "おやすみなさい",
+     "reading": "oyasuminasai",
+     "meaning": "good night."
+    },
+    {
+     "who": "Aki",
+     "native": "またあした",
+     "reading": "mata ashita",
+     "meaning": "see you tomorrow."
+    },
+    {
+     "who": "Mike",
+     "native": "さようなら",
+     "reading": "sayounara",
+     "meaning": "goodbye"
+    }
+   ]
+  }
+ ]
+}

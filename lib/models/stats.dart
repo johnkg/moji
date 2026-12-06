@@ -19,6 +19,8 @@ class Stats {
     this.history = const {},
     this.lang = 'ja',
     this.lastCourse,
+    this.freezes = 0,
+    this.freezesUsed = 0,
   });
 
   static const int xpPerLevel = 100;
@@ -29,6 +31,12 @@ class Stats {
 
   /// How many days of XP history are kept.
   static const int historyDays = 30;
+
+  /// A streak freeze is earned each time the streak reaches a multiple of this.
+  static const int freezeEvery = 7;
+
+  /// Freezes that can be saved up at once.
+  static const int maxFreezes = 2;
 
   final int xp;
 
@@ -64,6 +72,11 @@ class Stats {
   final String lang;
   final String? lastCourse;
 
+  /// Streak freezes saved up, and how many have been used so far. A freeze
+  /// covers one missed day, so a single slip does not end a long streak.
+  final int freezes;
+  final int freezesUsed;
+
   int get level => xp ~/ xpPerLevel + 1;
   int get xpIntoLevel => xp % xpPerLevel;
 
@@ -73,15 +86,28 @@ class Stats {
     return '${day.year}-$m-$d';
   }
 
-  /// The streak to show now. It is still alive if the last activity was today
-  /// or yesterday; after a missed day it has ended.
-  int currentStreak(DateTime now) {
+  /// Whole days with no activity between the last active day and [now], not
+  /// counting today. Zero when the last activity was today or yesterday.
+  int missedDays(DateTime now) {
     final last = lastActiveDay;
     if (last == null) return 0;
-    final today = dayKey(now);
-    final yesterday = dayKey(DateTime(now.year, now.month, now.day - 1));
-    return (last == today || last == yesterday) ? streak : 0;
+    final then = DateTime.parse(last);
+    final gap = DateTime.utc(now.year, now.month, now.day)
+        .difference(DateTime.utc(then.year, then.month, then.day))
+        .inDays;
+    return math.max(0, gap - 1);
   }
+
+  /// The streak to show now. It is alive if the last activity was today or
+  /// yesterday, or if saved-up freezes cover every day missed since.
+  int currentStreak(DateTime now) {
+    if (lastActiveDay == null) return 0;
+    return missedDays(now) <= freezes ? streak : 0;
+  }
+
+  /// True when the streak is only alive because freezes will cover missed days.
+  bool streakNeedsFreeze(DateTime now) =>
+      currentStreak(now) > 0 && missedDays(now) > 0 && !activeToday(now);
 
   /// True when something was already done today.
   bool activeToday(DateTime now) => lastActiveDay == dayKey(now);
@@ -103,11 +129,41 @@ class Stats {
     ];
   }
 
+  /// The last seven days, with the seven before for comparison.
+  WeekRecap recap(DateTime now) {
+    final days = lastDays(14, now).map((e) => e.value).toList();
+    final before = days.take(7).toList();
+    final week = days.skip(7).toList();
+    return WeekRecap(
+      xp: week.fold(0, (a, b) => a + b),
+      previousXp: before.fold(0, (a, b) => a + b),
+      activeDays: week.where((x) => x > 0).length,
+      goalDays: week.where((x) => x >= goal).length,
+      bestDayXp: week.fold(0, math.max),
+      streak: currentStreak(now),
+      level: level,
+      freezes: freezes,
+    );
+  }
+
   /// Adds [amount] XP for activity at [now], updates the streak, the daily total and
   /// the history, and counts [reviews] graded cards and [written] written characters.
   Stats earn(int amount, DateTime now, {int reviews = 0, int written = 0}) {
     final today = dayKey(now);
-    final int nextStreak = lastActiveDay == today ? streak : currentStreak(now) + 1;
+    var nextStreak = streak;
+    var nextFreezes = freezes;
+    var used = freezesUsed;
+    if (lastActiveDay != today) {
+      final missed = missedDays(now);
+      if (lastActiveDay == null || missed > freezes) {
+        nextStreak = 1;
+      } else {
+        nextStreak = streak + 1;
+        nextFreezes -= missed; // each freeze covers one missed day
+        used += missed;
+      }
+      if (nextStreak % freezeEvery == 0) nextFreezes = math.min(maxFreezes, nextFreezes + 1);
+    }
     final newToday = xpToday(now) + amount;
 
     // Count a day towards the goal once, the first time it is reached.
@@ -133,6 +189,8 @@ class Stats {
       history: kept,
       lang: lang,
       lastCourse: lastCourse,
+      freezes: nextFreezes,
+      freezesUsed: used,
     );
   }
 
@@ -153,6 +211,8 @@ class Stats {
       history: history,
       lang: lang ?? this.lang,
       lastCourse: lastCourse ?? this.lastCourse,
+      freezes: freezes,
+      freezesUsed: freezesUsed,
     );
   }
 
@@ -172,6 +232,8 @@ class Stats {
         'hist': history,
         'lang': lang,
         'course': lastCourse,
+        'fz': freezes,
+        'fzu': freezesUsed,
       };
 
   factory Stats.fromJson(Map<String, dynamic> json) {
@@ -196,6 +258,55 @@ class Stats {
       },
       lang: (json['lang'] as String?) ?? 'ja',
       lastCourse: json['course'] as String?,
+      freezes: (json['fz'] as num?)?.toInt() ?? 0,
+      freezesUsed: (json['fzu'] as num?)?.toInt() ?? 0,
     );
+  }
+}
+
+/// One week of activity, for the weekly recap.
+class WeekRecap {
+  const WeekRecap({
+    required this.xp,
+    required this.previousXp,
+    required this.activeDays,
+    required this.goalDays,
+    required this.bestDayXp,
+    required this.streak,
+    required this.level,
+    required this.freezes,
+  });
+
+  final int xp;
+  final int previousXp;
+  final int activeDays;
+
+  /// Days that reached the daily goal.
+  final int goalDays;
+  final int bestDayXp;
+  final int streak;
+  final int level;
+  final int freezes;
+
+  /// XP compared with the week before.
+  int get change => xp - previousXp;
+
+  /// A line for comparing with last week, or null when there is nothing to compare.
+  String? get comparison {
+    if (previousXp == 0) return null;
+    if (change > 0) return '$change XP more than the week before';
+    if (change < 0) return '${-change} XP fewer than the week before';
+    return 'The same as the week before';
+  }
+
+  /// Plain text to share or paste.
+  String get summary {
+    final parts = <String>[
+      '$xp XP over $activeDays of 7 days',
+      if (goalDays > 0) 'daily goal reached $goalDays ${goalDays == 1 ? 'time' : 'times'}',
+      if (streak > 0) '$streak-day streak',
+      'level $level',
+    ];
+    return 'My week in Moji: ${parts.join(', ')}.';
   }
 }
