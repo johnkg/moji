@@ -51,6 +51,10 @@ class AppState extends ChangeNotifier {
     this.scheduler = const Sm2Scheduler(),
   });
 
+  /// Tells listeners to redraw, for time passing with nothing else changed
+  /// (a new day: today's XP restarts and the streak may be at risk).
+  void refresh() => notifyListeners();
+
   final ProgressStore store;
   final Speaker speaker;
   final Scheduler scheduler;

@@ -57,6 +57,19 @@ class Sm2Scheduler implements Scheduler {
   /// A failed card comes back after this long.
   static const Duration relearnDelay = Duration(minutes: 1);
 
+  /// Midnight at the start of the day [days] after [now], in milliseconds.
+  ///
+  /// A card that waits whole days is due at the start of that day, so one
+  /// finished on Monday evening is due on Tuesday, not on Tuesday at the same
+  /// minute. Without this, studying a little earlier each day finds nothing
+  /// to review.
+  static int dueAtDayStart(DateTime now, int days) {
+    final day = now.isUtc
+        ? DateTime.utc(now.year, now.month, now.day + days)
+        : DateTime(now.year, now.month, now.day + days);
+    return day.millisecondsSinceEpoch;
+  }
+
   @override
   CardState review(CardState? previous, Grade grade, DateTime now) {
     final reps = previous?.reps ?? 0;
@@ -102,7 +115,7 @@ class Sm2Scheduler implements Scheduler {
       lapses: lapses,
       ease: newEase,
       intervalDays: newInterval,
-      dueMs: now.add(Duration(days: newInterval)).millisecondsSinceEpoch,
+      dueMs: dueAtDayStart(now, newInterval),
     );
   }
 }

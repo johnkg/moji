@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../app_state.dart';
 import '../models/course.dart';
 import '../models/deck.dart';
+import '../widgets/day_rollover.dart';
 import 'browse_screen.dart';
 import 'goal_dialog.dart';
 import 'lesson_screen.dart';
@@ -20,6 +21,13 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return DayRollover(
+      onNewDay: app.refresh,
+      child: _scaffold(context),
+    );
+  }
+
+  Widget _scaffold(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Moji'),
