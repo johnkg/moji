@@ -5,15 +5,26 @@ void main() {
   const scheduler = Sm2Scheduler();
   final now = DateTime.utc(2026, 1, 1, 12);
 
-  int daysUntilDue(CardState state) {
-    return DateTime.fromMillisecondsSinceEpoch(state.dueMs, isUtc: true).difference(now).inDays;
-  }
+  DateTime dueDate(CardState state) =>
+      DateTime.fromMillisecondsSinceEpoch(state.dueMs, isUtc: true);
 
-  test('new card graded good is due tomorrow', () {
+  test('new card graded good is due at the start of tomorrow', () {
     final state = scheduler.review(null, Grade.good, now);
     expect(state.reps, 1);
     expect(state.intervalDays, 1);
-    expect(daysUntilDue(state), 1);
+    expect(dueDate(state), DateTime.utc(2026, 1, 2));
+  });
+
+  test('a card finished in the evening is due the next morning, not 24 hours later', () {
+    final evening = DateTime.utc(2026, 1, 1, 22, 30);
+    final state = scheduler.review(null, Grade.good, evening);
+    expect(state.isDue(DateTime.utc(2026, 1, 1, 23, 59)), isFalse);
+    expect(state.isDue(DateTime.utc(2026, 1, 2, 8)), isTrue);
+  });
+
+  test('longer waits are also whole days, counted from the start of the day', () {
+    final state = scheduler.review(null, Grade.easy, now); // four days
+    expect(dueDate(state), DateTime.utc(2026, 1, 5));
   });
 
   test('new card graded easy skips ahead four days', () {

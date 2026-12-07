@@ -5,11 +5,18 @@ import 'package:flutter/material.dart';
 import '../app_state.dart';
 import '../models/course.dart';
 import '../models/deck.dart';
+import '../models/story.dart';
+import '../social/social_controller.dart';
+import '../widgets/day_rollover.dart';
 import 'browse_screen.dart';
+import '../widgets/icon_label.dart';
+import 'friends_screen.dart';
 import 'goal_dialog.dart';
 import 'lesson_screen.dart';
 import 'locales.dart';
 import 'progress_screen.dart';
+import 'speak_screen.dart';
+import 'story_screen.dart';
 import 'study_screen.dart';
 import 'write_screen.dart';
 
@@ -20,6 +27,13 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return DayRollover(
+      onNewDay: app.refresh,
+      child: _scaffold(context),
+    );
+  }
+
+  Widget _scaffold(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Moji'),
@@ -52,6 +66,8 @@ class HomeScreen extends StatelessWidget {
               _LanguageSwitch(app: app),
               if (courses.isNotEmpty) _ContinueCard(app: app, next: next),
               if (decks.isNotEmpty) _MixedTile(app: app, lang: lang, now: now),
+              if (app.storyFor(lang) != null) _StoryCard(app: app, story: app.storyFor(lang)!),
+              if (app.social != null) _FriendsCard(social: app.social!),
               if (speak.isNotEmpty) ...[
                 _heading(context, 'Speak', 'Sound first. Say useful phrases and words out loud.'),
                 for (final course in speak)
@@ -111,13 +127,18 @@ class _Dashboard extends StatelessWidget {
     final theme = Theme.of(context);
     final stats = app.stats;
     final streak = stats.currentStreak(now);
-    final String streakText;
+    final Widget streakLine;
+    final titleStyle = theme.textTheme.titleMedium;
     if (streak == 0) {
-      streakText = 'Start a streak today';
+      streakLine = Text('Start a streak today', style: titleStyle);
     } else if (stats.activeToday(now)) {
-      streakText = '🔥 $streak-day streak';
+      streakLine = IconLabel.streak(context, '$streak-day streak', style: titleStyle);
+    } else if (stats.streakNeedsFreeze(now)) {
+      streakLine = IconLabel.freeze(
+          context, '$streak-day streak: a freeze covered your missed day. Study today.',
+          style: titleStyle);
     } else {
-      streakText = '🔥 $streak-day streak: study today to keep it';
+      streakLine = IconLabel.streak(context, '$streak-day streak: study today to keep it', style: titleStyle);
     }
     final today = stats.xpToday(now);
     final met = stats.goalMetToday(now);
@@ -131,7 +152,7 @@ class _Dashboard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(streakText, style: theme.textTheme.titleMedium),
+              streakLine,
               const SizedBox(height: 12),
               Text(
                 met ? 'Daily goal reached: $today / ${stats.goal} XP' : 'Today: $today / ${stats.goal} XP',
@@ -144,11 +165,95 @@ class _Dashboard extends StatelessWidget {
                 'Level ${stats.level} · ${stats.xpIntoLevel}/${100} XP to the next',
                 style: theme.textTheme.bodySmall,
               ),
+              if (stats.freezes > 0)
+                IconLabel.freeze(
+                  context,
+                  '${stats.freezes} streak ${stats.freezes == 1 ? 'freeze' : 'freezes'} saved',
+                  style: theme.textTheme.bodySmall,
+                ),
               Text('Tap to change your daily goal', style: theme.textTheme.bodySmall),
             ],
           ),
         ),
       ),
+    );
+  }
+}
+
+/// The story for this language: how many chapters are open and what opens the next.
+class _StoryCard extends StatelessWidget {
+  const _StoryCard({required this.app, required this.story});
+
+  final AppState app;
+  final Story story;
+
+  @override
+  Widget build(BuildContext context) {
+    final done = app.lessonsDone(story.lang);
+    final open = story.openCount(done);
+    final next = story.nextClosed(done);
+    final String subtitle;
+    if (open == 0) {
+      subtitle = 'Finish ${story.chapters.first.unlockAt - done} more lessons to open chapter 1.';
+    } else if (next == null) {
+      subtitle = 'All ${story.chapters.length} chapters open.';
+    } else {
+      final left = next.unlockAt - done;
+      subtitle = '$open of ${story.chapters.length} chapters open · next after $left more ${left == 1 ? 'lesson' : 'lessons'}';
+    }
+    return Card(
+      margin: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+      clipBehavior: Clip.antiAlias,
+      child: ListTile(
+        leading: const Icon(Icons.auto_stories),
+        title: Text('Story: ${story.title}'),
+        subtitle: Text(subtitle),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => StoryScreen(app: app, story: story)),
+        ),
+      ),
+    );
+  }
+}
+
+/// Friends and the weekly ranking. Shown only where a friends server is set up.
+class _FriendsCard extends StatelessWidget {
+  const _FriendsCard({required this.social});
+
+  final SocialController social;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: social,
+      builder: (context, _) {
+        final place = social.place;
+        final friends = social.friends.length;
+        final String subtitle;
+        if (!social.joined) {
+          subtitle = 'Study with friends and see a weekly ranking.';
+        } else if (friends == 0) {
+          subtitle = 'Add a friend with their code to compare weeks.';
+        } else if (place != null) {
+          subtitle = 'You are number $place this week among ${friends + 1}.';
+        } else {
+          subtitle = '$friends ${friends == 1 ? 'friend' : 'friends'}';
+        }
+        return Card(
+          margin: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+          clipBehavior: Clip.antiAlias,
+          child: ListTile(
+            leading: const Icon(Icons.group),
+            title: const Text('Friends'),
+            subtitle: Text(subtitle),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => FriendsScreen(social: social)),
+            ),
+          ),
+        );
+      },
     );
   }
 }
@@ -320,6 +425,18 @@ class _UnitTile extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             if (done) const Text('Redo'),
+            if (unlocked && course.isSpeaking)
+              IconButton(
+                tooltip: 'Say these aloud',
+                icon: const Icon(Icons.mic),
+                onPressed: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => SpeakScreen(app: app, course: course, unitIndex: unitIndex),
+                    ),
+                  );
+                },
+              ),
             if (unlocked && !course.isSpeaking && canWrite)
               IconButton(
                 tooltip: 'Learn to write these',
@@ -406,21 +523,28 @@ class _MixedTile extends StatelessWidget {
     } else {
       subtitle = 'Nothing due yet. Finish a lesson to start';
     }
+    // Nothing to review: a quiet card with readable text, not a faded-out one. Disabled colours on
+    // the tinted card fall well below 4.5:1.
+    final ready = due > 0 || weak > 0;
+    final scheme = Theme.of(context).colorScheme;
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-      color: Theme.of(context).colorScheme.primaryContainer,
+      color: ready ? scheme.primaryContainer : scheme.surfaceContainerHigh,
       child: ListTile(
         leading: const Icon(Icons.shuffle),
         title: const Text('Mixed review'),
         subtitle: Text(subtitle),
-        enabled: due > 0 || weak > 0,
-        onTap: () {
-          Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (_) => StudyScreen(app: app, mixedLang: lang, practiceMore: due == 0),
-            ),
-          );
-        },
+        textColor: ready ? null : scheme.onSurfaceVariant,
+        iconColor: ready ? null : scheme.onSurfaceVariant,
+        onTap: ready
+            ? () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => StudyScreen(app: app, mixedLang: lang, practiceMore: due == 0),
+                  ),
+                );
+              }
+            : null,
       ),
     );
   }

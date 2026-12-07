@@ -1,11 +1,12 @@
-import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
 import '../app_state.dart';
+import '../widgets/xp_bars.dart';
 import '../models/badges.dart';
 import 'goal_dialog.dart';
 import 'locales.dart';
+import 'recap_screen.dart';
 
 /// Totals, the last week, what to work on, and badges.
 class ProgressScreen extends StatelessWidget {
@@ -25,6 +26,7 @@ class ProgressScreen extends StatelessWidget {
             padding: const EdgeInsets.all(12),
             children: [
               _Summary(app: app, now: now),
+              _RecapEntry(app: app, now: now),
               _Week(app: app, now: now),
               for (final lang in const ['ja', 'zh']) _LanguageCard(app: app, lang: lang, now: now),
               _WeakCards(app: app),
@@ -43,6 +45,30 @@ Widget _heading(BuildContext context, String text) {
     padding: const EdgeInsets.fromLTRB(4, 12, 4, 6),
     child: Text(text, style: Theme.of(context).textTheme.titleMedium),
   );
+}
+
+/// A link to the weekly recap, with the week in one line.
+class _RecapEntry extends StatelessWidget {
+  const _RecapEntry({required this.app, required this.now});
+
+  final AppState app;
+  final DateTime now;
+
+  @override
+  Widget build(BuildContext context) {
+    final recap = app.stats.recap(now);
+    return Card(
+      child: ListTile(
+        leading: const Icon(Icons.calendar_view_week),
+        title: const Text('Your week'),
+        subtitle: Text('${recap.xp} XP · ${recap.activeDays} of 7 days'),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => RecapScreen(app: app)),
+        ),
+      ),
+    );
+  }
 }
 
 class _Summary extends StatelessWidget {
@@ -103,15 +129,11 @@ class _Week extends StatelessWidget {
   final AppState app;
   final DateTime now;
 
-  static const List<String> _letters = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final days = app.stats.lastDays(7, now);
     final goal = app.stats.goal;
-    final top = math.max(goal, days.fold<int>(1, (m, e) => math.max(m, e.value)));
-    const barArea = 90.0;
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -120,42 +142,10 @@ class _Week extends StatelessWidget {
           children: [
             Text('Last 7 days', style: theme.textTheme.titleMedium),
             const SizedBox(height: 4),
-            Text('Bars show XP. A full-colour bar means you reached your goal.',
+            Text('Bars show XP. A bar with a tick means you reached your goal.',
                 style: theme.textTheme.bodySmall),
             const SizedBox(height: 12),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                for (final day in days)
-                  Expanded(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text('${day.value}', style: theme.textTheme.labelSmall),
-                        const SizedBox(height: 2),
-                        SizedBox(
-                          height: barArea,
-                          child: Align(
-                            alignment: Alignment.bottomCenter,
-                            child: Container(
-                              width: 22,
-                              height: day.value == 0 ? 3 : barArea * day.value / top,
-                              decoration: BoxDecoration(
-                                color: day.value >= goal
-                                    ? theme.colorScheme.primary
-                                    : theme.colorScheme.primary.withValues(alpha: 0.4),
-                                borderRadius: BorderRadius.circular(4),
-                              ),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(_letters[day.key.weekday - 1], style: theme.textTheme.labelMedium),
-                      ],
-                    ),
-                  ),
-              ],
-            ),
+            XpBars(days: days, goal: goal),
           ],
         ),
       ),

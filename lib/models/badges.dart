@@ -169,6 +169,20 @@ List<BadgeDef> buildBadges(List<Course> courses) {
       icon: Icons.brush,
       earned: (c) => c.stats.written >= 50,
     ),
+    BadgeDef(
+      id: 'spoken_10',
+      title: 'Out loud',
+      description: 'Say 10 phrases aloud and get them right.',
+      icon: Icons.record_voice_over,
+      earned: (c) => c.stats.spoken >= 10,
+    ),
+    BadgeDef(
+      id: 'spoken_50',
+      title: 'Chatterbox',
+      description: 'Say 50 phrases aloud and get them right.',
+      icon: Icons.campaign,
+      earned: (c) => c.stats.spoken >= 50,
+    ),
     for (final course in courses)
       if (course.units.isNotEmpty)
         BadgeDef(

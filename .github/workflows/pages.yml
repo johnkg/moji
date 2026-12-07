@@ -37,9 +37,17 @@ jobs:
 
       - run: flutter test
 
-      # GitHub Pages serves the site under /<repo name>/.
+      # GitHub Pages serves the site under /<repo name>/. The Supabase secrets switch on the
+      # friends feature; when they are empty the app builds without it (docs/social-setup.md).
       - name: Build web
-        run: flutter build web --release --base-href "/${{ github.event.repository.name }}/"
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: >
+          flutter build web --release
+          --base-href "/${{ github.event.repository.name }}/"
+          --dart-define=SUPABASE_URL="$SUPABASE_URL"
+          --dart-define=SUPABASE_ANON_KEY="$SUPABASE_ANON_KEY"
 
       - uses: actions/upload-pages-artifact@v3
         with:

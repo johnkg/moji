@@ -6,10 +6,14 @@ import 'models/badges.dart';
 import 'models/course.dart';
 import 'models/deck.dart';
 import 'models/stats.dart';
+import 'models/story.dart';
+import 'speech/speech_check.dart';
 import 'services/course_loader.dart';
 import 'services/deck_loader.dart';
 import 'services/progress_store.dart';
 import 'services/speaker.dart';
+import 'services/story_loader.dart';
+import 'social/social_controller.dart';
 import 'writing/strokes.dart';
 import 'srs/scheduler.dart';
 
@@ -49,14 +53,24 @@ class AppState extends ChangeNotifier {
     required this.store,
     required this.speaker,
     this.scheduler = const Sm2Scheduler(),
+    this.listener = const UnavailableListener(),
   });
+
+  /// Tells listeners to redraw, for time passing with nothing else changed
+  /// (a new day: today's XP restarts and the streak may be at risk).
+  void refresh() => notifyListeners();
 
   final ProgressStore store;
   final Speaker speaker;
   final Scheduler scheduler;
+  final SpeechListener listener;
+
+  /// Friends and the weekly ranking. Null where there is no server.
+  SocialController? social;
 
   List<Course> courses = [];
   List<Deck> decks = [];
+  List<Story> stories = [];
   Map<String, CardState> progress = {};
   Set<String> completedUnits = {};
   Stats stats = const Stats();
@@ -64,6 +78,9 @@ class AppState extends ChangeNotifier {
 
   /// XP for writing one character from memory.
   static const int writeXp = 5;
+
+  /// XP for saying a phrase aloud and being understood.
+  static const int speakXp = 3;
 
   /// XP for finishing a unit the first time, and for redoing one.
   static const int unitXp = 20;
@@ -95,10 +112,10 @@ class AppState extends ChangeNotifier {
 
   /// Adds XP and counters, checks the daily goal and the badges, and keeps the
   /// course last worked on. The caller saves.
-  void _record(int xp, DateTime now, {int reviews = 0, int written = 0, String? course}) {
+  void _record(int xp, DateTime now, {int reviews = 0, int written = 0, int spoken = 0, String? course}) {
     final today = Stats.dayKey(now);
     final counted = stats.goalDay == today;
-    stats = stats.earn(xp, now, reviews: reviews, written: written);
+    stats = stats.earn(xp, now, reviews: reviews, written: written, spoken: spoken);
     if (!counted && stats.goalDay == today) _goalJustMet = true;
     if (course != null) stats = stats.copyWith(lastCourse: course);
     final context = BadgeContext(stats: stats, completedUnits: completedUnits, courses: courses);
@@ -110,6 +127,7 @@ class AppState extends ChangeNotifier {
       }
     }
     if (earned.length != stats.badges.length) stats = stats.copyWith(badges: earned);
+    social?.scheduleSync();
   }
 
   Future<void> setGoal(int goal) async {
@@ -128,10 +146,12 @@ class AppState extends ChangeNotifier {
   Future<void> load() async {
     courses = await loadCourses();
     decks = await loadDecks();
+    stories = await loadStories();
     progress = await store.load();
     completedUnits = await store.loadCompletedUnits();
     stats = await store.loadStats();
     strokes = await loadStrokes();
+    await social?.load();
     notifyListeners();
   }
 
@@ -142,6 +162,26 @@ class AppState extends ChangeNotifier {
   }
 
   /// The first unit is always open; the rest open one at a time.
+  /// Units finished in the courses of [lang]. It decides which story chapters are open.
+  int lessonsDone(String lang) {
+    var n = 0;
+    for (final course in courses) {
+      if (course.lang != lang) continue;
+      for (final unit in course.units) {
+        if (completedUnits.contains(course.keyFor(unit))) n++;
+      }
+    }
+    return n;
+  }
+
+  /// The story for [lang], or null when there is none.
+  Story? storyFor(String lang) {
+    for (final story in stories) {
+      if (story.lang == lang) return story;
+    }
+    return null;
+  }
+
   bool isUnitUnlocked(Course course, int unitIndex) {
     return unitIndex == 0 || isUnitDone(course, unitIndex - 1);
   }
@@ -174,8 +214,8 @@ class AppState extends ChangeNotifier {
   }
 
   /// Adds XP outside a lesson or review, for example after a writing exercise.
-  Future<void> awardXp(int amount, DateTime now, {int written = 0}) async {
-    _record(amount, now, written: written);
+  Future<void> awardXp(int amount, DateTime now, {int written = 0, int spoken = 0}) async {
+    _record(amount, now, written: written, spoken: spoken);
     notifyListeners();
     await store.saveStats(stats);
   }

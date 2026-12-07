@@ -342,7 +342,7 @@ ZH = [
    "Words for buying things. In speech, prices use 块 (kuài) for yuan: 十块 is ten yuan.",
   ], [
    ("钱", "qián", "money", "Rising tone."),
-   ("块", "kuài", "yuan (kuài)", "The spoken word for the yuan, the Chinese currency."),
+   ("块", "kuài", "yuan (spoken)", "The spoken word for the yuan, the Chinese currency."),
    ("多少", "duōshao", "how many?", "Ask it when you point at things to count."),
    ("贵", "guì", "expensive", "Close to 'gway', with a sharp fall."),
    ("便宜", "piányi", "cheap", "Rising, then light."),
