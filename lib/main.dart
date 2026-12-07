@@ -7,6 +7,7 @@ import 'services/speaker.dart';
 import 'social/social_controller.dart';
 import 'social/social_service.dart';
 import 'speech/device_listener.dart';
+import 'theme/app_theme.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -28,29 +29,31 @@ class _MojiAppState extends State<MojiApp> {
     store: SharedPrefsProgressStore(),
     speaker: RecordedSpeaker.standard(),
     listener: DeviceSpeechListener(),
-  );
+  )..theme = ThemeController(store: SharedPrefsThemeStore());
   late final Future<void> _loading = () {
     // The friends server is set when building: --dart-define=SUPABASE_URL=... --dart-define=SUPABASE_ANON_KEY=...
     final service = SupabaseSocialService(url: _supabaseUrl, anonKey: _supabaseKey);
     if (service.configured) {
       _app.social = SocialController(service: service, store: SharedPrefsSocialStore(), stats: () => _app.stats);
     }
-    return _app.load();
+    return Future.wait([_app.load(), _app.theme!.load()]);
   }();
 
   @override
   Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: _app.theme!,
+      builder: (context, _) => _materialApp(),
+    );
+  }
+
+  Widget _materialApp() {
     return MaterialApp(
       title: 'Moji',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorSchemeSeed: Colors.teal,
-        useMaterial3: true,
-        // Buttons keep a 48 px tap target, also in a desktop browser, where
-        // the adaptive defaults shrink them (compact density, no padding).
-        visualDensity: VisualDensity.standard,
-        materialTapTargetSize: MaterialTapTargetSize.padded,
-      ),
+      theme: buildTheme(Brightness.light),
+      darkTheme: buildTheme(Brightness.dark),
+      themeMode: _app.theme!.mode,
       builder: (context, child) => _WidthLimit(child: child!),
       home: FutureBuilder<void>(
         future: _loading,

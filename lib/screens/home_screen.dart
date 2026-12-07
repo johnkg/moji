@@ -9,6 +9,7 @@ import '../models/story.dart';
 import '../social/social_controller.dart';
 import '../widgets/day_rollover.dart';
 import 'browse_screen.dart';
+import '../theme/app_theme.dart';
 import '../widgets/icon_label.dart';
 import 'friends_screen.dart';
 import 'goal_dialog.dart';
@@ -38,6 +39,7 @@ class HomeScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Moji'),
         actions: [
+          if (app.theme != null) _ThemeMenu(theme: app.theme!),
           IconButton(
             tooltip: 'Your progress',
             icon: const Icon(Icons.insights),
@@ -254,6 +256,31 @@ class _FriendsCard extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+}
+
+/// Choose light, dark, or follow the device.
+class _ThemeMenu extends StatelessWidget {
+  const _ThemeMenu({required this.theme});
+
+  final ThemeController theme;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: theme,
+      builder: (context, _) => PopupMenuButton<ThemeMode>(
+        tooltip: 'Appearance',
+        icon: Icon(Theme.of(context).brightness == Brightness.dark ? Icons.dark_mode : Icons.light_mode),
+        initialValue: theme.mode,
+        onSelected: theme.set,
+        itemBuilder: (_) => const [
+          PopupMenuItem(value: ThemeMode.system, child: Text('Same as device')),
+          PopupMenuItem(value: ThemeMode.light, child: Text('Light')),
+          PopupMenuItem(value: ThemeMode.dark, child: Text('Dark')),
+        ],
+      ),
     );
   }
 }

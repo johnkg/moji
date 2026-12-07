@@ -1,3 +1,4 @@
+import '../theme/app_theme.dart';
 import '../widgets/icon_label.dart';
 import '../widgets/title_text.dart';
 import 'dart:math' as math;
@@ -409,7 +410,7 @@ class _LessonScreenState extends State<LessonScreen> {
                   context,
                   exercise.options[_placed[n]],
                   answered
-                      ? (correct ? const Color(0xFFB7E4C7) : theme.colorScheme.errorContainer)
+                      ? (correct ? successContainer(context) : theme.colorScheme.errorContainer)
                       : theme.colorScheme.primaryContainer,
                   answered ? null : () => _unplace(n),
                 ),
@@ -472,8 +473,8 @@ class _LessonScreenState extends State<LessonScreen> {
     Color background = scheme.secondaryContainer;
     Color foreground = scheme.onSecondaryContainer;
     if (answered && option == exercise.answer) {
-      background = const Color(0xFFB7E4C7);
-      foreground = Colors.black87;
+      background = successContainer(context);
+      foreground = onSuccessContainer(context);
     } else if (answered && option == _picked) {
       background = scheme.errorContainer;
       foreground = scheme.onErrorContainer;
@@ -510,7 +511,7 @@ class _LessonScreenState extends State<LessonScreen> {
     return Column(
       children: [
         const SizedBox(height: 24),
-        const Icon(Icons.check_circle, size: 72, color: Colors.green),
+        Icon(Icons.check_circle, size: 72, color: successColor(context)),
         const SizedBox(height: 16),
         Text('Unit complete', style: theme.textTheme.headlineSmall),
         const SizedBox(height: 12),

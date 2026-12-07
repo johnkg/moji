@@ -6,6 +6,7 @@ import 'models/badges.dart';
 import 'models/course.dart';
 import 'models/deck.dart';
 import 'models/stats.dart';
+import 'theme/app_theme.dart';
 import 'models/story.dart';
 import 'speech/speech_check.dart';
 import 'services/course_loader.dart';
@@ -67,6 +68,9 @@ class AppState extends ChangeNotifier {
 
   /// Friends and the weekly ranking. Null where there is no server.
   SocialController? social;
+
+  /// The light/dark choice. Null in tests that do not care.
+  ThemeController? theme;
 
   List<Course> courses = [];
   List<Deck> decks = [];
