@@ -1,3 +1,4 @@
+import '../theme/app_theme.dart';
 import '../widgets/title_text.dart';
 import 'package:flutter/material.dart';
 
@@ -206,7 +207,7 @@ class _SpeakScreenState extends State<SpeakScreen> {
         );
       case _Phase.result:
         final heard = _score?.heard ?? '';
-        final color = _good ? Colors.green.shade700 : theme.colorScheme.onSurface;
+        final color = _good ? successColor(context) : theme.colorScheme.onSurface;
         return Column(
           children: [
             if (heard.isNotEmpty)
@@ -279,7 +280,7 @@ class _SpeakScreenState extends State<SpeakScreen> {
                   child: Column(
                     children: [
                       const SizedBox(height: 24),
-                      const Icon(Icons.record_voice_over, size: 72, color: Colors.green),
+                      Icon(Icons.record_voice_over, size: 72, color: successColor(context)),
                       const SizedBox(height: 16),
                       Text('Speaking practice done', style: theme.textTheme.headlineSmall),
                       const SizedBox(height: 12),

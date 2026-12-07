@@ -1,3 +1,4 @@
+import '../theme/app_theme.dart';
 import '../widgets/title_text.dart';
 import 'package:flutter/material.dart';
 
@@ -335,7 +336,7 @@ class _WriteScreenState extends State<WriteScreen> with SingleTickerProviderStat
                   child: Column(
                     children: [
                       const SizedBox(height: 24),
-                      const Icon(Icons.check_circle, size: 72, color: Colors.green),
+                      Icon(Icons.check_circle, size: 72, color: successColor(context)),
                       const SizedBox(height: 16),
                       Text('Writing practice done', style: theme.textTheme.headlineSmall),
                       const SizedBox(height: 12),
