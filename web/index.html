@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!--
+    The build replaces this with the base path, so the app works from a sub-folder
+    such as GitHub Pages (flutter build web --base-href "/moji/").
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="Learn to read, write and say basic Japanese and Mandarin. Works offline.">
+
+  <!-- The browser's address bar and the installed app's title bar match the app. -->
+  <meta name="theme-color" content="#F4FBF9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0E1514" media="(prefers-color-scheme: dark)">
+
+  <!-- iOS: run full screen when added to the home screen -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Moji">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <link rel="manifest" href="manifest.json">
+
+  <title>Moji</title>
+
+  <script>
+    // Chrome and Edge offer the install prompt once, possibly before the app has started. Keep it,
+    // and tell the app (lib/platform/install_web.dart) when it arrives.
+    window.addEventListener('beforeinstallprompt', function (event) {
+      event.preventDefault();
+      window.mojiInstallEvent = event;
+      window.dispatchEvent(new Event('moji-install'));
+    });
+
+    // Keep the whole app on the device so it opens with no connection (sw.js). It starts once the app
+    // has drawn its first screen, so the 17 MB download does not slow the first launch.
+    if ('serviceWorker' in navigator) {
+      var started = false;
+      var registerWorker = function () {
+        if (started) return;
+        started = true;
+        navigator.serviceWorker.register('sw.js').catch(function (e) {
+          console.warn('Offline support is off:', e);
+        });
+      };
+      window.addEventListener('flutter-first-frame', registerWorker);
+      window.addEventListener('load', function () { setTimeout(registerWorker, 20000); });
+    }
+  </script>
+</head>
+<body>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

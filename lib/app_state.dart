@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'models/badges.dart';
 import 'models/course.dart';
 import 'models/deck.dart';
+import 'backup/backup.dart';
 import 'models/stats.dart';
 import 'theme/app_theme.dart';
 import 'models/story.dart';
@@ -157,6 +158,30 @@ class AppState extends ChangeNotifier {
     strokes = await loadStrokes();
     await social?.load();
     notifyListeners();
+  }
+
+  // Backup
+
+  /// What is on this device now, as a backup.
+  BackupData snapshot() => BackupData(
+        progress: Map.of(progress),
+        units: Set.of(completedUnits),
+        stats: stats,
+      );
+
+  /// Replaces what is on this device with [data], saving it first, and returns what was replaced
+  /// so the caller can offer an undo.
+  Future<BackupData> restore(BackupData data) async {
+    final before = snapshot();
+    progress = Map.of(data.progress);
+    completedUnits = Set.of(data.units);
+    stats = data.stats;
+    await store.saveCompletedUnits(completedUnits);
+    await store.save(progress);
+    await store.saveStats(stats);
+    notifyListeners();
+    social?.scheduleSync();
+    return before;
   }
 
   // Lessons

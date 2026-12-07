@@ -48,6 +48,8 @@ Each language has two paths. Units unlock in order inside each path.
 - **Story** (each language): a trip told in 8 chapters (Mike in Tokyo, Mark in Beijing). Each chapter is a short scene and 4 to 6 spoken lines taken from the Everyday sentences path, so every line has a recorded clip. A chapter opens as you finish lessons in that language, and the English can be hidden to read and listen first.
 - **Your week** (on the progress screen): XP, days studied, days at your goal, a day-by-day chart, the streak and freezes, and a line comparing with the week before. "Copy my week" puts a one-line summary on the clipboard to share.
 - **Dark mode**: follows the device by default. The moon/sun icon on the home screen switches between Same as device, Light and Dark, and the choice is remembered. Colours come from one seed for both themes; the green "right" colours have separate light and dark values that keep 4.5:1 contrast (`lib/theme/app_theme.dart`).
+- **Install and offline**: Moji is a PWA. Chrome and Edge offer an install icon in the address bar, Android and desktop get an **Install app** button in Settings, and on iPhone use Share, then Add to Home Screen. After the first visit the whole app (lessons, audio, drawing engine, about 17 MB) is kept on the device and opens with no connection. A new deploy replaces the kept copy by itself. Details below.
+- **Backup and restore** (Settings, the gear icon): progress lives only in the browser, so Save backup file downloads one JSON file with your flashcards, finished lessons and stats. Restore from file (or paste copied text) shows what is on this device next to what is in the backup, asks first, and offers Undo. The friends identity and the theme are not in a backup.
 - **Say it aloud** (speaking units): the microphone listens, and the phrase is scored loosely against what you should have said, so an accent is not penalised, only wrong words. Each phrase said well earns 3 XP once. If the browser has no speech recognition (Firefox) or the microphone is blocked, it falls back to repeat-after-me with no XP. Skip and Try again are always there. Best in Chrome or Edge; recognition runs on the browser's own service, so it needs a connection.
 - **Friends and weekly ranking** (optional): add friends by a private code and compare XP from Monday, streaks and a "together" streak. It needs a small server and is hidden until one is configured: see [docs/social-setup.md](docs/social-setup.md). The server SQL is `backend/schema.sql`.
 - XP, levels and a daily streak. A unit gives 20 XP (5 on a redo) plus 2 per exercise right first try; a flashcard not marked Again gives 2. A level is 100 XP. The streak counts days in a row with any activity.
@@ -74,6 +76,15 @@ All deck content is hand-written for this project.
 **Make Me a Hanzi** via hanzi-writer-data (stroke order of the Mandarin hanzi, `assets/strokes/zh_hanzi.json`): outlines from Arphic Technology fonts, Arphic Public License, text in `assets/strokes/ARPHICPL.TXT`. The file is a modified version (centre lines only, rescaled). Regenerate with `tool/gen_hanzi_strokes.py`.
 
 When adding CC-CEDICT, JMdict, KanjiVG or Tatoeba data, record the licence here.
+
+## Install and offline: how it works
+
+- `web/` is committed: `index.html`, `manifest.json`, icons, `flutter_bootstrap.js` and `sw.js`. Flutter's own service worker is deprecated and only removes itself, so `flutter_bootstrap.js` leaves it out and `index.html` registers Moji's `sw.js` after the first screen is drawn.
+- `sw.js` is a template. After `flutter build web`, run `python3 tool/make_sw.py build/web` (CI does). It writes a version (a hash of the files) and the list of files to keep. With no version stamped, the worker only keeps what you visit.
+- Install keeps files a few at a time, skips ones it already has, retries failures, and fails (to be retried on the next visit) rather than switching to a copy with holes in it.
+- Only the drawing engine build the browser uses is kept up front (Chrome and Edge versus the rest), about 17 MB in Chrome. Friends requests and anything off-site are never kept.
+- Icons are drawn by `python3 tool/gen_icons.py` (needs Pillow and a CJK font). The manifest colours match the app's teal.
+- Back up before clearing browser data: removing site data also removes the kept copy and the progress.
 
 ## Next
 

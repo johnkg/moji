@@ -26,10 +26,6 @@ jobs:
           channel: stable
           cache: true
 
-      # web/ is not committed; generate it. Existing lib/ and pubspec are kept.
-      - name: Generate web platform files
-        run: flutter create . --platforms=web
-
       - run: flutter pub get
 
       # Fail on errors only, not on lints.
@@ -48,6 +44,10 @@ jobs:
           --base-href "/${{ github.event.repository.name }}/"
           --dart-define=SUPABASE_URL="$SUPABASE_URL"
           --dart-define=SUPABASE_ANON_KEY="$SUPABASE_ANON_KEY"
+
+      # Writes the version and file list into sw.js so the app works offline (web/sw.js).
+      - name: Stamp the service worker
+        run: python3 tool/make_sw.py build/web
 
       - uses: actions/upload-pages-artifact@v3
         with:
