@@ -13,6 +13,7 @@ import '../theme/app_theme.dart';
 import '../widgets/icon_label.dart';
 import 'friends_screen.dart';
 import 'goal_dialog.dart';
+import 'settings_screen.dart';
 import 'lesson_screen.dart';
 import 'locales.dart';
 import 'progress_screen.dart';
@@ -40,6 +41,13 @@ class HomeScreen extends StatelessWidget {
         title: const Text('Moji'),
         actions: [
           if (app.theme != null) _ThemeMenu(theme: app.theme!),
+          IconButton(
+            tooltip: 'Settings and backup',
+            icon: const Icon(Icons.settings),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => SettingsScreen(app: app)),
+            ),
+          ),
           IconButton(
             tooltip: 'Your progress',
             icon: const Icon(Icons.insights),
