@@ -61,9 +61,10 @@ void main() {
     expect(find.text('Mixed review'), findsOneWidget);
     expect(find.text('Speak'), findsOneWidget);
     expect(find.text('Read'), findsOneWidget);
-    expect(find.text('All flashcard decks'), findsOneWidget);
-    // Collapsed courses show how far you are, without listing every unit.
     expect(find.textContaining('0 of'), findsWidgets);
+    await tester.tap(find.text('Review'));
+    await tester.pumpAndSettle();
+    expect(find.text('All flashcard decks'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

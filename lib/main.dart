@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'app_state.dart';
 import 'screens/home_screen.dart';
+import 'screens/welcome_screen.dart';
 import 'services/progress_store.dart';
 import 'services/speaker.dart';
 import 'social/social_controller.dart';
@@ -30,13 +31,15 @@ class _MojiAppState extends State<MojiApp> {
     speaker: RecordedSpeaker.standard(),
     listener: DeviceSpeechListener(),
   )..theme = ThemeController(store: SharedPrefsThemeStore());
-  late final Future<void> _loading = () {
+  bool _welcome = false;
+  late final Future<void> _loading = () async {
     // The friends server is set when building: --dart-define=SUPABASE_URL=... --dart-define=SUPABASE_ANON_KEY=...
     final service = SupabaseSocialService(url: _supabaseUrl, anonKey: _supabaseKey);
     if (service.configured) {
       _app.social = SocialController(service: service, store: SharedPrefsSocialStore(), stats: () => _app.stats);
     }
-    return Future.wait([_app.load(), _app.theme!.load()]);
+    await Future.wait([_app.load(), _app.theme!.load()]);
+    _welcome = !await SharedPrefsProgressStore.hasSavedStudy();
   }();
 
   @override
@@ -71,6 +74,7 @@ class _MojiAppState extends State<MojiApp> {
           if (snapshot.connectionState != ConnectionState.done) {
             return const Scaffold(body: Center(child: CircularProgressIndicator()));
           }
+          if (_welcome) return WelcomeScreen(app: _app, onDone: () => setState(() => _welcome = false));
           return HomeScreen(app: _app);
         },
       ),

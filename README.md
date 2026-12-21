@@ -2,7 +2,17 @@
 
 Learn to read and speak basic Japanese and Mandarin. Flutter, web-first.
 
-**Status: v1.3. Compiled, tested and deployed by CI. Katakana, XP/streak and writing practice are new and not yet run by hand.**
+## Version 2.0
+
+New learners choose Japanese or Mandarin, a starting course and a daily XP goal. Saved learners skip setup. The existing progress and backup formats are unchanged.
+
+- **Learn** shows the next unit and a connected course roadmap. Tap locked units for prerequisites.
+- **Practice** opens speaking and handwriting drills for unlocked material.
+- **Explore** includes chapter stories and a phrasebook with audio.
+- **Review** groups due cards, weak cards and individual decks.
+- **Profile** covers goals, progress, friends when configured, and backups.
+
+Lessons show the current phase, answer feedback, first-try score and a shortcut to the next unit.
 
 ## First run
 
@@ -22,7 +32,7 @@ One-time setup: repo Settings > Pages > Source: **GitHub Actions**. Free Pages n
 
 Site: https://johnkg.github.io/moji/
 
-## What v1.3 does
+## Course content
 
 Each language has two paths. Units unlock in order inside each path.
 
