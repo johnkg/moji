@@ -4,6 +4,9 @@ import 'package:moji/app_state.dart';
 import 'package:moji/screens/home_screen.dart';
 import 'package:moji/screens/progress_screen.dart';
 
+import 'package:moji/screens/speak_screen.dart';
+import 'package:moji/theme/app_theme.dart';
+
 import 'test_helpers.dart';
 
 // Run from the project root: flutter test
@@ -25,6 +28,28 @@ Future<void> _pump(WidgetTester tester, Widget screen) async {
 }
 
 void main() {
+  for (final width in [320.0, 1080.0]) {
+    testWidgets('recommended speaking practice follows the language at width $width', (tester) async {
+      final app = _app();
+      tester.view.physicalSize = Size(width, 800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(MaterialApp(
+        theme: buildTheme(width < 900 ? Brightness.dark : Brightness.light),
+        home: HomeScreen(app: app),
+      ));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      await tester.tap(find.text('中文'));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      await tester.tap(find.text('Say it aloud'));
+      await tester.pumpAndSettle();
+      expect(tester.widget<SpeakScreen>(find.byType(SpeakScreen)).course.lang, 'zh');
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   testWidgets('home shows the dashboard, language switch, Continue and course sections', (tester) async {
     final app = _app();
     await _pump(tester, HomeScreen(app: app));

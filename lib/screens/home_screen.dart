@@ -38,7 +38,12 @@ class HomeScreen extends StatelessWidget {
   Widget _scaffold(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Moji'),
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+        title: const Row(mainAxisSize: MainAxisSize.min, children: [
+          Icon(Icons.spa_rounded, color: Color(0xffef7657), size: 30),
+          SizedBox(width: 7),
+          Text('Moji', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 26, letterSpacing: -1))
+        ]),
         actions: [
           if (app.theme != null) _ThemeMenu(theme: app.theme!),
           IconButton(
@@ -69,42 +74,59 @@ class HomeScreen extends StatelessWidget {
           final next = app.nextUnit(lang);
           final speak = courses.where((c) => c.isSpeaking).toList();
           final read = courses.where((c) => !c.isSpeaking).toList();
-          return ListView(
-            padding: const EdgeInsets.only(bottom: 24),
-            children: [
-              _Dashboard(app: app, now: now),
-              _LanguageSwitch(app: app),
-              if (courses.isNotEmpty) _ContinueCard(app: app, next: next),
-              if (decks.isNotEmpty) _MixedTile(app: app, lang: lang, now: now),
-              if (app.storyFor(lang) != null) _StoryCard(app: app, story: app.storyFor(lang)!),
-              if (app.social != null) _FriendsCard(social: app.social!),
-              if (speak.isNotEmpty) ...[
-                _heading(context, 'Speak', 'Sound first. Say useful phrases and words out loud.'),
-                for (final course in speak)
-                  _CourseTile(app: app, course: course, open: next?.course.id == course.id),
-              ],
-              if (read.isNotEmpty) ...[
-                _heading(context, 'Read', 'Characters, words and sentences. Units unlock in order.'),
-                for (final course in read)
-                  _CourseTile(app: app, course: course, open: next?.course.id == course.id),
-              ],
-              if (decks.isNotEmpty) ...[
-                _heading(context, 'Flashcards', 'Finished lessons come back here for review.'),
-                Card(
-                  margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                  clipBehavior: Clip.antiAlias,
-                  child: ExpansionTile(
-                    key: const PageStorageKey<String>('decks'),
-                    shape: const Border(),
-                    collapsedShape: const Border(),
-                    title: const Text('All flashcard decks'),
-                    subtitle: Text('${decks.length} decks'),
-                    children: [for (final deck in decks) _DeckTile(app: app, deck: deck, now: now)],
-                  ),
+          final lesson = [
+            _LanguageSwitch(app: app),
+            if (courses.isNotEmpty) _ContinueCard(app: app, next: next),
+          ];
+          final tools = [
+            _Dashboard(app: app, now: now),
+            if (decks.isNotEmpty) _MixedTile(app: app, lang: lang, now: now),
+            if (app.storyFor(lang) != null) _StoryCard(app: app, story: app.storyFor(lang)!),
+            if (app.social != null) _FriendsCard(social: app.social!),
+          ];
+          final decksSection = [
+            if (decks.isNotEmpty) ...[
+              _heading(context, 'Flashcards', 'Finished lessons come back here for review.'),
+              Card(
+                margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                clipBehavior: Clip.antiAlias,
+                child: ExpansionTile(
+                  key: const PageStorageKey<String>('decks'),
+                  shape: const Border(),
+                  collapsedShape: const Border(),
+                  title: const Text('All flashcard decks'),
+                  subtitle: Text('${decks.length} decks'),
+                  children: [for (final deck in decks) _DeckTile(app: app, deck: deck, now: now)],
                 ),
-              ],
+              ),
             ],
-          );
+          ];
+          final paths = [
+            if (speak.isNotEmpty) ...[
+              _heading(context, 'Speak', 'Sound first. Say useful phrases and words out loud.'),
+              for (final course in speak)
+                _CourseTile(app: app, course: course, open: next?.course.id == course.id),
+            ],
+            if (read.isNotEmpty) ...[
+              _heading(context, 'Read', 'Characters, words and sentences. Units unlock in order.'),
+              for (final course in read) _CourseTile(app: app, course: course, open: next?.course.id == course.id),
+            ],
+          ];
+          return LayoutBuilder(builder: (context, size) {
+            final wide = size.maxWidth >= 900;
+            return ListView(
+              key: PageStorageKey('home-$lang'),
+              padding: const EdgeInsets.only(bottom: 40),
+              children: wide
+                  ? [
+                      Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Expanded(flex: 3, child: Column(children: [...lesson, ...paths])),
+                        Expanded(flex: 2, child: Column(children: [...tools, ...decksSection])),
+                      ])
+                    ]
+                  : [...lesson, ...tools, ...paths, ...decksSection],
+            );
+          });
         },
       ),
     );
@@ -113,13 +135,13 @@ class HomeScreen extends StatelessWidget {
   Widget _heading(BuildContext context, String title, String caption) {
     final theme = Theme.of(context);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 20, 16, 4),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(title, style: theme.textTheme.titleLarge),
+      padding: const EdgeInsets.fromLTRB(16, 24, 16, 10),
+      child: SizedBox(
+        width: double.infinity,
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(title, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
           Text(caption, style: theme.textTheme.bodySmall),
-        ],
+        ]),
       ),
     );
   }
@@ -140,12 +162,15 @@ class _Dashboard extends StatelessWidget {
     final Widget streakLine;
     final titleStyle = theme.textTheme.titleMedium;
     if (streak == 0) {
-      streakLine = Text('Start a streak today', style: titleStyle);
+      streakLine = Row(children: [
+        const Icon(Icons.local_fire_department_rounded, color: Color(0xffed7043)),
+        const SizedBox(width: 6),
+        Expanded(child: Text('Start a streak today', style: titleStyle))
+      ]);
     } else if (stats.activeToday(now)) {
       streakLine = IconLabel.streak(context, '$streak-day streak', style: titleStyle);
     } else if (stats.streakNeedsFreeze(now)) {
-      streakLine = IconLabel.freeze(
-          context, '$streak-day streak: a freeze covered your missed day. Study today.',
+      streakLine = IconLabel.freeze(context, '$streak-day streak: a freeze covered your missed day. Study today.',
           style: titleStyle);
     } else {
       streakLine = IconLabel.streak(context, '$streak-day streak: study today to keep it', style: titleStyle);
@@ -153,7 +178,7 @@ class _Dashboard extends StatelessWidget {
     final today = stats.xpToday(now);
     final met = stats.goalMetToday(now);
     return Card(
-      margin: const EdgeInsets.fromLTRB(12, 12, 12, 0),
+      margin: const EdgeInsets.fromLTRB(12, 12, 12, 8),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: () => showGoalDialog(context, app),
@@ -164,10 +189,14 @@ class _Dashboard extends StatelessWidget {
             children: [
               streakLine,
               const SizedBox(height: 12),
-              Text(
-                met ? 'Daily goal reached: $today / ${stats.goal} XP' : 'Today: $today / ${stats.goal} XP',
-                style: theme.textTheme.bodyMedium,
-              ),
+              Row(children: [
+                Expanded(
+                    child: Text(
+                  met ? 'Daily goal reached: $today / ${stats.goal} XP' : 'Today: $today / ${stats.goal} XP',
+                  style: theme.textTheme.bodyMedium,
+                )),
+                const Icon(Icons.edit_outlined, size: 17, semanticLabel: "Change daily goal")
+              ]),
               const SizedBox(height: 6),
               LinearProgressIndicator(value: math.min(1.0, today / stats.goal)),
               const SizedBox(height: 10),
@@ -181,7 +210,6 @@ class _Dashboard extends StatelessWidget {
                   '${stats.freezes} streak ${stats.freezes == 1 ? 'freeze' : 'freezes'} saved',
                   style: theme.textTheme.bodySmall,
                 ),
-              Text('Tap to change your daily goal', style: theme.textTheme.bodySmall),
             ],
           ),
         ),
@@ -209,7 +237,8 @@ class _StoryCard extends StatelessWidget {
       subtitle = 'All ${story.chapters.length} chapters open.';
     } else {
       final left = next.unlockAt - done;
-      subtitle = '$open of ${story.chapters.length} chapters open · next after $left more ${left == 1 ? 'lesson' : 'lessons'}';
+      subtitle =
+          '$open of ${story.chapters.length} chapters open · next after $left more ${left == 1 ? 'lesson' : 'lessons'}';
     }
     return Card(
       margin: const EdgeInsets.fromLTRB(12, 8, 12, 0),
@@ -295,6 +324,11 @@ class _ThemeMenu extends StatelessWidget {
 
 class _LanguageSwitch extends StatelessWidget {
   const _LanguageSwitch({required this.app});
+  Widget _label(BuildContext context, String name, String script, String lang) =>
+      Wrap(alignment: WrapAlignment.center, spacing: 6, children: [
+        if (MediaQuery.sizeOf(context).width >= 390) Text(name),
+        Text(script, locale: scriptLocale(lang)),
+      ]);
 
   final AppState app;
 
@@ -305,14 +339,15 @@ class _LanguageSwitch extends StatelessWidget {
       child: SizedBox(
         width: double.infinity,
         child: SegmentedButton<String>(
+          showSelectedIcon: false,
           segments: [
             ButtonSegment<String>(
               value: 'ja',
-              label: Text('日本語', locale: scriptLocale('ja')),
+              label: _label(context, 'Japanese', '日本語', 'ja'),
             ),
             ButtonSegment<String>(
               value: 'zh',
-              label: Text('中文', locale: scriptLocale('zh')),
+              label: _label(context, 'Mandarin', '中文', 'zh'),
             ),
           ],
           selected: {app.stats.lang},
@@ -333,10 +368,9 @@ class _ContinueCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final target = next;
-    final scheme = Theme.of(context).colorScheme;
     if (target == null) {
       return Card(
-        margin: const EdgeInsets.fromLTRB(12, 12, 12, 0),
+        margin: const EdgeInsets.fromLTRB(12, 12, 12, 8),
         child: const ListTile(
           leading: Icon(Icons.celebration),
           title: Text('Every unit finished'),
@@ -345,30 +379,82 @@ class _ContinueCard extends StatelessWidget {
       );
     }
     final unit = target.course.units[target.index];
+    final course = target.course;
+    final speaking = course.isSpeaking;
+    final writing = !speaking && _canWrite(app, unit);
+    void launch(Widget screen) => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => screen));
     return Card(
-      margin: const EdgeInsets.fromLTRB(12, 12, 12, 0),
-      color: scheme.primary,
-      child: ListTile(
-        iconColor: scheme.onPrimary,
-        textColor: scheme.onPrimary,
-        leading: const Icon(Icons.play_circle_fill, size: 36),
-        title: const Text('Continue'),
-        subtitle: Text(
-          '${target.course.title}\nUnit ${target.index + 1}: ${unit.title}',
-          style: TextStyle(color: scheme.onPrimary),
-        ),
-        isThreeLine: true,
-        onTap: () {
-          Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (_) => LessonScreen(app: app, course: target.course, unitIndex: target.index),
-            ),
-          );
-        },
-      ),
+      margin: const EdgeInsets.fromLTRB(12, 16, 12, 0),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+      clipBehavior: Clip.antiAlias,
+      color: const Color(0xffffeadb),
+      child: LayoutBuilder(builder: (context, size) {
+        final artWidth = math.min(268.0, size.maxWidth * .43);
+        return Stack(fit: StackFit.passthrough, children: [
+          Positioned(
+              bottom: 0,
+              right: 0,
+              child: Image.asset('assets/moji.png', width: artWidth, excludeFromSemantics: true)),
+          Padding(
+              padding: const EdgeInsets.all(22),
+              child: DefaultTextStyle(
+                style: Theme.of(context)
+                    .textTheme
+                    .bodyMedium!
+                    .copyWith(color: const Color(0xff382d49), fontSize: 15, height: 1.35),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text('UP NEXT   /   ${course.title.toUpperCase()}',
+                      style: const TextStyle(
+                          fontWeight: FontWeight.w800, letterSpacing: 1, fontSize: 12, color: Color(0xff914128))),
+                  const SizedBox(height: 12),
+                  Padding(
+                      padding: EdgeInsets.only(right: artWidth - 18),
+                      child: Text('Unit ${target.index + 1}: ${unit.title}',
+                          style: TextStyle(
+                              fontWeight: FontWeight.w900,
+                              fontSize: size.maxWidth < 450 ? 22 : 30,
+                              height: 1.12,
+                              letterSpacing: -.7))),
+                  const SizedBox(height: 12),
+                  SizedBox(
+                      width: size.maxWidth - artWidth - 26,
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        if (unit.intro.isNotEmpty)
+                          Text(unit.intro.first, maxLines: 3, overflow: TextOverflow.ellipsis),
+                        const SizedBox(height: 18),
+                        FilledButton(
+                            onPressed: () =>
+                                launch(LessonScreen(app: app, course: course, unitIndex: target.index)),
+                            style: FilledButton.styleFrom(
+                                backgroundColor: const Color(0xff5142aa),
+                                foregroundColor: Colors.white,
+                                padding: const EdgeInsets.symmetric(horizontal: 18)),
+                            child: const Wrap(
+                                spacing: 6,
+                                crossAxisAlignment: WrapCrossAlignment.center,
+                                children: [Text('Continue'), Icon(Icons.arrow_forward_rounded, size: 18)])),
+                        if (speaking || writing)
+                          TextButton.icon(
+                              style: TextButton.styleFrom(
+                                  foregroundColor: const Color(0xff443682),
+                                  padding: const EdgeInsets.symmetric(horizontal: 4)),
+                              onPressed: () => launch(speaking
+                                  ? SpeakScreen(app: app, course: course, unitIndex: target.index)
+                                  : WriteScreen(app: app, course: course, unitIndex: target.index)),
+                              icon: Icon(speaking ? Icons.mic_rounded : Icons.edit_rounded, size: 19),
+                              label: Text(speaking ? 'Say it aloud' : 'Write it')),
+                      ])),
+                ]),
+              ))
+        ]);
+      }),
     );
   }
 }
+
+bool _canWrite(AppState app, LessonUnit unit) => unit.items.any(
+      (item) => item.front.runes.every((r) => app.strokes.has(String.fromCharCode(r))),
+    );
 
 /// One course: its progress, and its units when opened.
 class _CourseTile extends StatelessWidget {
@@ -391,13 +477,18 @@ class _CourseTile extends StatelessWidget {
         initiallyExpanded: open,
         shape: const Border(),
         collapsedShape: const Border(),
-        title: Text(course.title),
+        leading: CircleAvatar(
+            backgroundColor: theme.colorScheme.primaryContainer,
+            foregroundColor: theme.colorScheme.onPrimaryContainer,
+            child: Icon(course.isSpeaking ? Icons.graphic_eq_rounded : Icons.menu_book_rounded)),
+        title: Text(course.title, style: const TextStyle(fontWeight: FontWeight.bold)),
         subtitle: Padding(
           padding: const EdgeInsets.only(top: 4),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(done == total && total > 0 ? 'All $total units finished' : '$done of $total units', style: theme.textTheme.bodySmall),
+              Text(done == total && total > 0 ? 'All $total units finished' : '$done of $total units',
+                  style: theme.textTheme.bodySmall),
               const SizedBox(height: 4),
               LinearProgressIndicator(value: total == 0 ? 0 : done / total),
             ],
@@ -431,9 +522,7 @@ class _UnitTile extends StatelessWidget {
     final unit = course.units[unitIndex];
     final done = app.isUnitDone(course, unitIndex);
     final unlocked = app.isUnitUnlocked(course, unitIndex);
-    final canWrite = unit.items.any(
-      (i) => i.front.runes.every((r) => app.strokes.has(String.fromCharCode(r))),
-    );
+    final canWrite = _canWrite(app, unit);
     final IconData icon;
     if (done) {
       icon = Icons.check_circle;

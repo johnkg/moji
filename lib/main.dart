@@ -83,14 +83,14 @@ class _WidthLimit extends StatelessWidget {
   const _WidthLimit({required this.child});
 
   /// Wide enough for a tablet in portrait, narrow enough to read on a desktop.
-  static const double maxWidth = 640;
+  static const double maxWidth = 1080;
 
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
     return ColoredBox(
-      color: Theme.of(context).colorScheme.surfaceContainer,
+      color: Theme.of(context).scaffoldBackgroundColor,
       child: Align(
         alignment: Alignment.topCenter,
         child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: maxWidth), child: child),
