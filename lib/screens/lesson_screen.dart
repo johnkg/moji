@@ -181,23 +181,76 @@ class _LessonScreenState extends State<LessonScreen> {
       }
     }
 
+    final step = _steps[_index];
+    final exercise = step.exercise;
+    final phase = _finished
+        ? 'Complete'
+        : step.isRetry
+            ? 'Try again'
+            : step.kind == _StepKind.intro
+                ? 'Overview'
+                : step.kind == _StepKind.meet
+                    ? 'Discover'
+                    : 'Practice';
+    final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: TitleText(_unit.title)),
+      appBar: AppBar(title: TitleText(_unit.title), centerTitle: true),
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            children: [
-              LinearProgressIndicator(value: _finished ? 1 : _index / _steps.length),
-              const SizedBox(height: 16),
-              Expanded(child: SingleChildScrollView(child: content)),
-              const SizedBox(height: 12),
-              button,
-            ],
-          ),
-        ),
-      ),
+          child: Center(
+              child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 650),
+                  child: Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                        Row(children: [
+                          Text(phase,
+                              style: theme.textTheme.labelLarge
+                                  ?.copyWith(color: theme.colorScheme.primary, fontWeight: FontWeight.bold)),
+                          const SizedBox(width: 14),
+                          Expanded(child: LinearProgressIndicator(value: _finished ? 1 : _index / _steps.length)),
+                          const SizedBox(width: 14),
+                          Text('${_index + 1} / ${_steps.length}', style: theme.textTheme.labelMedium),
+                        ]),
+                        const SizedBox(height: 16),
+                        Expanded(
+                            child: SingleChildScrollView(
+                                key: ValueKey((_finished, _index)),
+                                child: Card(
+                                    margin: EdgeInsets.zero,
+                                    child: Padding(padding: const EdgeInsets.all(18), child: content)))),
+                        if (!_finished && exercise != null && _picked != null)
+                          ConstrainedBox(
+                              constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * .23),
+                              child: SingleChildScrollView(child: _feedback(context, exercise))),
+                        const SizedBox(height: 10),
+                        button,
+                      ]))))),
     );
+  }
+
+  Widget _feedback(BuildContext context, Exercise exercise) {
+    final correct = _picked == exercise.answer;
+    final scheme = Theme.of(context).colorScheme;
+    final ink = correct ? onSuccessContainer(context) : scheme.onErrorContainer;
+    return Semantics(
+        liveRegion: true,
+        child: Container(
+            padding: const EdgeInsets.all(14),
+            margin: const EdgeInsets.only(top: 8),
+            decoration: BoxDecoration(
+                color: correct ? successContainer(context) : scheme.errorContainer,
+                borderRadius: BorderRadius.circular(18)),
+            child: Row(children: [
+              Icon(correct ? Icons.check_circle_rounded : Icons.refresh_rounded, color: ink),
+              const SizedBox(width: 12),
+              Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(correct ? 'Correct!' : 'Not quite.',
+                    style: TextStyle(color: ink, fontWeight: FontWeight.bold)),
+                Text(exercise.reveal, locale: scriptLocale(_lang), style: TextStyle(color: ink, fontSize: 17)),
+                if (!correct && !_isRetryStep) Text('You’ll see this one again.', style: TextStyle(color: ink)),
+              ]))
+            ])));
   }
 
   Widget _bottomButton(String label, VoidCallback? onPressed) {
@@ -226,7 +279,24 @@ class _LessonScreenState extends State<LessonScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(_unit.title, style: theme.textTheme.headlineSmall),
+        Container(
+            decoration:
+                BoxDecoration(color: theme.colorScheme.primaryContainer, borderRadius: BorderRadius.circular(18)),
+            padding: const EdgeInsets.fromLTRB(16, 16, 12, 0),
+            child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+              Expanded(
+                  child: Padding(
+                      padding: const EdgeInsets.only(bottom: 16),
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text('Unit ${widget.unitIndex + 1} · ${_unit.items.length} items',
+                            style:
+                                theme.textTheme.labelLarge?.copyWith(color: theme.colorScheme.onPrimaryContainer)),
+                        Text(_unit.title,
+                            style: theme.textTheme.headlineSmall?.copyWith(
+                                fontWeight: FontWeight.w800, color: theme.colorScheme.onPrimaryContainer)),
+                      ]))),
+              Image.asset('assets/moji.png', width: 88),
+            ])),
         const SizedBox(height: 16),
         for (final paragraph in _unit.intro)
           Padding(
@@ -304,7 +374,11 @@ class _LessonScreenState extends State<LessonScreen> {
             margin: EdgeInsets.zero,
             child: Padding(
               padding: const EdgeInsets.all(16),
-              child: Text(item.hint, style: theme.textTheme.bodyLarge),
+              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Icon(Icons.lightbulb_outline, color: theme.colorScheme.primary),
+                const SizedBox(width: 10),
+                Expanded(child: Text(item.hint, style: theme.textTheme.bodyLarge))
+              ]),
             ),
           ),
         ],
@@ -315,10 +389,7 @@ class _LessonScreenState extends State<LessonScreen> {
   Widget _buildExercise(BuildContext context, Exercise exercise) {
     if (exercise.kind == ExerciseKind.arrange) return _buildArrange(context, exercise);
     final theme = Theme.of(context);
-    final sentence =
-        exercise.kind == ExerciseKind.readSentence || exercise.kind == ExerciseKind.fillBlank;
-    final answered = _picked != null;
-    final correct = _picked == exercise.answer;
+    final sentence = exercise.kind == ExerciseKind.readSentence || exercise.kind == ExerciseKind.fillBlank;
     final hearing = exercise.isListening;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -363,22 +434,15 @@ class _LessonScreenState extends State<LessonScreen> {
             ),
           ),
         const SizedBox(height: 16),
-        for (final option in exercise.options) _optionTile(context, exercise, option),
-        if (answered) ...[
-          const SizedBox(height: 8),
-          Text(
-            correct ? 'Correct!' : 'Not quite.',
-            textAlign: TextAlign.center,
-            style: theme.textTheme.titleMedium,
-          ),
-          const SizedBox(height: 4),
-          Text(
-            exercise.reveal,
-            textAlign: TextAlign.center,
-            locale: scriptLocale(_lang),
-            style: theme.textTheme.titleLarge,
-          ),
-        ],
+        LayoutBuilder(builder: (context, size) {
+          final columns = size.maxWidth >= 420 && !sentence && exercise.kind != ExerciseKind.hearSentence;
+          return Wrap(spacing: 10, children: [
+            for (final option in exercise.options)
+              SizedBox(
+                  width: columns ? (size.maxWidth - 10) / 2 : size.maxWidth,
+                  child: _optionTile(context, exercise, option)),
+          ]);
+        }),
       ],
     );
   }
@@ -433,21 +497,6 @@ class _LessonScreenState extends State<LessonScreen> {
                 ),
           ],
         ),
-        if (answered) ...[
-          const SizedBox(height: 16),
-          Text(
-            correct ? 'Correct!' : 'Not quite.',
-            textAlign: TextAlign.center,
-            style: theme.textTheme.titleMedium,
-          ),
-          const SizedBox(height: 4),
-          Text(
-            exercise.reveal,
-            textAlign: TextAlign.center,
-            locale: scriptLocale(_lang),
-            style: theme.textTheme.titleLarge,
-          ),
-        ],
       ],
     );
   }
@@ -470,8 +519,8 @@ class _LessonScreenState extends State<LessonScreen> {
   Widget _optionTile(BuildContext context, Exercise exercise, String option) {
     final scheme = Theme.of(context).colorScheme;
     final answered = _picked != null;
-    Color background = scheme.secondaryContainer;
-    Color foreground = scheme.onSecondaryContainer;
+    Color background = scheme.surfaceContainerLow;
+    Color foreground = scheme.onSurface;
     if (answered && option == exercise.answer) {
       background = successContainer(context);
       foreground = onSuccessContainer(context);
@@ -485,7 +534,8 @@ class _LessonScreenState extends State<LessonScreen> {
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Material(
         color: background,
-        borderRadius: BorderRadius.circular(12),
+        shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16), side: BorderSide(color: scheme.outlineVariant)),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: answered ? null : () => _pick(exercise, option),
@@ -548,11 +598,21 @@ class _LessonScreenState extends State<LessonScreen> {
           style: theme.textTheme.bodyLarge,
         ),
         const SizedBox(height: 16),
-        Text('+$_earnedXp XP', style: theme.textTheme.headlineSmall),
+        Text('+$_earnedXp XP',
+            style: theme.textTheme.headlineSmall
+                ?.copyWith(color: theme.colorScheme.primary, fontWeight: FontWeight.w900)),
+        Text(
+            '$_firstTryCorrect of ${_steps.where((s) => s.exercise != null && !s.isRetry).length} correct on the first try'),
         if (_streak > 0) IconLabel.streak(context, '$_streak-day streak', style: theme.textTheme.titleMedium),
         RewardsBanner(goalMet: _goalMet, badges: _newBadges),
         if (hasNext) ...[
           const SizedBox(height: 8),
+          OutlinedButton.icon(
+              onPressed: () => Navigator.of(context).pushReplacement(MaterialPageRoute<void>(
+                  builder: (_) =>
+                      LessonScreen(app: widget.app, course: widget.course, unitIndex: widget.unitIndex + 1))),
+              icon: const Icon(Icons.arrow_forward),
+              label: const Text('Start next unit')),
           Text(
             'Next unit unlocked: ${widget.course.units[widget.unitIndex + 1].title}.',
             textAlign: TextAlign.center,

@@ -24,6 +24,10 @@ class SharedPrefsProgressStore implements ProgressStore {
   static const String _key = 'progress_v1';
   static const String _unitsKey = 'units_done_v1';
   static const String _statsKey = 'stats_v1';
+  static Future<bool> hasSavedStudy() async {
+    final prefs = await SharedPreferences.getInstance();
+    return [_key, _unitsKey, _statsKey].any(prefs.containsKey);
+  }
 
   @override
   Future<Map<String, CardState>> load() async {

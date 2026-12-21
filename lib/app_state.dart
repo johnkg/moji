@@ -135,6 +135,13 @@ class AppState extends ChangeNotifier {
     social?.scheduleSync();
   }
 
+  Future<void> startCourse(Course course, int goal) async {
+    final selected = stats.copyWith(lang: course.lang, goal: goal, lastCourse: course.id);
+    await store.saveStats(selected);
+    stats = selected;
+    notifyListeners();
+  }
+
   Future<void> setGoal(int goal) async {
     stats = stats.copyWith(goal: goal);
     notifyListeners();

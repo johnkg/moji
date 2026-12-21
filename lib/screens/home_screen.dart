@@ -22,10 +22,24 @@ import 'story_screen.dart';
 import 'study_screen.dart';
 import 'write_screen.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key, required this.app});
 
   final AppState app;
+  @override
+  State<HomeScreen> createState() => _HomeState();
+}
+
+class _HomeState extends State<HomeScreen> {
+  AppState get app => widget.app;
+  int tab = 0;
+  static const tabs = [
+    ('Learn', Icons.route_rounded),
+    ('Practice', Icons.fitness_center_rounded),
+    ('Explore', Icons.explore_outlined),
+    ('Review', Icons.style_outlined),
+    ('Profile', Icons.person_outline_rounded),
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -64,6 +78,14 @@ class HomeScreen extends StatelessWidget {
           ),
         ],
       ),
+      bottomNavigationBar: NavigationBar(
+          height: 72,
+          selectedIndex: tab,
+          onDestinationSelected: (i) => setState(() => tab = i),
+          labelBehavior: MediaQuery.sizeOf(context).width < 360
+              ? NavigationDestinationLabelBehavior.onlyShowSelected
+              : NavigationDestinationLabelBehavior.alwaysShow,
+          destinations: [for (final entry in tabs) NavigationDestination(icon: Icon(entry.$2), label: entry.$1)]),
       body: AnimatedBuilder(
         animation: app,
         builder: (context, _) {
@@ -84,32 +106,96 @@ class HomeScreen extends StatelessWidget {
             if (app.storyFor(lang) != null) _StoryCard(app: app, story: app.storyFor(lang)!),
             if (app.social != null) _FriendsCard(social: app.social!),
           ];
-          final decksSection = [
-            if (decks.isNotEmpty) ...[
-              _heading(context, 'Flashcards', 'Finished lessons come back here for review.'),
-              Card(
-                margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                clipBehavior: Clip.antiAlias,
-                child: ExpansionTile(
-                  key: const PageStorageKey<String>('decks'),
-                  shape: const Border(),
-                  collapsedShape: const Border(),
-                  title: const Text('All flashcard decks'),
-                  subtitle: Text('${decks.length} decks'),
-                  children: [for (final deck in decks) _DeckTile(app: app, deck: deck, now: now)],
-                ),
-              ),
+          if (tab != 0) {
+            final story = app.storyFor(lang);
+            final practice = [
+              for (final course in courses)
+                for (final (i, unit) in course.units.indexed)
+                  if (app.isUnitUnlocked(course, i) && (course.isSpeaking || _canWrite(app, unit)))
+                    (course, i, unit),
+            ];
+            return ListView(
+                key: PageStorageKey('tab-$tab-$lang'),
+                padding: const EdgeInsets.only(bottom: 32),
+                children: [
+                  if (tab != 4) _LanguageSwitch(app: app),
+                  if (tab == 1) ...[
+                    _heading(context, 'Practice', 'Choose an unlocked unit to speak or write from memory.'),
+                    for (final voice in [true, false]) ...[
+                      _heading(
+                          context,
+                          voice ? 'Speaking' : 'Handwriting',
+                          voice
+                              ? 'Listen, then repeat each phrase.'
+                              : 'Follow the strokes, then try on your own.'),
+                      for (final (course, index, unit) in practice.where((p) => p.$1.isSpeaking == voice))
+                        _action(
+                            voice ? Icons.mic_rounded : Icons.draw_outlined,
+                            unit.title,
+                            course.title,
+                            voice
+                                ? SpeakScreen(app: app, course: course, unitIndex: index)
+                                : WriteScreen(app: app, course: course, unitIndex: index)),
+                      if (!practice.any((p) => p.$1.isSpeaking == voice))
+                        const ListTile(title: Text('No matching units unlocked yet.')),
+                    ],
+                  ],
+                  if (tab == 2) ...[
+                    _heading(context, 'Explore',
+                        'Visit ${lang == "ja" ? "Tokyo" : "Beijing"} through stories and conversations.'),
+                    if (story != null) _StoryCard(app: app, story: story),
+                    _heading(context, 'Phrasebook', 'Tap a phrase to hear it.'),
+                    for (final course in speak)
+                      for (final unit in course.units)
+                        Card(
+                            child: ExpansionTile(title: Text(unit.title), subtitle: Text(course.title), children: [
+                          for (final item in unit.items)
+                            ListTile(
+                                leading: const Icon(Icons.volume_up_outlined),
+                                title: Text(item.front, locale: scriptLocale(lang)),
+                                subtitle: Text('${item.reading} · ${item.meaning}'),
+                                onTap: () async {
+                                  final ok = await app.speaker.speak(item.front, lang);
+                                  if (!ok && context.mounted)
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                        const SnackBar(content: Text('Audio is unavailable on this device.')));
+                                }),
+                        ])),
+                  ],
+                  if (tab == 3) ...[
+                    _heading(context, 'Review', 'Start with due cards or choose a specific deck.'),
+                    _MixedTile(app: app, lang: lang, now: now),
+                    _heading(
+                        context, 'All flashcard decks', '${decks.length} decks · Tap the grid to browse cards.'),
+                    for (final deck in decks) _DeckTile(app: app, deck: deck, now: now),
+                  ],
+                  if (tab == 4) ...[
+                    _heading(context, 'Profile', 'Your activity across both languages'),
+                    _Dashboard(app: app, now: now),
+                    _action(Icons.insights, 'Your progress', 'Weekly recap, badges and course totals',
+                        ProgressScreen(app: app)),
+                    if (app.social != null) _FriendsCard(social: app.social!),
+                    _action(Icons.settings_outlined, 'Settings and backup', 'Manage your saved progress',
+                        SettingsScreen(app: app)),
+                  ],
+                ]);
+          }
+          final roadmap = [
+            if (next != null) ...[
+              _heading(context, 'Learning path', 'Tap a unit to study or a lock to see what opens it.'),
+              _CourseTile(app: app, course: next.course, open: true),
             ],
           ];
           final paths = [
             if (speak.isNotEmpty) ...[
               _heading(context, 'Speak', 'Sound first. Say useful phrases and words out loud.'),
-              for (final course in speak)
-                _CourseTile(app: app, course: course, open: next?.course.id == course.id),
+              for (final course in speak.where((c) => c != next?.course))
+                _CourseTile(app: app, course: course, open: false),
             ],
             if (read.isNotEmpty) ...[
               _heading(context, 'Read', 'Characters, words and sentences. Units unlock in order.'),
-              for (final course in read) _CourseTile(app: app, course: course, open: next?.course.id == course.id),
+              for (final course in read.where((c) => c != next?.course))
+                _CourseTile(app: app, course: course, open: false),
             ],
           ];
           return LayoutBuilder(builder: (context, size) {
@@ -120,17 +206,26 @@ class HomeScreen extends StatelessWidget {
               children: wide
                   ? [
                       Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Expanded(flex: 3, child: Column(children: [...lesson, ...paths])),
-                        Expanded(flex: 2, child: Column(children: [...tools, ...decksSection])),
+                        Expanded(flex: 3, child: Column(children: [...lesson, ...roadmap, ...paths])),
+                        Expanded(flex: 2, child: Column(children: tools)),
                       ])
                     ]
-                  : [...lesson, ...tools, ...paths, ...decksSection],
+                  : [...lesson, ...roadmap, ...tools, ...paths],
             );
           });
         },
       ),
     );
   }
+
+  Widget _action(IconData icon, String title, String subtitle, Widget screen) => Card(
+      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+      child: ListTile(
+          leading: Icon(icon),
+          title: Text(title),
+          subtitle: Text(subtitle),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => screen))));
 
   Widget _heading(BuildContext context, String title, String caption) {
     final theme = Theme.of(context);
@@ -473,7 +568,7 @@ class _CourseTile extends StatelessWidget {
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       clipBehavior: Clip.antiAlias,
       child: ExpansionTile(
-        key: PageStorageKey<String>('course:${course.id}'),
+        key: PageStorageKey<String>('course:${course.id}:$open'),
         initiallyExpanded: open,
         shape: const Border(),
         collapsedShape: const Border(),
@@ -504,6 +599,20 @@ class _CourseTile extends StatelessWidget {
               ),
             ),
           for (var i = 0; i < total; i++) _UnitTile(app: app, course: course, unitIndex: i),
+          if (total > 0)
+            Material(
+                color: theme.colorScheme.primaryContainer,
+                child: ListTile(
+                  leading: Icon(Icons.emoji_events_outlined, color: theme.colorScheme.onPrimaryContainer),
+                  title: Text(
+                      done == total
+                          ? 'Course complete'
+                          : '${total - done} ${total - done == 1 ? "unit" : "units"} to finish this course',
+                      style: TextStyle(color: theme.colorScheme.onPrimaryContainer, fontWeight: FontWeight.bold)),
+                  onTap: () => Navigator.of(context)
+                      .push(MaterialPageRoute<void>(builder: (_) => ProgressScreen(app: app))),
+                  trailing: const Icon(Icons.insights),
+                )),
         ],
       ),
     );
@@ -523,67 +632,93 @@ class _UnitTile extends StatelessWidget {
     final done = app.isUnitDone(course, unitIndex);
     final unlocked = app.isUnitUnlocked(course, unitIndex);
     final canWrite = _canWrite(app, unit);
-    final IconData icon;
-    if (done) {
-      icon = Icons.check_circle;
-    } else if (unlocked) {
-      icon = Icons.play_circle;
-    } else {
-      icon = Icons.lock;
-    }
-    return Card(
-      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-      child: ListTile(
-        enabled: unlocked,
-        leading: Icon(icon, size: 32),
-        title: Text('${unitIndex + 1}. ${unit.title}'),
-        subtitle: Text(
-          course.isSpeaking
-              ? unit.items.map((i) => i.reading).join(' · ')
-              : unit.items.map((i) => i.front).join('  '),
-          locale: scriptLocale(course.lang),
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-        ),
-        trailing: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (done) const Text('Redo'),
-            if (unlocked && course.isSpeaking)
-              IconButton(
-                tooltip: 'Say these aloud',
-                icon: const Icon(Icons.mic),
-                onPressed: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => SpeakScreen(app: app, course: course, unitIndex: unitIndex),
-                    ),
-                  );
-                },
-              ),
-            if (unlocked && !course.isSpeaking && canWrite)
-              IconButton(
-                tooltip: 'Learn to write these',
-                icon: const Icon(Icons.edit),
-                onPressed: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => WriteScreen(app: app, course: course, unitIndex: unitIndex),
-                    ),
-                  );
-                },
-              ),
-          ],
-        ),
-        onTap: () {
-          Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (_) => LessonScreen(app: app, course: course, unitIndex: unitIndex),
+    final scheme = Theme.of(context).colorScheme;
+    final color = done
+        ? successColor(context)
+        : unlocked
+            ? scheme.primary
+            : scheme.outline;
+    final current = unlocked && !done;
+    return Stack(children: [
+      Positioned(
+          left: 34,
+          top: unitIndex == 0 ? 36 : 0,
+          bottom: unitIndex == course.units.length - 1 ? 36 : 0,
+          child: Container(width: 4, color: done ? color : scheme.surfaceContainerHighest)),
+      Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          child: ListTile(
+            leading: CircleAvatar(
+                backgroundColor: color,
+                foregroundColor: done || unlocked
+                    ? (done
+                        ? (scheme.brightness == Brightness.dark ? Colors.black : Colors.white)
+                        : scheme.onPrimary)
+                    : scheme.surface,
+                child: Icon(
+                    done
+                        ? Icons.check_rounded
+                        : unlocked
+                            ? Icons.play_arrow_rounded
+                            : Icons.lock_outline,
+                    size: 21)),
+            title: Text('${unitIndex + 1}. ${unit.title}',
+                style: TextStyle(
+                    fontWeight: current ? FontWeight.w800 : FontWeight.w500, color: current ? color : null)),
+            subtitle: Text(
+              course.isSpeaking
+                  ? unit.items.map((i) => i.reading).join(' · ')
+                  : unit.items.map((i) => i.front).join('  '),
+              locale: scriptLocale(course.lang),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
             ),
-          );
-        },
-      ),
-    );
+            trailing: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (done && MediaQuery.sizeOf(context).width >= 400) const Text('Redo'),
+                if (unlocked && course.isSpeaking)
+                  IconButton(
+                    tooltip: 'Say these aloud',
+                    icon: const Icon(Icons.mic),
+                    onPressed: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => SpeakScreen(app: app, course: course, unitIndex: unitIndex),
+                        ),
+                      );
+                    },
+                  ),
+                if (unlocked && !course.isSpeaking && canWrite)
+                  IconButton(
+                    tooltip: 'Learn to write these',
+                    icon: const Icon(Icons.edit),
+                    onPressed: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => WriteScreen(app: app, course: course, unitIndex: unitIndex),
+                        ),
+                      );
+                    },
+                  ),
+              ],
+            ),
+            onTap: () {
+              if (!unlocked) {
+                ScaffoldMessenger.of(context)
+                  ..hideCurrentSnackBar()
+                  ..showSnackBar(
+                      SnackBar(content: Text('Finish ${course.units[unitIndex - 1].title} to unlock this unit.')));
+                return;
+              }
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => LessonScreen(app: app, course: course, unitIndex: unitIndex),
+                ),
+              );
+            },
+          )),
+    ]);
   }
 }
 
