@@ -2,6 +2,14 @@
 
 Learn to read and speak basic Japanese and Mandarin. Flutter, web-first.
 
+## Version 2.1
+
+- Expand **Daily missions** on Learn. The order adapts to due reviews, missed items and completed activities. Finish any two missions to claim 10 XP once per local day across both languages. The third is optional.
+- **Mistake practice** appears in Practice when a completed lesson or flashcard review records a missed card. Quick recall asks up to five questions, awards 1 XP per correct answer and never reschedules reviews. Correct answers lower an item's priority.
+- Open **Character mastery** from Practice or Profile to inspect kana, kanji or hanzi. Cards due for review or with unresolved mistakes need another look. Retained cards have an interval of at least 21 days.
+- Learn shows the current stage in groups of four units. The mascot reacts to answers and celebrates completed lessons. Reduced motion follows device settings.
+- Older saves and backups start with empty mission counters and mistake history. Existing review schedules still inform the daily plan and mastery grid.
+
 ## Version 2.0
 
 New learners choose Japanese or Mandarin, a starting course and a daily XP goal. Saved learners skip setup. The existing progress and backup formats are unchanged.

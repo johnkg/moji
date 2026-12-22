@@ -10,6 +10,7 @@ import '../lessons/exercise.dart';
 import '../models/badges.dart';
 import '../models/course.dart';
 import '../widgets/rewards.dart';
+import '../widgets/mascot.dart';
 import 'locales.dart';
 
 enum _StepKind { intro, meet, exercise }
@@ -66,6 +67,7 @@ class _LessonScreenState extends State<LessonScreen> {
   bool _finished = false;
   bool _busy = false;
   int _firstTryCorrect = 0;
+  final _missedCards = <String>{};
 
   /// Word chips placed so far in an arrange exercise, as indexes into its options.
   List<int> _placed = [];
@@ -97,6 +99,11 @@ class _LessonScreenState extends State<LessonScreen> {
   void _pick(Exercise exercise, String option) {
     if (_picked != null) return;
     if (option == exercise.answer && !_isRetryStep) _firstTryCorrect++;
+    if (option != exercise.answer) {
+      for (final item in _unit.items) {
+        if (item.front == exercise.speak && item.card != null) _missedCards.add(item.card!);
+      }
+    }
     setState(() => _picked = option);
     _say(exercise.speak);
   }
@@ -130,6 +137,7 @@ class _LessonScreenState extends State<LessonScreen> {
         _unit,
         now,
         firstTryCorrect: _firstTryCorrect,
+        missedCards: _missedCards,
       );
       if (!mounted) return;
       setState(() {
@@ -241,7 +249,7 @@ class _LessonScreenState extends State<LessonScreen> {
                 color: correct ? successContainer(context) : scheme.errorContainer,
                 borderRadius: BorderRadius.circular(18)),
             child: Row(children: [
-              Icon(correct ? Icons.check_circle_rounded : Icons.refresh_rounded, color: ink),
+              Mascot(key: ValueKey(_index), happy: correct),
               const SizedBox(width: 12),
               Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -561,7 +569,7 @@ class _LessonScreenState extends State<LessonScreen> {
     return Column(
       children: [
         const SizedBox(height: 24),
-        Icon(Icons.check_circle, size: 72, color: successColor(context)),
+        const Mascot(happy: true, celebrate: true),
         const SizedBox(height: 16),
         Text('Unit complete', style: theme.textTheme.headlineSmall),
         const SizedBox(height: 12),

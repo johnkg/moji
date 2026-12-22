@@ -7,6 +7,7 @@ import 'models/course.dart';
 import 'models/deck.dart';
 import 'backup/backup.dart';
 import 'models/stats.dart';
+import 'models/quests.dart';
 import 'theme/app_theme.dart';
 import 'models/story.dart';
 import 'speech/speech_check.dart';
@@ -117,10 +118,14 @@ class AppState extends ChangeNotifier {
 
   /// Adds XP and counters, checks the daily goal and the badges, and keeps the
   /// course last worked on. The caller saves.
-  void _record(int xp, DateTime now, {int reviews = 0, int written = 0, int spoken = 0, String? course}) {
+  void _record(int xp, DateTime now,
+      {int reviews = 0, int written = 0, int spoken = 0, String? course, int recalls = 0, bool claim = false}) {
     final today = Stats.dayKey(now);
     final counted = stats.goalDay == today;
     stats = stats.earn(xp, now, reviews: reviews, written: written, spoken: spoken);
+    stats = stats.copyWith(
+        quests: stats.quests
+            .add(lesson: course != null, recalls: recalls, skill: written > 0 || spoken > 0, claim: claim));
     if (!counted && stats.goalDay == today) _goalJustMet = true;
     if (course != null) stats = stats.copyWith(lastCourse: course);
     final context = BadgeContext(stats: stats, completedUnits: completedUnits, courses: courses);
@@ -231,10 +236,14 @@ class AppState extends ChangeNotifier {
     LessonUnit unit,
     DateTime now, {
     int firstTryCorrect = 0,
+    Set<String> missedCards = const {},
   }) async {
     final wasDone = completedUnits.contains(course.keyFor(unit));
     final earned = (wasDone ? redoXp : unitXp) + firstTryCorrect * exerciseXp;
     completedUnits.add(course.keyFor(unit));
+    for (final key in missedCards) {
+      _remember(key, false);
+    }
     _record(earned, now, course: course.id);
     for (final item in unit.items) {
       final key = item.card;
@@ -254,6 +263,52 @@ class AppState extends ChangeNotifier {
     _record(amount, now, written: written, spoken: spoken);
     notifyListeners();
     await store.saveStats(stats);
+  }
+
+  Future<bool> claimBonus(DateTime now) async {
+    if (!stats.questsAt(now).ready) return false;
+    _record(Quests.bonus, now, claim: true);
+    notifyListeners();
+    await store.saveStats(stats);
+    return true;
+  }
+
+  void _remember(String key, bool correct) {
+    final scores = {...stats.mistakes};
+    final score = (scores[key] ?? 0) + (correct ? -1 : 1);
+    if (score <= 0) {
+      scores.remove(key);
+    } else {
+      scores[key] = math.min(score, 5);
+    }
+    stats = stats.copyWith(mistakes: scores);
+  }
+
+  /// Extra recall practice never changes the spaced repetition schedule.
+  Future<void> recordRecall(ReviewCard item, bool correct, DateTime now) async {
+    _remember(item.deck.keyFor(item.card), correct);
+    if (correct) _record(1, now, recalls: 1);
+    notifyListeners();
+    await store.saveStats(stats);
+  }
+
+  List<ReviewCard> focusCards(String lang, DateTime now, {bool mistakesOnly = false}) {
+    final ranked = <({ReviewCard item, int score})>[];
+    for (final deck in decks.where((d) => d.lang == lang)) {
+      for (final card in deck.cards) {
+        final key = deck.keyFor(card);
+        final state = progress[key];
+        final misses = stats.mistakes[key] ?? 0;
+        if (misses == 0 && (mistakesOnly || state == null)) continue;
+        final score = misses * 100 +
+            (state?.isDue(now) == true ? 20 : 0) +
+            math.min<int>(10, state?.lapses ?? 0) -
+            (state?.reps ?? 0).clamp(0, 9);
+        ranked.add((item: ReviewCard(deck, card), score: score));
+      }
+    }
+    ranked.sort((a, b) => b.score.compareTo(a.score));
+    return ranked.map((entry) => entry.item).toList();
   }
 
   // Flashcards
@@ -313,8 +368,7 @@ class AppState extends ChangeNotifier {
     return weak;
   }
 
-  static bool _isWeak(CardState? state, DateTime now) =>
-      state != null && state.lapses > 0 && !state.isDue(now);
+  static bool _isWeak(CardState? state, DateTime now) => state != null && state.lapses > 0 && !state.isDue(now);
 
   /// A mixed session for [lang]: the due cards that need the most work first
   /// (forgotten before, then most overdue), at most [maxCards], then shuffled.
@@ -334,9 +388,8 @@ class AppState extends ChangeNotifier {
       final due = dueCards(lang, now);
       double need(ReviewCard c) {
         final state = progress[c.deck.keyFor(c.card)]!;
-        final overdueDays = ((now.millisecondsSinceEpoch - state.dueMs) / Duration.millisecondsPerDay)
-            .clamp(0, 30)
-            .toDouble();
+        final overdueDays =
+            ((now.millisecondsSinceEpoch - state.dueMs) / Duration.millisecondsPerDay).clamp(0, 30).toDouble();
         return state.lapses * 3 + overdueDays + (Sm2Scheduler.startEase - state.ease) * 2;
       }
 
@@ -349,7 +402,8 @@ class AppState extends ChangeNotifier {
   Future<void> grade(Deck deck, StudyCard card, Grade grade, DateTime now) async {
     final key = deck.keyFor(card);
     progress[key] = scheduler.review(progress[key], grade, now);
-    _record(grade == Grade.again ? 0 : cardXp, now, reviews: 1);
+    if (grade != Grade.hard) _remember(key, grade != Grade.again);
+    _record(grade == Grade.again ? 0 : cardXp, now, reviews: 1, recalls: grade == Grade.again ? 0 : 1);
     notifyListeners();
     await store.save(progress);
     await store.saveStats(stats);
