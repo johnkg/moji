@@ -1,9 +1,12 @@
 import 'dart:math' as math;
+import 'quests.dart';
 
 /// XP, level, daily streak, daily goal, history and badges. Pure data: no clock of its own,
 /// so it is easy to test. Everything is saved as one JSON object.
 class Stats {
   const Stats({
+    this.quests = const Quests(),
+    this.mistakes = const {},
     this.xp = 0,
     this.streak = 0,
     this.lastActiveDay,
@@ -23,6 +26,10 @@ class Stats {
     this.freezes = 0,
     this.freezesUsed = 0,
   });
+
+  final Quests quests;
+  final Map<String, int> mistakes;
+  Quests questsAt(DateTime now) => todayKey == dayKey(now) ? quests : const Quests();
 
   static const int xpPerLevel = 100;
   static const int defaultGoal = 30;
@@ -110,8 +117,7 @@ class Stats {
   }
 
   /// True when the streak is only alive because freezes will cover missed days.
-  bool streakNeedsFreeze(DateTime now) =>
-      currentStreak(now) > 0 && missedDays(now) > 0 && !activeToday(now);
+  bool streakNeedsFreeze(DateTime now) => currentStreak(now) > 0 && missedDays(now) > 0 && !activeToday(now);
 
   /// True when something was already done today.
   bool activeToday(DateTime now) => lastActiveDay == dayKey(now);
@@ -178,6 +184,8 @@ class Stats {
     final kept = {for (final k in keys.take(historyDays)) k: newHistory[k]!};
 
     return Stats(
+      quests: questsAt(now),
+      mistakes: mistakes,
       xp: xp + amount,
       streak: nextStreak,
       lastActiveDay: today,
@@ -199,8 +207,16 @@ class Stats {
     );
   }
 
-  Stats copyWith({int? goal, Set<String>? badges, String? lang, String? lastCourse}) {
+  Stats copyWith(
+      {Quests? quests,
+      Map<String, int>? mistakes,
+      int? goal,
+      Set<String>? badges,
+      String? lang,
+      String? lastCourse}) {
     return Stats(
+      quests: quests ?? this.quests,
+      mistakes: mistakes ?? this.mistakes,
       xp: xp,
       streak: streak,
       lastActiveDay: lastActiveDay,
@@ -223,6 +239,8 @@ class Stats {
   }
 
   Map<String, dynamic> toJson() => {
+        'quests': quests.toJson(),
+        'mistakes': mistakes,
         'xp': xp,
         'streak': streak,
         'last': lastActiveDay,
@@ -246,6 +264,11 @@ class Stats {
   factory Stats.fromJson(Map<String, dynamic> json) {
     final streak = (json['streak'] as num?)?.toInt() ?? 0;
     return Stats(
+      quests: Quests.fromJson(json['quests'] as Map<String, dynamic>? ?? {}),
+      mistakes: {
+        for (final e in (json['mistakes'] as Map<String, dynamic>? ?? {}).entries)
+          if ((e.value as int) > 0) e.key: (e.value as int).clamp(1, 5)
+      },
       xp: (json['xp'] as num?)?.toInt() ?? 0,
       streak: streak,
       lastActiveDay: json['last'] as String?,

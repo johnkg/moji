@@ -12,6 +12,9 @@ import 'browse_screen.dart';
 import '../theme/app_theme.dart';
 import '../widgets/icon_label.dart';
 import 'friends_screen.dart';
+import 'mission_card.dart';
+import 'mastery_screen.dart';
+import 'focus_screen.dart';
 import 'goal_dialog.dart';
 import 'settings_screen.dart';
 import 'lesson_screen.dart';
@@ -100,6 +103,7 @@ class _HomeState extends State<HomeScreen> {
             _LanguageSwitch(app: app),
             if (courses.isNotEmpty) _ContinueCard(app: app, next: next),
           ];
+          final mission = MissionCard(app: app, now: now, practice: () => setState(() => tab = 1));
           final tools = [
             _Dashboard(app: app, now: now),
             if (decks.isNotEmpty) _MixedTile(app: app, lang: lang, now: now),
@@ -108,6 +112,7 @@ class _HomeState extends State<HomeScreen> {
           ];
           if (tab != 0) {
             final story = app.storyFor(lang);
+            final mistakes = app.focusCards(lang, now, mistakesOnly: true);
             final practice = [
               for (final course in courses)
                 for (final (i, unit) in course.units.indexed)
@@ -121,6 +126,17 @@ class _HomeState extends State<HomeScreen> {
                   if (tab != 4) _LanguageSwitch(app: app),
                   if (tab == 1) ...[
                     _heading(context, 'Practice', 'Choose an unlocked unit to speak or write from memory.'),
+                    if (mistakes.isNotEmpty)
+                      _action(
+                          Icons.refresh_rounded,
+                          'Mistake practice',
+                          '${mistakes.length} to revisit · Most missed first',
+                          FocusScreen(app: app, cards: mistakes.take(5).toList())),
+                    _action(
+                        Icons.grid_view_rounded,
+                        'Character mastery',
+                        'Track ${lang == "ja" ? "kana and kanji" : "hanzi"} by review history',
+                        MasteryScreen(app: app, lang: lang)),
                     for (final voice in [true, false]) ...[
                       _heading(
                           context,
@@ -172,6 +188,8 @@ class _HomeState extends State<HomeScreen> {
                   if (tab == 4) ...[
                     _heading(context, 'Profile', 'Your activity across both languages'),
                     _Dashboard(app: app, now: now),
+                    _action(Icons.grid_view_rounded, 'Character mastery', languageName(lang),
+                        MasteryScreen(app: app, lang: lang)),
                     _action(Icons.insights, 'Your progress', 'Weekly recap, badges and course totals',
                         ProgressScreen(app: app)),
                     if (app.social != null) _FriendsCard(social: app.social!),
@@ -182,7 +200,8 @@ class _HomeState extends State<HomeScreen> {
           }
           final roadmap = [
             if (next != null) ...[
-              _heading(context, 'Learning path', 'Tap a unit to study or a lock to see what opens it.'),
+              _heading(context, 'Learning path', 'Tap a milestone to open a unit or see what unlocks it.'),
+              _Milestones(app: app, course: next.course, index: next.index),
               _CourseTile(app: app, course: next.course, open: true),
             ],
           ];
@@ -207,10 +226,10 @@ class _HomeState extends State<HomeScreen> {
                   ? [
                       Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Expanded(flex: 3, child: Column(children: [...lesson, ...roadmap, ...paths])),
-                        Expanded(flex: 2, child: Column(children: tools)),
+                        Expanded(flex: 2, child: Column(children: [mission, ...tools])),
                       ])
                     ]
-                  : [...lesson, ...roadmap, ...tools, ...paths],
+                  : [...lesson, mission, ...roadmap, ...tools, ...paths],
             );
           });
         },
@@ -552,6 +571,70 @@ bool _canWrite(AppState app, LessonUnit unit) => unit.items.any(
     );
 
 /// One course: its progress, and its units when opened.
+class _Milestones extends StatelessWidget {
+  const _Milestones({required this.app, required this.course, required this.index});
+  final AppState app;
+  final Course course;
+  final int index;
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final start = (index ~/ 4) * 4;
+    final stop = math.min(start + 4, course.units.length);
+    return Card(
+        margin: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+        color: scheme.primaryContainer,
+        child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Column(children: [
+              Row(children: [
+                Expanded(
+                    child: Text('Stage ${start ~/ 4 + 1} of ${(course.units.length / 4).ceil()}',
+                        style: TextStyle(fontWeight: FontWeight.bold, color: scheme.onPrimaryContainer))),
+                Text('${app.unitsDoneIn(course)}/${course.units.length} units',
+                    style: TextStyle(color: scheme.onPrimaryContainer))
+              ]),
+              const SizedBox(height: 10),
+              Row(children: [
+                for (int i = start; i < stop; i++) ...[
+                  if (i != start)
+                    Expanded(
+                        child: Container(
+                            height: 3,
+                            color: app.isUnitDone(course, i - 1) ? scheme.primary : scheme.outlineVariant)),
+                  IconButton.filled(
+                      tooltip: 'Unit ${i + 1} · ${course.units[i].title}',
+                      style: IconButton.styleFrom(
+                          backgroundColor: i == index ? scheme.primary : scheme.surface,
+                          foregroundColor: i == index ? scheme.onPrimary : scheme.onSurface),
+                      onPressed: () => _openUnit(context, app, course, i),
+                      icon: Icon(
+                          app.isUnitDone(course, i)
+                              ? Icons.check
+                              : i == index
+                                  ? Icons.play_arrow
+                                  : Icons.lock_outline,
+                          size: 22)),
+                ],
+                const Spacer(),
+                Icon(stop == course.units.length ? Icons.emoji_events_rounded : Icons.flag,
+                    color: scheme.onPrimaryContainer),
+              ])
+            ])));
+  }
+}
+
+void _openUnit(BuildContext context, AppState app, Course course, int i) {
+  if (!app.isUnitUnlocked(course, i)) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text('Finish ${course.units[i - 1].title} to unlock this unit.')));
+    return;
+  }
+  Navigator.of(context)
+      .push(MaterialPageRoute<void>(builder: (_) => LessonScreen(app: app, course: course, unitIndex: i)));
+}
+
 class _CourseTile extends StatelessWidget {
   const _CourseTile({required this.app, required this.course, required this.open});
 
@@ -703,20 +786,7 @@ class _UnitTile extends StatelessWidget {
                   ),
               ],
             ),
-            onTap: () {
-              if (!unlocked) {
-                ScaffoldMessenger.of(context)
-                  ..hideCurrentSnackBar()
-                  ..showSnackBar(
-                      SnackBar(content: Text('Finish ${course.units[unitIndex - 1].title} to unlock this unit.')));
-                return;
-              }
-              Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => LessonScreen(app: app, course: course, unitIndex: unitIndex),
-                ),
-              );
-            },
+            onTap: () => _openUnit(context, app, course, unitIndex),
           )),
     ]);
   }
