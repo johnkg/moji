@@ -5,6 +5,7 @@ import 'quests.dart';
 /// so it is easy to test. Everything is saved as one JSON object.
 class Stats {
   const Stats({
+    this.dialogues = const {},
     this.quests = const Quests(),
     this.mistakes = const {},
     this.xp = 0,
@@ -27,6 +28,7 @@ class Stats {
     this.freezesUsed = 0,
   });
 
+  final Set<String> dialogues;
   final Quests quests;
   final Map<String, int> mistakes;
   Quests questsAt(DateTime now) => todayKey == dayKey(now) ? quests : const Quests();
@@ -184,6 +186,7 @@ class Stats {
     final kept = {for (final k in keys.take(historyDays)) k: newHistory[k]!};
 
     return Stats(
+      dialogues: dialogues,
       quests: questsAt(now),
       mistakes: mistakes,
       xp: xp + amount,
@@ -208,13 +211,15 @@ class Stats {
   }
 
   Stats copyWith(
-      {Quests? quests,
+      {Set<String>? dialogues,
+      Quests? quests,
       Map<String, int>? mistakes,
       int? goal,
       Set<String>? badges,
       String? lang,
       String? lastCourse}) {
     return Stats(
+      dialogues: dialogues ?? this.dialogues,
       quests: quests ?? this.quests,
       mistakes: mistakes ?? this.mistakes,
       xp: xp,
@@ -239,6 +244,7 @@ class Stats {
   }
 
   Map<String, dynamic> toJson() => {
+        'dialogues': dialogues.toList()..sort(),
         'quests': quests.toJson(),
         'mistakes': mistakes,
         'xp': xp,
@@ -264,6 +270,7 @@ class Stats {
   factory Stats.fromJson(Map<String, dynamic> json) {
     final streak = (json['streak'] as num?)?.toInt() ?? 0;
     return Stats(
+      dialogues: ((json['dialogues'] as List?) ?? const []).cast<String>().toSet(),
       quests: Quests.fromJson(json['quests'] as Map<String, dynamic>? ?? {}),
       mistakes: {
         for (final e in (json['mistakes'] as Map<String, dynamic>? ?? {}).entries)

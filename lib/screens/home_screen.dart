@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../app_state.dart';
+import '../conversations/hub.dart';
 import '../models/course.dart';
 import '../models/deck.dart';
 import '../models/story.dart';
@@ -159,6 +160,14 @@ class _HomeState extends State<HomeScreen> {
                   if (tab == 2) ...[
                     _heading(context, 'Explore',
                         'Visit ${lang == "ja" ? "Tokyo" : "Beijing"} through stories and conversations.'),
+                    if (app.dialogues.isNotEmpty)
+                      _action(
+                          Icons.forum_rounded,
+                          'Real conversations',
+                          '${app.dialogues.where((d) => d.lang == lang && d.mastered(app.stats.dialogues)).length} of 10 mastered · Listen, reply and shadow',
+                          DialogueHub(app: app, lang: lang)),
+                    _action(Icons.translate_rounded, 'Shared characters', 'Compare Japanese and Mandarin',
+                        CharacterPairs(app: app)),
                     if (story != null) _StoryCard(app: app, story: story),
                     _heading(context, 'Phrasebook', 'Tap a phrase to hear it.'),
                     for (final course in speak)

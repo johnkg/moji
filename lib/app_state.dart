@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 
+import 'conversations/dialogue.dart';
 import 'models/badges.dart';
 import 'models/course.dart';
 import 'models/deck.dart';
@@ -74,6 +75,7 @@ class AppState extends ChangeNotifier {
   /// The light/dark choice. Null in tests that do not care.
   ThemeController? theme;
 
+  List<Dialogue> dialogues = [];
   List<Course> courses = [];
   List<Deck> decks = [];
   List<Story> stories = [];
@@ -161,6 +163,7 @@ class AppState extends ChangeNotifier {
   }
 
   Future<void> load() async {
+    dialogues = await loadDialogues();
     courses = await loadCourses();
     decks = await loadDecks();
     stories = await loadStories();
@@ -263,6 +266,20 @@ class AppState extends ChangeNotifier {
     _record(amount, now, written: written, spoken: spoken);
     notifyListeners();
     await store.saveStats(stats);
+  }
+
+  Future<void> saveDialogue(Dialogue scene, int branch, {required bool understood, required bool spoken}) async {
+    final marks = {
+      ...stats.dialogues,
+      scene.ending(branch),
+      if (understood) scene.listening,
+      if (spoken) scene.spoken
+    };
+    if (marks.length == stats.dialogues.length) return;
+    final updated = stats.copyWith(dialogues: marks);
+    await store.saveStats(updated);
+    stats = updated;
+    notifyListeners();
   }
 
   Future<bool> claimBonus(DateTime now) async {
