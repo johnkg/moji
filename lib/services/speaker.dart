@@ -12,7 +12,17 @@ abstract class Speaker {
 
 /// Uses the device or browser text-to-speech voices.
 class TtsSpeaker implements Speaker {
+  TtsSpeaker({this.rate = 0.8, this.requireVoice = false});
+  final bool requireVoice;
+  double rate;
   final FlutterTts _tts = FlutterTts();
+  Future<void> stop() async {
+    try {
+      await _tts.stop();
+    } catch (e) {
+      debugPrint('Could not stop voice: $e');
+    }
+  }
 
   static const Map<String, String> _locales = {'ja': 'ja-JP', 'zh': 'zh-CN'};
 
@@ -20,9 +30,11 @@ class TtsSpeaker implements Speaker {
   Future<bool> speak(String text, String lang) async {
     try {
       await _tts.stop();
-      await _tts.setLanguage(_locales[lang] ?? lang);
-      // Slower than normal speech. The scale differs between web and mobile.
-      await _tts.setSpeechRate(kIsWeb ? 0.8 : 0.4);
+      final locale = _locales[lang] ?? lang;
+      if (requireVoice && kIsWeb && await _tts.isLanguageAvailable(locale) != true) return false;
+      await _tts.setLanguage(locale);
+      // Browser speed 1.0 corresponds to roughly 0.5 on mobile.
+      await _tts.setSpeechRate(kIsWeb ? rate : rate / 2);
       await _tts.speak(text);
       return true;
     } catch (error) {
@@ -40,8 +52,7 @@ Future<ClipManifest> loadClipManifest() async {
   final raw = await rootBundle.loadString('assets/audio/manifest.json');
   final clips = (jsonDecode(raw) as Map<String, dynamic>)['clips'] as Map<String, dynamic>;
   return {
-    for (final entry in clips.entries)
-      entry.key: (entry.value as Map<String, dynamic>).cast<String, String>(),
+    for (final entry in clips.entries) entry.key: (entry.value as Map<String, dynamic>).cast<String, String>(),
   };
 }
 

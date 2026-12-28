@@ -1,0 +1,1271 @@
+[
+  {
+    "id": "ja_cafe",
+    "lang": "ja",
+    "title": "At the café",
+    "name": "カフェ",
+    "prompt": {
+      "parts": [
+        "お飲み物は",
+        "何にしますか。"
+      ],
+      "reading": "Onomimono wa nani ni shimasu ka?",
+      "meaning": "What would you like to drink?",
+      "grammar": "は sets the topic. 何にしますか asks what you will choose."
+    },
+    "branches": [
+      {
+        "reply": {
+          "parts": [
+            "コーヒーを",
+            "お願いします。"
+          ],
+          "reading": "Kōhī o onegai shimasu.",
+          "meaning": "Coffee, please.",
+          "grammar": "を marks the requested item. お願いします makes a polite request."
+        },
+        "result": {
+          "parts": [
+            "ミルクも",
+            "お付けしますね。"
+          ],
+          "reading": "Miruku mo otsuke shimasu ne.",
+          "meaning": "I’ll include milk too.",
+          "grammar": "も adds milk. ね gently seeks agreement."
+        }
+      },
+      {
+        "reply": {
+          "parts": [
+            "お茶を",
+            "ください。"
+          ],
+          "reading": "Ocha o kudasai.",
+          "meaning": "Tea, please.",
+          "grammar": "A noun plus をください asks for an item."
+        },
+        "result": {
+          "parts": [
+            "熱いお茶を",
+            "お持ちします。"
+          ],
+          "reading": "Atsui ocha o omochi shimasu.",
+          "meaning": "I’ll bring hot tea.",
+          "grammar": "熱い describes the tea. お持ちします is a polite way to say I’ll bring it."
+        }
+      }
+    ],
+    "distractors": [
+      "How many drinks do you need?",
+      "Would you like your drink hot?"
+    ]
+  },
+  {
+    "id": "zh_cafe",
+    "lang": "zh",
+    "title": "At the café",
+    "name": "咖啡店",
+    "prompt": {
+      "parts": [
+        "您",
+        "想喝",
+        "什么？"
+      ],
+      "reading": "Nín xiǎng hē shénme?",
+      "meaning": "What would you like to drink?",
+      "grammar": "您 is polite. 想 before 喝 expresses a wish. 什么 takes the place of the drink."
+    },
+    "branches": [
+      {
+        "reply": {
+          "parts": [
+            "我",
+            "要",
+            "一杯咖啡。"
+          ],
+          "reading": "Wǒ yào yì bēi kāfēi.",
+          "meaning": "I’ll have a coffee.",
+          "grammar": "要 orders an item. 杯 counts cups."
+        },
+        "result": {
+          "parts": [
+            "我",
+            "给您",
+            "拿点牛奶。"
+          ],
+          "reading": "Wǒ gěi nín ná diǎn niúnǎi.",
+          "meaning": "I’ll get you some milk.",
+          "grammar": "给您 identifies the recipient. 点 means a little."
+        }
+      },
+      {
+        "reply": {
+          "parts": [
+            "请",
+            "给我",
+            "一杯茶。"
+          ],
+          "reading": "Qǐng gěi wǒ yì bēi chá.",
+          "meaning": "A cup of tea, please.",
+          "grammar": "请 softens the request. 给我 means give me."
+        },
+        "result": {
+          "parts": [
+            "热茶",
+            "马上",
+            "就来。"
+          ],
+          "reading": "Rè chá mǎshàng jiù lái.",
+          "meaning": "Hot tea is coming right up.",
+          "grammar": "热 describes 茶. 马上就 stresses how soon it will come."
+        }
+      }
+    ],
+    "distractors": [
+      "How many drinks do you need?",
+      "Would you like your drink hot?"
+    ]
+  },
+  {
+    "id": "ja_train",
+    "lang": "ja",
+    "title": "Buying a train ticket",
+    "name": "駅",
+    "prompt": {
+      "parts": [
+        "どこまで",
+        "行きますか。"
+      ],
+      "reading": "Doko made ikimasu ka?",
+      "meaning": "How far are you going?",
+      "grammar": "まで marks the destination. か makes a question."
+    },
+    "branches": [
+      {
+        "reply": {
+          "parts": [
+            "東京まで",
+            "一枚",
+            "ください。"
+          ],
+          "reading": "Tōkyō made ichimai kudasai.",
+          "meaning": "One ticket to Tokyo, please.",
+          "grammar": "まで marks the endpoint. 枚 counts flat things like tickets."
+        },
+        "result": {
+          "parts": [
+            "東京行きは",
+            "三番線です。"
+          ],
+          "reading": "Tōkyō yuki wa sanbansen desu.",
+          "meaning": "The Tokyo train leaves from track three.",
+          "grammar": "行き after a place means bound for it. 番線 numbers the track."
+        }
+      },
+      {
+        "reply": {
+          "parts": [
+            "京都まで",
+            "二枚",
+            "お願いします。"
+          ],
+          "reading": "Kyōto made nimai onegai shimasu.",
+          "meaning": "Two tickets to Kyoto, please.",
+          "grammar": "二枚 counts two tickets. お願いします makes the order polite."
+        },
+        "result": {
+          "parts": [
+            "京都行きは",
+            "五番線です。"
+          ],
+          "reading": "Kyōto yuki wa gobansen desu.",
+          "meaning": "The Kyoto train leaves from track five.",
+          "grammar": "は introduces the Kyoto train. 五番線 names track five."
+        }
+      }
+    ],
+    "distractors": [
+      "When are you travelling?",
+      "How many tickets do you need?"
+    ]
+  },
+  {
+    "id": "zh_train",
+    "lang": "zh",
+    "title": "Buying a train ticket",
+    "name": "火车站",
+    "prompt": {
+      "parts": [
+        "您",
+        "要去",
+        "哪里？"
+      ],
+      "reading": "Nín yào qù nǎlǐ?",
+      "meaning": "Where are you going?",
+      "grammar": "要去 describes an intended journey. 哪里 asks where."
+    },
+    "branches": [
+      {
+        "reply": {
+          "parts": [
+            "我",
+            "要",
+            "一张去北京的票。"
+          ],
+          "reading": "Wǒ yào yì zhāng qù Běijīng de piào.",
+          "meaning": "One ticket to Beijing, please.",
+          "grammar": "张 counts tickets. 去北京的 describes the ticket before 票."
+        },
+        "result": {
+          "parts": [
+            "去北京的车",
+            "在",
+            "三号站台。"
+          ],
+          "reading": "Qù Běijīng de chē zài sān hào zhàntái.",
+          "meaning": "The Beijing train is at platform three.",
+          "grammar": "的 links the destination to the train. 在 gives its location."
+        }
+      },
+      {
+        "reply": {
+          "parts": [
+            "我",
+            "要",
+            "两张去上海的票。"
+          ],
+          "reading": "Wǒ yào liǎng zhāng qù Shànghǎi de piào.",
+          "meaning": "Two tickets to Shanghai, please.",
+          "grammar": "Use 两 before the counter 张 to ask for two tickets."
+        },
+        "result": {
+          "parts": [
+            "去上海的车",
+            "在",
+            "五号站台。"
+          ],
+          "reading": "Qù Shànghǎi de chē zài wǔ hào zhàntái.",
+          "meaning": "The Shanghai train is at platform five.",
+          "grammar": "在 introduces the location. 五号 identifies number five."
+        }
+      }
+    ],
+    "distractors": [
+      "When are you travelling?",
+      "How many tickets do you need?"
+    ]
+  },
+  {
+    "id": "ja_food",
+    "lang": "ja",
+    "title": "Ordering lunch",
+    "name": "食堂",
+    "prompt": {
+      "parts": [
+        "何を",
+        "召し上がりますか。"
+      ],
+      "reading": "Nani o meshiagarimasu ka?",
+      "meaning": "What would you like to eat?",
+      "grammar": "何を asks for the object. 召し上がる respectfully describes eating."
+    },
+    "branches": [
+      {
+        "reply": {
+          "parts": [
+            "ラーメンに",
+            "します。"
+          ],
+          "reading": "Rāmen ni shimasu.",
+          "meaning": "I’ll have ramen.",
+          "grammar": "A noun plus にします announces a choice."
+        },
+        "result": {
+          "parts": [
+            "麺は",
+            "細いですよ。"
+          ],
+          "reading": "Men wa hosoi desu yo.",
+          "meaning": "The noodles are thin.",
+          "grammar": "細い describes the noodles. よ signals new information."
+        }
+      },
+      {
+        "reply": {
+          "parts": [
+            "おすすめは",
+            "何ですか。"
+          ],
+          "reading": "Osusume wa nan desu ka?",
+          "meaning": "What do you recommend?",
+          "grammar": "おすすめ means recommendation. 何ですか asks what it is."
+        },
+        "result": {
+          "parts": [
+            "今日は",
+            "カレーが",
+            "人気です。"
+          ],
+          "reading": "Kyō wa karē ga ninki desu.",
+          "meaning": "Curry is popular today.",
+          "grammar": "今日は gives the time. が singles out curry as popular."
+        }
+      }
+    ],
+    "distractors": [
+      "How many people are eating?",
+      "Would you like more food?"
+    ]
+  },
+  {
+    "id": "zh_food",
+    "lang": "zh",
+    "title": "Ordering lunch",
+    "name": "餐馆",
+    "prompt": {
+      "parts": [
+        "您",
+        "想吃",
+        "什么？"
+      ],
+      "reading": "Nín xiǎng chī shénme?",
+      "meaning": "What would you like to eat?",
+      "grammar": "想吃 means would like to eat. 什么 stands where the food would go."
+    },
+    "branches": [
+      {
+        "reply": {
+          "parts": [
+            "来",
+            "一碗牛肉面。"
+          ],
+          "reading": "Lái yì wǎn niúròu miàn.",
+          "meaning": "A bowl of beef noodles, please.",
+          "grammar": "来 starts a casual order. 碗 counts bowls."
+        },
+        "result": {
+          "parts": [
+            "面条",
+            "有点儿",
+            "辣。"
+          ],
+          "reading": "Miàntiáo yǒudiǎnr là.",
+          "meaning": "The noodles are a little spicy.",
+          "grammar": "有点儿 before an adjective means a little."
+        }
+      },
+      {
+        "reply": {
+          "parts": [
+            "您",
+            "推荐",
+            "什么？"
+          ],
+          "reading": "Nín tuījiàn shénme?",
+          "meaning": "What do you recommend?",
+          "grammar": "推荐 is the verb. 什么 asks for its object."
+        },
+        "result": {
+          "parts": [
+            "今天",
+            "饺子",
+            "很受欢迎。"
+          ],
+          "reading": "Jīntiān jiǎozi hěn shòu huānyíng.",
+          "meaning": "Dumplings are popular today.",
+          "grammar": "今天 sets the time. 受欢迎 means to be popular."
+        }
+      }
+    ],
+    "distractors": [
+      "How many people are eating?",
+      "Would you like more food?"
+    ]
+  },
+  {
+    "id": "ja_hotel",
+    "lang": "ja",
+    "title": "Checking in",
+    "name": "ホテル",
+    "prompt": {
+      "parts": [
+        "ご予約は",
+        "ありますか。"
+      ],
+      "reading": "Goyoyaku wa arimasu ka?",
+      "meaning": "Do you have a reservation?",
+      "grammar": "ご makes 予約 polite. ありますか asks whether something exists."
+    },
+    "branches": [
+      {
+        "reply": {
+          "parts": [
+            "はい、",
+            "田中です。"
+          ],
+          "reading": "Hai, Tanaka desu.",
+          "meaning": "Yes, I’m Tanaka.",
+          "grammar": "です identifies the speaker. The subject is understood."
+        },
+        "result": {
+          "parts": [
+            "田中様、",
+            "鍵を",
+            "どうぞ。"
+          ],
+          "reading": "Tanaka-sama, kagi o dōzo.",
+          "meaning": "Here is your key, Tanaka.",
+          "grammar": "様 respectfully addresses a guest. どうぞ offers the key."
+        }
+      },
+      {
+        "reply": {
+          "parts": [
+            "いいえ、",
+            "空いている部屋は",
+            "ありますか。"
+          ],
+          "reading": "Iie, aite iru heya wa arimasu ka?",
+          "meaning": "No, do you have a vacant room?",
+          "grammar": "空いている modifies 部屋 before the noun."
+        },
+        "result": {
+          "parts": [
+            "一部屋だけ",
+            "空いています。"
+          ],
+          "reading": "Hitoheya dake aite imasu.",
+          "meaning": "Only one room is available.",
+          "grammar": "だけ limits the quantity. 空いています describes the current state."
+        }
+      }
+    ],
+    "distractors": [
+      "How many nights are you staying?",
+      "Do you have a room key?"
+    ]
+  },
+  {
+    "id": "zh_hotel",
+    "lang": "zh",
+    "title": "Checking in",
+    "name": "酒店",
+    "prompt": {
+      "parts": [
+        "您",
+        "有",
+        "预订",
+        "吗？"
+      ],
+      "reading": "Nín yǒu yùdìng ma?",
+      "meaning": "Do you have a reservation?",
+      "grammar": "有 means have. 吗 turns this into a yes or no question."
+    },
+    "branches": [
+      {
+        "reply": {
+          "parts": [
+            "有，",
+            "我",
+            "姓王。"
+          ],
+          "reading": "Yǒu, wǒ xìng Wáng.",
+          "meaning": "Yes, my surname is Wang.",
+          "grammar": "有 answers the question. 姓 introduces a family name."
+        },
+        "result": {
+          "parts": [
+            "王先生，",
+            "这是",
+            "您的房卡。"
+          ],
+          "reading": "Wáng xiānsheng, zhè shì nín de fángkǎ.",
+          "meaning": "Mr Wang, here is your room key.",
+          "grammar": "这是 identifies the item. 您的 indicates polite possession."
+        }
+      },
+      {
+        "reply": {
+          "parts": [
+            "没有，",
+            "还有",
+            "空房",
+            "吗？"
+          ],
+          "reading": "Méiyǒu, hái yǒu kòngfáng ma?",
+          "meaning": "No, do you still have a vacancy?",
+          "grammar": "没有 negates 有. 还 asks whether any rooms remain."
+        },
+        "result": {
+          "parts": [
+            "只",
+            "剩",
+            "一间房了。"
+          ],
+          "reading": "Zhǐ shèng yì jiān fáng le.",
+          "meaning": "Only one room is left.",
+          "grammar": "只 means only. 间 counts rooms and 了 marks the new situation."
+        }
+      }
+    ],
+    "distractors": [
+      "How many nights are you staying?",
+      "Do you have a room key?"
+    ]
+  },
+  {
+    "id": "ja_directions",
+    "lang": "ja",
+    "title": "Finding your way",
+    "name": "道案内",
+    "prompt": {
+      "parts": [
+        "何を",
+        "探していますか。"
+      ],
+      "reading": "Nani o sagashite imasu ka?",
+      "meaning": "What are you looking for?",
+      "grammar": "探す becomes 探しています for an ongoing search."
+    },
+    "branches": [
+      {
+        "reply": {
+          "parts": [
+            "駅は",
+            "どこですか。"
+          ],
+          "reading": "Eki wa doko desu ka?",
+          "meaning": "Where is the station?",
+          "grammar": "は names the place. どこ asks where it is."
+        },
+        "result": {
+          "parts": [
+            "まっすぐ",
+            "行ってください。"
+          ],
+          "reading": "Massugu itte kudasai.",
+          "meaning": "Please go straight.",
+          "grammar": "まっすぐ gives direction. The て form plus ください gives an instruction."
+        }
+      },
+      {
+        "reply": {
+          "parts": [
+            "公園に",
+            "行きたいです。"
+          ],
+          "reading": "Kōen ni ikitai desu.",
+          "meaning": "I want to go to the park.",
+          "grammar": "に marks the destination. たい expresses a wish."
+        },
+        "result": {
+          "parts": [
+            "次の角を",
+            "右に",
+            "曲がってください。"
+          ],
+          "reading": "Tsugi no kado o migi ni magatte kudasai.",
+          "meaning": "Turn right at the next corner.",
+          "grammar": "の links next to corner. 右に gives the direction of the turn."
+        }
+      }
+    ],
+    "distractors": [
+      "Where did you come from?",
+      "How long have you been waiting?"
+    ]
+  },
+  {
+    "id": "zh_directions",
+    "lang": "zh",
+    "title": "Finding your way",
+    "name": "问路",
+    "prompt": {
+      "parts": [
+        "你",
+        "在找",
+        "什么？"
+      ],
+      "reading": "Nǐ zài zhǎo shénme?",
+      "meaning": "What are you looking for?",
+      "grammar": "在 before 找 marks an action in progress."
+    },
+    "branches": [
+      {
+        "reply": {
+          "parts": [
+            "车站",
+            "在哪儿？"
+          ],
+          "reading": "Chēzhàn zài nǎr?",
+          "meaning": "Where is the station?",
+          "grammar": "在 introduces a location. 哪儿 asks which place."
+        },
+        "result": {
+          "parts": [
+            "一直",
+            "往前",
+            "走。"
+          ],
+          "reading": "Yìzhí wǎng qián zǒu.",
+          "meaning": "Go straight ahead.",
+          "grammar": "一直 means keep going. 往前 points forward before the verb 走."
+        }
+      },
+      {
+        "reply": {
+          "parts": [
+            "我",
+            "想去",
+            "公园。"
+          ],
+          "reading": "Wǒ xiǎng qù gōngyuán.",
+          "meaning": "I want to go to the park.",
+          "grammar": "想 expresses a wish. 去 takes the destination directly."
+        },
+        "result": {
+          "parts": [
+            "在下一个路口",
+            "右转。"
+          ],
+          "reading": "Zài xià yí ge lùkǒu yòuzhuǎn.",
+          "meaning": "Turn right at the next intersection.",
+          "grammar": "在 introduces where to act. 右转 gives the action."
+        }
+      }
+    ],
+    "distractors": [
+      "Where did you come from?",
+      "How long have you been waiting?"
+    ]
+  },
+  {
+    "id": "ja_market",
+    "lang": "ja",
+    "title": "At the market",
+    "name": "市場",
+    "prompt": {
+      "parts": [
+        "何が",
+        "欲しいですか。"
+      ],
+      "reading": "Nani ga hoshii desu ka?",
+      "meaning": "What would you like to buy?",
+      "grammar": "が marks what is wanted with 欲しい."
+    },
+    "branches": [
+      {
+        "reply": {
+          "parts": [
+            "りんごを",
+            "三つ",
+            "ください。"
+          ],
+          "reading": "Ringo o mittsu kudasai.",
+          "meaning": "Three apples, please.",
+          "grammar": "三つ is a general count of three. ください requests the apples."
+        },
+        "result": {
+          "parts": [
+            "三つで",
+            "五百円です。"
+          ],
+          "reading": "Mittsu de gohyaku en desu.",
+          "meaning": "It’s 500 yen for three.",
+          "grammar": "で sets the quantity covered by the price."
+        }
+      },
+      {
+        "reply": {
+          "parts": [
+            "このみかんは",
+            "いくらですか。"
+          ],
+          "reading": "Kono mikan wa ikura desu ka?",
+          "meaning": "How much is this mandarin orange?",
+          "grammar": "この points to the fruit. いくら asks its price."
+        },
+        "result": {
+          "parts": [
+            "一つ",
+            "百円です。"
+          ],
+          "reading": "Hitotsu hyaku en desu.",
+          "meaning": "One costs 100 yen.",
+          "grammar": "一つ is one item and 円 names the currency."
+        }
+      }
+    ],
+    "distractors": [
+      "How much are you selling it for?",
+      "How many would you like?"
+    ]
+  },
+  {
+    "id": "zh_market",
+    "lang": "zh",
+    "title": "At the market",
+    "name": "市场",
+    "prompt": {
+      "parts": [
+        "您",
+        "想买",
+        "什么？"
+      ],
+      "reading": "Nín xiǎng mǎi shénme?",
+      "meaning": "What would you like to buy?",
+      "grammar": "想买 expresses a wish to buy. 什么 asks for the item."
+    },
+    "branches": [
+      {
+        "reply": {
+          "parts": [
+            "我",
+            "要",
+            "三个苹果。"
+          ],
+          "reading": "Wǒ yào sān ge píngguǒ.",
+          "meaning": "Three apples, please.",
+          "grammar": "个 is a general counter between the number and 苹果."
+        },
+        "result": {
+          "parts": [
+            "三个",
+            "一共",
+            "十块钱。"
+          ],
+          "reading": "Sān ge yígòng shí kuài qián.",
+          "meaning": "It’s ten yuan for three.",
+          "grammar": "一共 marks the total. 块 is a spoken unit of money."
+        }
+      },
+      {
+        "reply": {
+          "parts": [
+            "这个橘子",
+            "多少钱？"
+          ],
+          "reading": "Zhège júzi duōshao qián?",
+          "meaning": "How much is this mandarin orange?",
+          "grammar": "这个 points to one item. 多少钱 asks the price."
+        },
+        "result": {
+          "parts": [
+            "一个",
+            "两块钱。"
+          ],
+          "reading": "Yí ge liǎng kuài qián.",
+          "meaning": "One costs two yuan.",
+          "grammar": "一个 sets the quantity and 两块钱 gives the price."
+        }
+      }
+    ],
+    "distractors": [
+      "How much are you selling it for?",
+      "How many would you like?"
+    ]
+  },
+  {
+    "id": "ja_friends",
+    "lang": "ja",
+    "title": "Meeting a friend",
+    "name": "初対面",
+    "prompt": {
+      "parts": [
+        "お名前は",
+        "何ですか。"
+      ],
+      "reading": "Onamae wa nan desu ka?",
+      "meaning": "What is your name?",
+      "grammar": "お adds politeness. は marks the name as the topic."
+    },
+    "branches": [
+      {
+        "reply": {
+          "parts": [
+            "ユキです。",
+            "よろしくお願いします。"
+          ],
+          "reading": "Yuki desu. Yoroshiku onegai shimasu.",
+          "meaning": "I’m Yuki. Nice to meet you.",
+          "grammar": "です introduces your name. よろしくお願いします is a set greeting."
+        },
+        "result": {
+          "parts": [
+            "ユキさん、",
+            "初めまして。"
+          ],
+          "reading": "Yuki-san, hajimemashite.",
+          "meaning": "Nice to meet you, Yuki.",
+          "grammar": "さん follows the name. 初めまして is used at a first meeting."
+        }
+      },
+      {
+        "reply": {
+          "parts": [
+            "ケンと",
+            "呼んでください。"
+          ],
+          "reading": "Ken to yonde kudasai.",
+          "meaning": "Please call me Ken.",
+          "grammar": "と marks the name to use. 呼んでください makes a request."
+        },
+        "result": {
+          "parts": [
+            "ケンさん、",
+            "よろしく。"
+          ],
+          "reading": "Ken-san, yoroshiku.",
+          "meaning": "Nice to meet you, Ken.",
+          "grammar": "さん follows the name. よろしく is a friendly, shorter greeting."
+        }
+      }
+    ],
+    "distractors": [
+      "Where are you from?",
+      "What should I call your friend?"
+    ]
+  },
+  {
+    "id": "zh_friends",
+    "lang": "zh",
+    "title": "Meeting a friend",
+    "name": "初次见面",
+    "prompt": {
+      "parts": [
+        "你",
+        "叫什么名字？"
+      ],
+      "reading": "Nǐ jiào shénme míngzi?",
+      "meaning": "What is your name?",
+      "grammar": "叫 means to be called. 什么名字 asks for the name."
+    },
+    "branches": [
+      {
+        "reply": {
+          "parts": [
+            "我",
+            "叫",
+            "小林。"
+          ],
+          "reading": "Wǒ jiào Xiǎolín.",
+          "meaning": "I’m Xiaolin.",
+          "grammar": "叫 directly links the speaker to a name."
+        },
+        "result": {
+          "parts": [
+            "小林，",
+            "很高兴",
+            "认识你。"
+          ],
+          "reading": "Xiǎolín, hěn gāoxìng rènshi nǐ.",
+          "meaning": "Nice to meet you, Xiaolin.",
+          "grammar": "很高兴 expresses delight. 认识你 means meeting you."
+        }
+      },
+      {
+        "reply": {
+          "parts": [
+            "叫我",
+            "小王",
+            "吧。"
+          ],
+          "reading": "Jiào wǒ Xiǎowáng ba.",
+          "meaning": "Call me Xiaowang.",
+          "grammar": "叫我 introduces a nickname. 吧 softens the suggestion."
+        },
+        "result": {
+          "parts": [
+            "好，",
+            "小王，",
+            "我是小李。"
+          ],
+          "reading": "Hǎo, Xiǎowáng, wǒ shì Xiǎolǐ.",
+          "meaning": "Okay, Xiaowang. I’m Xiaoli.",
+          "grammar": "好 accepts the request. 是 introduces an identity."
+        }
+      }
+    ],
+    "distractors": [
+      "Where are you from?",
+      "What should I call your friend?"
+    ]
+  },
+  {
+    "id": "ja_weather",
+    "lang": "ja",
+    "title": "Talking about weather",
+    "name": "天気",
+    "prompt": {
+      "parts": [
+        "今日は",
+        "どんな天気ですか。"
+      ],
+      "reading": "Kyō wa donna tenki desu ka?",
+      "meaning": "What is the weather like today?",
+      "grammar": "どんな before 天気 asks what kind of weather."
+    },
+    "branches": [
+      {
+        "reply": {
+          "parts": [
+            "雨が",
+            "降っています。"
+          ],
+          "reading": "Ame ga futte imasu.",
+          "meaning": "It’s raining.",
+          "grammar": "が marks rain as the subject. 降っています describes ongoing rain."
+        },
+        "result": {
+          "parts": [
+            "傘を",
+            "持っていきましょう。"
+          ],
+          "reading": "Kasa o motte ikimashō.",
+          "meaning": "Let’s take an umbrella.",
+          "grammar": "持っていく means take along. ましょう suggests an action together."
+        }
+      },
+      {
+        "reply": {
+          "parts": [
+            "よく",
+            "晴れています。"
+          ],
+          "reading": "Yoku harete imasu.",
+          "meaning": "It’s very sunny.",
+          "grammar": "よく intensifies 晴れています, which describes a clear sky."
+        },
+        "result": {
+          "parts": [
+            "散歩に",
+            "行きましょう。"
+          ],
+          "reading": "Sanpo ni ikimashō.",
+          "meaning": "Let’s go for a walk.",
+          "grammar": "に marks the purpose of going. ましょう invites the listener."
+        }
+      }
+    ],
+    "distractors": [
+      "What was the weather like yesterday?",
+      "Will it rain tomorrow?"
+    ]
+  },
+  {
+    "id": "zh_weather",
+    "lang": "zh",
+    "title": "Talking about weather",
+    "name": "天气",
+    "prompt": {
+      "parts": [
+        "今天",
+        "天气",
+        "怎么样？"
+      ],
+      "reading": "Jīntiān tiānqì zěnmeyàng?",
+      "meaning": "What is the weather like today?",
+      "grammar": "今天 sets the time. 怎么样 asks for a description."
+    },
+    "branches": [
+      {
+        "reply": {
+          "parts": [
+            "外面",
+            "在下雨。"
+          ],
+          "reading": "Wàimian zài xià yǔ.",
+          "meaning": "It’s raining outside.",
+          "grammar": "外面 sets the location. 在 marks rain in progress."
+        },
+        "result": {
+          "parts": [
+            "带上",
+            "雨伞",
+            "吧。"
+          ],
+          "reading": "Dài shang yǔsǎn ba.",
+          "meaning": "Take an umbrella along.",
+          "grammar": "带上 means bring along. 吧 makes this advice."
+        }
+      },
+      {
+        "reply": {
+          "parts": [
+            "今天",
+            "阳光",
+            "很好。"
+          ],
+          "reading": "Jīntiān yángguāng hěn hǎo.",
+          "meaning": "It’s sunny today.",
+          "grammar": "阳光 is the subject. 很好 describes the sunshine."
+        },
+        "result": {
+          "parts": [
+            "我们",
+            "去散步",
+            "吧。"
+          ],
+          "reading": "Wǒmen qù sànbù ba.",
+          "meaning": "Let’s go for a walk.",
+          "grammar": "我们 includes the listener. 吧 suggests doing something together."
+        }
+      }
+    ],
+    "distractors": [
+      "What was the weather like yesterday?",
+      "Will it rain tomorrow?"
+    ]
+  },
+  {
+    "id": "ja_time",
+    "lang": "ja",
+    "title": "Making plans",
+    "name": "待ち合わせ",
+    "prompt": {
+      "parts": [
+        "いつ",
+        "会いましょうか。"
+      ],
+      "reading": "Itsu aimashō ka?",
+      "meaning": "When shall we meet?",
+      "grammar": "いつ asks when. ましょうか invites a joint decision."
+    },
+    "branches": [
+      {
+        "reply": {
+          "parts": [
+            "明日の朝は",
+            "どうですか。"
+          ],
+          "reading": "Ashita no asa wa dō desu ka?",
+          "meaning": "How about tomorrow morning?",
+          "grammar": "の links tomorrow to morning. どうですか proposes an option."
+        },
+        "result": {
+          "parts": [
+            "では、",
+            "九時に",
+            "会いましょう。"
+          ],
+          "reading": "Dewa, kuji ni aimashō.",
+          "meaning": "Then let’s meet at nine.",
+          "grammar": "では marks the decision. に points to the exact time."
+        }
+      },
+      {
+        "reply": {
+          "parts": [
+            "今夜は",
+            "どうですか。"
+          ],
+          "reading": "Konya wa dō desu ka?",
+          "meaning": "How about tonight?",
+          "grammar": "今夜 means tonight. は presents it as a possibility."
+        },
+        "result": {
+          "parts": [
+            "七時なら",
+            "大丈夫です。"
+          ],
+          "reading": "Shichiji nara daijōbu desu.",
+          "meaning": "Seven works for me.",
+          "grammar": "なら means if it is. 大丈夫です says the time works."
+        }
+      }
+    ],
+    "distractors": [
+      "Where shall we meet?",
+      "Who else is coming?"
+    ]
+  },
+  {
+    "id": "zh_time",
+    "lang": "zh",
+    "title": "Making plans",
+    "name": "约时间",
+    "prompt": {
+      "parts": [
+        "我们",
+        "什么时候",
+        "见面？"
+      ],
+      "reading": "Wǒmen shénme shíhou jiànmiàn?",
+      "meaning": "When shall we meet?",
+      "grammar": "什么时候 asks about time before the verb 见面."
+    },
+    "branches": [
+      {
+        "reply": {
+          "parts": [
+            "明天早上",
+            "怎么样？"
+          ],
+          "reading": "Míngtiān zǎoshang zěnmeyàng?",
+          "meaning": "How about tomorrow morning?",
+          "grammar": "明天早上 narrows the time. 怎么样 asks for a reaction."
+        },
+        "result": {
+          "parts": [
+            "那",
+            "九点",
+            "见。"
+          ],
+          "reading": "Nà jiǔ diǎn jiàn.",
+          "meaning": "Then see you at nine.",
+          "grammar": "那 means then. 九点 gives the hour before 见."
+        }
+      },
+      {
+        "reply": {
+          "parts": [
+            "今晚",
+            "可以",
+            "吗？"
+          ],
+          "reading": "Jīnwǎn kěyǐ ma?",
+          "meaning": "Would tonight work?",
+          "grammar": "可以 asks about feasibility. 吗 marks a question."
+        },
+        "result": {
+          "parts": [
+            "晚上七点",
+            "没问题。"
+          ],
+          "reading": "Wǎnshang qī diǎn méi wèntí.",
+          "meaning": "Seven in the evening works.",
+          "grammar": "晚上 sets the time of day. 没问题 means no problem."
+        }
+      }
+    ],
+    "distractors": [
+      "Where shall we meet?",
+      "Who else is coming?"
+    ]
+  },
+  {
+    "id": "ja_payment",
+    "lang": "ja",
+    "title": "Paying the bill",
+    "name": "お会計",
+    "prompt": {
+      "parts": [
+        "お支払いは",
+        "どうしますか。"
+      ],
+      "reading": "Oshiharai wa dō shimasu ka?",
+      "meaning": "How will you pay?",
+      "grammar": "お支払い is polite for payment. どう asks how."
+    },
+    "branches": [
+      {
+        "reply": {
+          "parts": [
+            "カードで",
+            "お願いします。"
+          ],
+          "reading": "Kādo de onegai shimasu.",
+          "meaning": "By card, please.",
+          "grammar": "で marks the payment method. お願いします requests it politely."
+        },
+        "result": {
+          "parts": [
+            "こちらに",
+            "タッチしてください。"
+          ],
+          "reading": "Kochira ni tacchi shite kudasai.",
+          "meaning": "Please tap here.",
+          "grammar": "こちらに points to the reader. してください asks you to act."
+        }
+      },
+      {
+        "reply": {
+          "parts": [
+            "現金で",
+            "払います。"
+          ],
+          "reading": "Genkin de haraimasu.",
+          "meaning": "I’ll pay in cash.",
+          "grammar": "現金で describes the means. 払います means I will pay."
+        },
+        "result": {
+          "parts": [
+            "お釣りを",
+            "どうぞ。"
+          ],
+          "reading": "Otsuri o dōzo.",
+          "meaning": "Here is your change.",
+          "grammar": "お釣り means change. どうぞ offers it to the customer."
+        }
+      }
+    ],
+    "distractors": [
+      "Have you paid already?",
+      "Do you need a receipt?"
+    ]
+  },
+  {
+    "id": "zh_payment",
+    "lang": "zh",
+    "title": "Paying the bill",
+    "name": "结账",
+    "prompt": {
+      "parts": [
+        "您",
+        "怎么",
+        "付款？"
+      ],
+      "reading": "Nín zěnme fùkuǎn?",
+      "meaning": "How will you pay?",
+      "grammar": "怎么 before 付款 asks about the method."
+    },
+    "branches": [
+      {
+        "reply": {
+          "parts": [
+            "我",
+            "刷卡。"
+          ],
+          "reading": "Wǒ shuā kǎ.",
+          "meaning": "I’ll pay by card.",
+          "grammar": "刷卡 combines the action of swiping with the card."
+        },
+        "result": {
+          "parts": [
+            "请",
+            "在这里",
+            "刷卡。"
+          ],
+          "reading": "Qǐng zài zhèlǐ shuā kǎ.",
+          "meaning": "Please swipe your card here.",
+          "grammar": "请 makes a polite request. 在这里 gives the location."
+        }
+      },
+      {
+        "reply": {
+          "parts": [
+            "我",
+            "用现金",
+            "付。"
+          ],
+          "reading": "Wǒ yòng xiànjīn fù.",
+          "meaning": "I’ll pay in cash.",
+          "grammar": "用 introduces the means of payment before 付."
+        },
+        "result": {
+          "parts": [
+            "这是",
+            "找您的钱。"
+          ],
+          "reading": "Zhè shì zhǎo nín de qián.",
+          "meaning": "Here is your change.",
+          "grammar": "找您的 describes money being returned to you. 的 links it to 钱."
+        }
+      }
+    ],
+    "distractors": [
+      "Have you paid already?",
+      "Do you need a receipt?"
+    ]
+  }
+]

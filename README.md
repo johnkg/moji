@@ -2,6 +2,14 @@
 
 Learn to read and speak basic Japanese and Mandarin. Flutter, web-first.
 
+## Version 2.2 · Real Conversations
+
+Open **Explore → Real conversations** for ten everyday situations per language. Each scene has a listening question and two valid replies with different endings. Expand Grammar to hear shorter chunks and read the explanation. Replay the model and repeat aloud, optionally checking the recognized words with the microphone.
+
+- Playback uses a device voice at 0.6×, 0.8×, 1× or 1.2×. If a compatible voice is unavailable, use the transcript. Speech recognition checks words, not individual sounds or tones.
+- Earn listening credit by answering correctly on the first try without the transcript. Visit both endings and earn listening credit to master a scene. Speaking matches are tracked separately. Progress is stored in local stats and included in backups.
+- **Explore → Shared characters** compares Japanese and Mandarin readings, simplified forms and differences in meaning.
+
 ## Version 2.1
 
 - Expand **Daily missions** on Learn. The order adapts to due reviews, missed items and completed activities. Finish any two missions to claim 10 XP once per local day across both languages. The third is optional.

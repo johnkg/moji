@@ -29,11 +29,10 @@ class BackupData {
 
   int get cards => progress.length;
   int get lessons => units.length;
-  bool get isEmpty => progress.isEmpty && units.isEmpty && stats.xp == 0;
+  bool get isEmpty => progress.isEmpty && units.isEmpty && stats.xp == 0 && stats.dialogues.isEmpty;
 
   /// One line saying what is in it, for a confirmation.
-  String get summary =>
-      'level ${stats.level}, ${stats.xp} XP, $lessons ${lessons == 1 ? 'lesson' : 'lessons'}, '
+  String get summary => 'level ${stats.level}, ${stats.xp} XP, $lessons ${lessons == 1 ? 'lesson' : 'lessons'}, '
       '$cards ${cards == 1 ? 'flashcard' : 'flashcards'}, ${stats.streak}-day streak';
 
   String encode(DateTime now) => const JsonEncoder.withIndent(' ').convert({
@@ -62,7 +61,8 @@ class BackupData {
     final v = raw['version'];
     if (v is! int || v < 1) throw const BackupException('This backup has no usable version number.');
     if (v > version) {
-      throw const BackupException('This backup was made by a newer version of Moji. Update the app and try again.');
+      throw const BackupException(
+          'This backup was made by a newer version of Moji. Update the app and try again.');
     }
     try {
       final progress = {
