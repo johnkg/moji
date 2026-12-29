@@ -11,6 +11,7 @@ import '../social/social_controller.dart';
 import '../widgets/day_rollover.dart';
 import 'browse_screen.dart';
 import 'character_guide.dart';
+import 'grammar_library.dart';
 import '../theme/app_theme.dart';
 import '../widgets/icon_label.dart';
 import 'friends_screen.dart';
@@ -171,6 +172,8 @@ class _HomeState extends State<HomeScreen> {
                         _Dictionary(decks: decks)),
                     _action(Icons.account_tree_outlined, 'Character guide', 'Explore radicals and components',
                         const CharacterGuide()),
+                    _action(Icons.menu_book_outlined, 'Grammar library', languageName(lang),
+                        GrammarLibrary(lang: lang)),
                     _action(Icons.translate_rounded, 'Shared characters', 'Compare Japanese and Mandarin',
                         CharacterPairs(app: app)),
                     if (story != null) _StoryCard(app: app, story: story),
