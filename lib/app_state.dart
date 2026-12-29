@@ -6,6 +6,7 @@ import 'conversations/dialogue.dart';
 import 'models/badges.dart';
 import 'models/course.dart';
 import 'models/deck.dart';
+import 'models/custom_deck.dart';
 import 'backup/backup.dart';
 import 'models/stats.dart';
 import 'models/quests.dart';
@@ -157,17 +158,49 @@ class AppState extends ChangeNotifier {
 
   Future<void> toggleBookmark(Deck deck, StudyCard card) async {
     final key = deck.keyFor(card);
-    final before = stats.bookmarks;
-    final saved = {...before};
-    if (!saved.remove(key)) saved.add(key);
-    final next = Set<String>.unmodifiable(saved);
-    stats = stats.copyWith(bookmarks: next);
+    final saved = {...stats.bookmarks};
+    final removing = saved.remove(key);
+    if (!removing) saved.add(key);
+    await _saveCollections(saved, [
+      for (final d in stats.customDecks) removing ? d.without(key) : d,
+    ]);
+  }
+
+  Future<void> changeDeck(CustomDeck? previous, CustomDeck? next) async {
+    final decks = [...stats.customDecks];
+    final index = previous == null ? decks.length : decks.indexOf(previous);
+    if (previous != null) {
+      if (index < 0 || previous.lang != stats.lang) throw StateError('Deck changed');
+      decks.removeAt(index);
+    }
+    if (next != null) {
+      final available = {
+        for (final deck in this.decks.where((deck) => deck.lang == stats.lang))
+          for (final card in deck.cards) deck.keyFor(card),
+        // Keep previously saved IDs even if a content update hides a card.
+        if (previous != null) ...previous.keys,
+      };
+      if (!available.containsAll(next.keys) || next.lang != stats.lang || next.name != next.name.trim() ||
+          CustomDeck.nameError(next.name, next.lang, decks) != null ||
+          !stats.bookmarks.containsAll(next.keys)) {
+        throw ArgumentError('Invalid deck');
+      }
+      decks.insert(index, next);
+    }
+    await _saveCollections(stats.bookmarks, decks);
+  }
+
+  Future<void> _saveCollections(Set<String> saved, List<CustomDeck> decks) async {
+    final before = stats;
+    final updated = stats.copyWith(
+      bookmarks: Set.unmodifiable(saved), customDecks: List.unmodifiable(decks));
+    stats = updated;
     notifyListeners();
     try {
-      await store.saveStats(stats);
+      await store.saveStats(updated);
     } catch (_) {
-      if (identical(stats.bookmarks, next)) {
-        stats = stats.copyWith(bookmarks: before);
+      if (identical(stats.customDecks, updated.customDecks)) {
+        stats = stats.copyWith(bookmarks: before.bookmarks, customDecks: before.customDecks);
         notifyListeners();
       }
       rethrow;

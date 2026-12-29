@@ -12,6 +12,7 @@ import '../widgets/day_rollover.dart';
 import 'browse_screen.dart';
 import 'character_guide.dart';
 import 'grammar_library.dart';
+import 'custom_decks.dart';
 import '../theme/app_theme.dart';
 import '../widgets/icon_label.dart';
 import 'friends_screen.dart';
@@ -977,15 +978,22 @@ class _DictionaryState extends State<_Dictionary> {
               onChanged: (value) => setState(() => query = value.trim().toLowerCase()),
             ),
           ),
-          if (savedOnly && results.isNotEmpty)
-            FilledButton.icon(
+          if (savedOnly) Wrap(spacing: 8, children: [
+            OutlinedButton.icon(
+              icon: const Icon(Icons.folder_open),
+              label: const Text('My decks'),
+              onPressed: saving ? null : () => Navigator.push(context,
+                  MaterialPageRoute<void>(builder: (_) => CustomDecks(app: widget.app))),
+            ),
+            if (results.isNotEmpty) FilledButton.icon(
               icon: const Icon(Icons.style_outlined),
               label: Text('Review saved (${results.length})'),
               onPressed: () => showDialog<void>(
                 context: context,
-                builder: (_) => _SavedReview(cards: results),
+                builder: (_) => SavedReview(cards: results),
               ),
             ),
+          ]),
           Expanded(
             child: results.isEmpty
                 ? Center(child: Text(savedOnly
@@ -1013,55 +1021,6 @@ class _DictionaryState extends State<_Dictionary> {
           ),
         ]),
       ),
-    );
-  }
-}
-
-class _SavedReview extends StatefulWidget {
-  const _SavedReview({required this.cards});
-  final List<(Deck, StudyCard)> cards;
-
-  @override
-  State<_SavedReview> createState() => _SavedReviewState();
-}
-
-class _SavedReviewState extends State<_SavedReview> {
-  int index = 0;
-  bool revealed = false;
-
-  @override
-  Widget build(BuildContext context) {
-    final (deck, card) = widget.cards[index];
-    final last = index + 1 == widget.cards.length;
-    return AlertDialog(
-      scrollable: true,
-      title: Text('Saved · ${index + 1} of ${widget.cards.length}'),
-      content: Column(mainAxisSize: MainAxisSize.min, children: [
-        Text(card.front, locale: scriptLocale(deck.lang),
-            textAlign: TextAlign.center, style: Theme.of(context).textTheme.headlineMedium),
-        const SizedBox(height: 16),
-        if (revealed) ...[
-          Text(card.reading),
-          if (card.meaning.isNotEmpty) Text(card.meaning),
-        ] else
-          const Text('Recall the reading and meaning.'),
-      ]),
-      actions: [
-        TextButton(onPressed: () => Navigator.pop(context), child: const Text('Close')),
-        FilledButton(
-          onPressed: () {
-            if (revealed && last) {
-              Navigator.pop(context);
-            } else {
-              setState(() {
-                if (revealed) index++;
-                revealed = !revealed;
-              });
-            }
-          },
-          child: Text(!revealed ? 'Reveal' : last ? 'Finish' : 'Next'),
-        ),
-      ],
     );
   }
 }

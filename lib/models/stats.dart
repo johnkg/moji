@@ -1,3 +1,4 @@
+import 'custom_deck.dart';
 import 'dart:math' as math;
 import 'quests.dart';
 
@@ -5,6 +6,7 @@ import 'quests.dart';
 /// so it is easy to test. Everything is saved as one JSON object.
 class Stats {
   const Stats({
+    this.customDecks = const [],
     this.bookmarks = const {},
     this.dialogues = const {},
     this.quests = const Quests(),
@@ -33,6 +35,7 @@ class Stats {
 
   /// Dictionary entries identified by Deck.keyFor, independent of reviews.
   final Set<String> bookmarks;
+  final List<CustomDeck> customDecks;
   final Quests quests;
   final Map<String, int> mistakes;
   Quests questsAt(DateTime now) => todayKey == dayKey(now) ? quests : const Quests();
@@ -207,6 +210,7 @@ class Stats {
       spoken: this.spoken + spoken,
       badges: badges,
       history: kept,
+      customDecks: customDecks,
       bookmarks: bookmarks,
       lang: lang,
       lastCourse: lastCourse,
@@ -221,6 +225,7 @@ class Stats {
       Map<String, int>? mistakes,
       int? goal,
       Set<String>? badges,
+      List<CustomDeck>? customDecks,
       Set<String>? bookmarks,
       String? lang,
       String? lastCourse}) {
@@ -242,6 +247,7 @@ class Stats {
       spoken: spoken,
       badges: badges ?? this.badges,
       history: history,
+      customDecks: customDecks ?? this.customDecks,
       bookmarks: bookmarks ?? this.bookmarks,
       lang: lang ?? this.lang,
       lastCourse: lastCourse ?? this.lastCourse,
@@ -268,6 +274,7 @@ class Stats {
         'sp': spoken,
         'badges': badges.toList()..sort(),
         'hist': history,
+        'customDecks': customDecks.map((d) => d.toJson()).toList(),
         'bookmarks': bookmarks.toList()..sort(),
         'lang': lang,
         'course': lastCourse,
@@ -276,6 +283,7 @@ class Stats {
       };
 
   factory Stats.fromJson(Map<String, dynamic> json) {
+    final saved = ((json['bookmarks'] as List?) ?? const []).cast<String>().toSet();
     final streak = (json['streak'] as num?)?.toInt() ?? 0;
     return Stats(
       dialogues: ((json['dialogues'] as List?) ?? const []).cast<String>().toSet(),
@@ -302,7 +310,8 @@ class Stats {
         for (final e in ((json['hist'] as Map<String, dynamic>?) ?? const <String, dynamic>{}).entries)
           e.key: (e.value as num).toInt(),
       },
-      bookmarks: ((json['bookmarks'] as List?) ?? const []).cast<String>().toSet(),
+      bookmarks: saved,
+      customDecks: CustomDeck.decode((json['customDecks'] as List?) ?? const [], saved),
       lang: (json['lang'] as String?) ?? 'ja',
       lastCourse: json['course'] as String?,
       freezes: (json['fz'] as num?)?.toInt() ?? 0,
