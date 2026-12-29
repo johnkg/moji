@@ -904,14 +904,21 @@ class _DictionaryState extends State<_Dictionary> {
 
   @override
   Widget build(BuildContext context) {
-    final results = [
-      for (final deck in widget.decks)
-        for (final card in deck.cards)
-          if (query.isNotEmpty &&
-              [card.front, card.reading, card.meaning]
-                  .any((field) => field.toLowerCase().contains(query)))
-            (deck, card),
-    ];
+    final exact = <(Deck, StudyCard)>[];
+    final partial = <(Deck, StudyCard)>[];
+    if (query.isNotEmpty) {
+      for (final deck in widget.decks) {
+        for (final card in deck.cards) {
+          final fields = [card.front, card.reading, card.meaning].map((s) => s.toLowerCase());
+          if (fields.contains(query)) {
+            exact.add((deck, card));
+          } else if (fields.any((field) => field.contains(query))) {
+            partial.add((deck, card));
+          }
+        }
+      }
+    }
+    final results = [...exact, ...partial];
     return Scaffold(
       appBar: AppBar(title: const Text('Dictionary')),
       body: SafeArea(
