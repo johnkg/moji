@@ -207,6 +207,24 @@ class AppState extends ChangeNotifier {
     }
   }
 
+  Future<void> toggleGrammarReadings(String lang) async {
+    final hidden = {...stats.hiddenGrammarReadings};
+    if (!hidden.remove(lang)) hidden.add(lang);
+    final next = Set<String>.unmodifiable(hidden);
+    final before = stats.hiddenGrammarReadings;
+    stats = stats.copyWith(hiddenGrammarReadings: next);
+    notifyListeners();
+    try {
+      await store.saveStats(stats);
+    } catch (_) {
+      if (identical(stats.hiddenGrammarReadings, next)) {
+        stats = stats.copyWith(hiddenGrammarReadings: before);
+        notifyListeners();
+      }
+      rethrow;
+    }
+  }
+
   Future<void> setLanguage(String lang) async {
     if (stats.lang == lang) return;
     stats = stats.copyWith(lang: lang);

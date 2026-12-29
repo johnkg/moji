@@ -7,6 +7,7 @@ import 'quests.dart';
 class Stats {
   const Stats({
     this.customDecks = const [],
+    this.hiddenGrammarReadings = const {},
     this.bookmarks = const {},
     this.dialogues = const {},
     this.quests = const Quests(),
@@ -36,6 +37,7 @@ class Stats {
 
   /// Dictionary entries identified by Deck.keyFor, independent of reviews.
   final Set<String> bookmarks;
+  final Set<String> hiddenGrammarReadings;
   final List<CustomDeck> customDecks;
   final Quests quests;
   final Map<String, int> mistakes;
@@ -217,6 +219,7 @@ class Stats {
       badges: badges,
       history: kept,
       customDecks: customDecks,
+      hiddenGrammarReadings: hiddenGrammarReadings,
       bookmarks: bookmarks,
       lang: lang,
       lastCourse: lastCourse,
@@ -233,6 +236,7 @@ class Stats {
       int? goal,
       Set<String>? badges,
       List<CustomDeck>? customDecks,
+      Set<String>? hiddenGrammarReadings,
       Set<String>? bookmarks,
       String? lang,
       String? lastCourse}) {
@@ -255,6 +259,7 @@ class Stats {
       badges: badges ?? this.badges,
       history: history,
       customDecks: customDecks ?? this.customDecks,
+      hiddenGrammarReadings: hiddenGrammarReadings ?? this.hiddenGrammarReadings,
       bookmarks: bookmarks ?? this.bookmarks,
       lang: lang ?? this.lang,
       lastCourse: lastCourse ?? this.lastCourse,
@@ -287,6 +292,7 @@ class Stats {
         'badges': badges.toList()..sort(),
         'hist': history,
         'customDecks': customDecks.map((d) => d.toJson()).toList(),
+        'hiddenGrammarReadings': hiddenGrammarReadings.toList()..sort(),
         'bookmarks': bookmarks.toList()..sort(),
         'lang': lang,
         'course': lastCourse,
@@ -323,6 +329,7 @@ class Stats {
         for (final e in ((json['hist'] as Map<String, dynamic>?) ?? const <String, dynamic>{}).entries)
           e.key: (e.value as num).toInt(),
       },
+      hiddenGrammarReadings: ((json['hiddenGrammarReadings'] as List?) ?? const []).cast<String>().toSet(),
       bookmarks: saved,
       customDecks: CustomDeck.decode((json['customDecks'] as List?) ?? const [], saved),
       lang: (json['lang'] as String?) ?? 'ja',
