@@ -484,7 +484,7 @@ class AppState extends ChangeNotifier {
   /// first course that does. Null when everything is finished.
   ({Course course, int index})? nextUnit(String lang) {
     final inLanguage = courses.where((c) => c.lang == lang).toList();
-    final last = stats.lastCourse;
+    final last = stats.courseFor(lang);
     final ordered = [
       ...inLanguage.where((c) => c.id == last),
       ...inLanguage.where((c) => c.id != last),

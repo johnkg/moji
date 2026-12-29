@@ -27,6 +27,7 @@ class Stats {
     this.history = const {},
     this.lang = 'ja',
     this.lastCourse,
+    this.courseByLanguage = const {},
     this.freezes = 0,
     this.freezesUsed = 0,
   });
@@ -91,6 +92,11 @@ class Stats {
   /// The language shown on the home screen, and the course last worked on.
   final String lang;
   final String? lastCourse;
+  final Map<String, String> courseByLanguage;
+
+  // Older saves have just one course, which may belong to the other language.
+  String? courseFor(String language) =>
+      lastCourse?.startsWith('${language}_') == true ? lastCourse : courseByLanguage[language];
 
   /// Streak freezes saved up, and how many have been used so far. A freeze
   /// covers one missed day, so a single slip does not end a long streak.
@@ -214,6 +220,7 @@ class Stats {
       bookmarks: bookmarks,
       lang: lang,
       lastCourse: lastCourse,
+      courseByLanguage: courseByLanguage,
       freezes: nextFreezes,
       freezesUsed: used,
     );
@@ -251,6 +258,11 @@ class Stats {
       bookmarks: bookmarks ?? this.bookmarks,
       lang: lang ?? this.lang,
       lastCourse: lastCourse ?? this.lastCourse,
+      courseByLanguage: lastCourse == null ? courseByLanguage : {
+        ...courseByLanguage,
+        if (this.lastCourse != null) this.lastCourse!.split('_').first: this.lastCourse!,
+        lastCourse.split('_').first: lastCourse,
+      },
       freezes: freezes,
       freezesUsed: freezesUsed,
     );
@@ -278,6 +290,7 @@ class Stats {
         'bookmarks': bookmarks.toList()..sort(),
         'lang': lang,
         'course': lastCourse,
+        'courseByLanguage': courseByLanguage,
         'fz': freezes,
         'fzu': freezesUsed,
       };
@@ -314,6 +327,7 @@ class Stats {
       customDecks: CustomDeck.decode((json['customDecks'] as List?) ?? const [], saved),
       lang: (json['lang'] as String?) ?? 'ja',
       lastCourse: json['course'] as String?,
+      courseByLanguage: Map<String, String>.from(json['courseByLanguage'] as Map? ?? const {}),
       freezes: (json['fz'] as num?)?.toInt() ?? 0,
       freezesUsed: (json['fzu'] as num?)?.toInt() ?? 0,
     );

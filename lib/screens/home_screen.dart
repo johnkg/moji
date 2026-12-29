@@ -12,6 +12,7 @@ import '../widgets/day_rollover.dart';
 import 'browse_screen.dart';
 import 'character_guide.dart';
 import 'grammar_library.dart';
+import 'placement_screen.dart';
 import 'custom_decks.dart';
 import '../theme/app_theme.dart';
 import '../widgets/icon_label.dart';
@@ -212,6 +213,8 @@ class _HomeState extends State<HomeScreen> {
                         MasteryScreen(app: app, lang: lang)),
                     _action(Icons.insights, 'Your progress', 'Weekly recap, badges and course totals',
                         ProgressScreen(app: app)),
+                    _action(Icons.explore_outlined, 'Find a starting point', languageName(lang),
+                        PlacementScreen(lang: lang, app: app)),
                     if (app.social != null) _FriendsCard(social: app.social!),
                     _action(Icons.settings_outlined, 'Settings and backup', 'Manage your saved progress',
                         SettingsScreen(app: app)),
