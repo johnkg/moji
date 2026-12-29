@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../app_state.dart';
 import '../models/grammar.dart';
 import 'locales.dart';
 
 class GrammarLibrary extends StatefulWidget {
-  const GrammarLibrary({super.key, required this.lang});
+  const GrammarLibrary({super.key, required this.lang, required this.app});
+  final AppState app;
   final String lang;
 
   @override
@@ -14,6 +16,19 @@ class GrammarLibrary extends StatefulWidget {
 class _GrammarLibraryState extends State<GrammarLibrary> {
   final search = TextEditingController();
   String query = '';
+  bool saving = false;
+
+  Future<void> toggle() async {
+    setState(() => saving = true);
+    try {
+      await widget.app.toggleGrammarReadings(widget.lang);
+    } catch (_) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Could not save reading preference. Try again.')));
+    } finally {
+      if (mounted) setState(() => saving = false);
+    }
+  }
 
   @override
   void dispose() {
@@ -24,11 +39,19 @@ class _GrammarLibraryState extends State<GrammarLibrary> {
   @override
   Widget build(BuildContext context) {
     final lang = widget.lang;
+    final visible = !widget.app.stats.hiddenGrammarReadings.contains(lang);
+    final script = lang == 'ja' ? 'romaji' : 'pinyin';
     final points = beginnerGrammar[lang]!;
     final results = points.where((p) => p.matches(query)).toList();
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Grammar library')),
+      appBar: AppBar(title: const Text('Grammar library'), actions: [
+        IconButton(
+          tooltip: visible ? 'Hide $script' : 'Show $script',
+          onPressed: saving ? null : toggle,
+          icon: Icon(visible ? Icons.visibility : Icons.visibility_off),
+        ),
+      ]),
       body: SafeArea(
         child: Align(
           alignment: Alignment.topCenter,
@@ -78,7 +101,7 @@ class _GrammarLibraryState extends State<GrammarLibrary> {
                           const Divider(height: 24),
                           Text(point.example, locale: scriptLocale(lang),
                               style: theme.textTheme.titleLarge),
-                          Text(point.reading),
+                          if (visible) Text(point.reading),
                           const SizedBox(height: 4),
                           Text(point.translation),
                         ],

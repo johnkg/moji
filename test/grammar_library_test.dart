@@ -4,6 +4,7 @@ import 'package:moji/app_state.dart';
 import 'package:moji/screens/home_screen.dart';
 
 import 'package:moji/models/grammar.dart';
+import 'package:moji/backup/backup.dart';
 import 'test_helpers.dart';
 
 void main() {
@@ -35,6 +36,21 @@ void main() {
 
     await openLibrary();
     expect(find.text('Japanese · Beginner'), findsOneWidget);
+    final reading = find.text(beginnerGrammar['ja']!.first.reading);
+    expect(reading, findsOneWidget);
+    await tester.tap(find.byTooltip('Hide romaji'));
+    await tester.pumpAndSettle();
+    expect(reading, findsNothing);
+    final stored = await app.store.loadStats();
+    expect(stored.hiddenGrammarReadings, {'ja'});
+    final restored = BackupData.decode(app.snapshot().encode(DateTime.now()));
+    expect(restored.stats.earn(5, DateTime.now()).hiddenGrammarReadings, {'ja'});
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    app.stats = restored.stats;
+    await openLibrary();
+    expect(find.byTooltip('Show romaji'), findsOneWidget);
+    expect(reading, findsNothing);
     await lookup(' KOEN ', '公園で本を読みます。');
     await lookup('umbrella', 'これは姉の傘です。');
     await lookup('你喝茶吗', 'No matches. Try a shorter phrase or a reading without accents.');
@@ -51,6 +67,13 @@ void main() {
     await tester.pumpAndSettle();
     await openLibrary();
     expect(find.text('Mandarin · Beginner'), findsOneWidget);
+    expect(find.byTooltip('Hide pinyin'), findsOneWidget);
+    await tester.tap(find.byTooltip('Hide pinyin'));
+    await tester.pumpAndSettle();
+    expect(app.stats.hiddenGrammarReadings, {'ja', 'zh'});
+    await tester.tap(find.byTooltip('Show pinyin'));
+    await tester.pumpAndSettle();
+    expect(app.stats.hiddenGrammarReadings, {'ja'});
     await lookup('ni he cha', '你喝茶吗？');
     await lookup('昨天', 'I bought two books yesterday.');
     await lookup('completed action', '了');
