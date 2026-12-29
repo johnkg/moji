@@ -10,6 +10,7 @@ import '../models/story.dart';
 import '../social/social_controller.dart';
 import '../widgets/day_rollover.dart';
 import 'browse_screen.dart';
+import 'character_guide.dart';
 import '../theme/app_theme.dart';
 import '../widgets/icon_label.dart';
 import 'friends_screen.dart';
@@ -168,6 +169,8 @@ class _HomeState extends State<HomeScreen> {
                           DialogueHub(app: app, lang: lang)),
                     _action(Icons.search, 'Dictionary', 'Search this language’s decks',
                         _Dictionary(decks: decks)),
+                    _action(Icons.account_tree_outlined, 'Character guide', 'Explore radicals and components',
+                        const CharacterGuide()),
                     _action(Icons.translate_rounded, 'Shared characters', 'Compare Japanese and Mandarin',
                         CharacterPairs(app: app)),
                     if (story != null) _StoryCard(app: app, story: story),
@@ -175,7 +178,9 @@ class _HomeState extends State<HomeScreen> {
                     for (final course in speak)
                       for (final unit in course.units)
                         Card(
-                            child: ExpansionTile(title: Text(unit.title), subtitle: Text(course.title), children: [
+                            child: ExpansionTile(
+                              key: PageStorageKey((course, unit)),
+                              title: Text(unit.title), subtitle: Text(course.title), children: [
                           for (final item in unit.items)
                             ListTile(
                                 leading: const Icon(Icons.volume_up_outlined),
