@@ -155,6 +155,25 @@ class AppState extends ChangeNotifier {
     await store.saveStats(stats);
   }
 
+  Future<void> toggleBookmark(Deck deck, StudyCard card) async {
+    final key = deck.keyFor(card);
+    final before = stats.bookmarks;
+    final saved = {...before};
+    if (!saved.remove(key)) saved.add(key);
+    final next = Set<String>.unmodifiable(saved);
+    stats = stats.copyWith(bookmarks: next);
+    notifyListeners();
+    try {
+      await store.saveStats(stats);
+    } catch (_) {
+      if (identical(stats.bookmarks, next)) {
+        stats = stats.copyWith(bookmarks: before);
+        notifyListeners();
+      }
+      rethrow;
+    }
+  }
+
   Future<void> setLanguage(String lang) async {
     if (stats.lang == lang) return;
     stats = stats.copyWith(lang: lang);

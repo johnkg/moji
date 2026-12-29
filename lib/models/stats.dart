@@ -5,6 +5,7 @@ import 'quests.dart';
 /// so it is easy to test. Everything is saved as one JSON object.
 class Stats {
   const Stats({
+    this.bookmarks = const {},
     this.dialogues = const {},
     this.quests = const Quests(),
     this.mistakes = const {},
@@ -29,6 +30,9 @@ class Stats {
   });
 
   final Set<String> dialogues;
+
+  /// Dictionary entries identified by Deck.keyFor, independent of reviews.
+  final Set<String> bookmarks;
   final Quests quests;
   final Map<String, int> mistakes;
   Quests questsAt(DateTime now) => todayKey == dayKey(now) ? quests : const Quests();
@@ -203,6 +207,7 @@ class Stats {
       spoken: this.spoken + spoken,
       badges: badges,
       history: kept,
+      bookmarks: bookmarks,
       lang: lang,
       lastCourse: lastCourse,
       freezes: nextFreezes,
@@ -216,6 +221,7 @@ class Stats {
       Map<String, int>? mistakes,
       int? goal,
       Set<String>? badges,
+      Set<String>? bookmarks,
       String? lang,
       String? lastCourse}) {
     return Stats(
@@ -236,6 +242,7 @@ class Stats {
       spoken: spoken,
       badges: badges ?? this.badges,
       history: history,
+      bookmarks: bookmarks ?? this.bookmarks,
       lang: lang ?? this.lang,
       lastCourse: lastCourse ?? this.lastCourse,
       freezes: freezes,
@@ -261,6 +268,7 @@ class Stats {
         'sp': spoken,
         'badges': badges.toList()..sort(),
         'hist': history,
+        'bookmarks': bookmarks.toList()..sort(),
         'lang': lang,
         'course': lastCourse,
         'fz': freezes,
@@ -294,6 +302,7 @@ class Stats {
         for (final e in ((json['hist'] as Map<String, dynamic>?) ?? const <String, dynamic>{}).entries)
           e.key: (e.value as num).toInt(),
       },
+      bookmarks: ((json['bookmarks'] as List?) ?? const []).cast<String>().toSet(),
       lang: (json['lang'] as String?) ?? 'ja',
       lastCourse: json['course'] as String?,
       freezes: (json['fz'] as num?)?.toInt() ?? 0,

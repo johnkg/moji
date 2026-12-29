@@ -29,11 +29,12 @@ class BackupData {
 
   int get cards => progress.length;
   int get lessons => units.length;
-  bool get isEmpty => progress.isEmpty && units.isEmpty && stats.xp == 0 && stats.dialogues.isEmpty;
+  bool get isEmpty => progress.isEmpty && units.isEmpty && stats.xp == 0 && stats.dialogues.isEmpty && stats.bookmarks.isEmpty;
 
   /// One line saying what is in it, for a confirmation.
   String get summary => 'level ${stats.level}, ${stats.xp} XP, $lessons ${lessons == 1 ? 'lesson' : 'lessons'}, '
-      '$cards ${cards == 1 ? 'flashcard' : 'flashcards'}, ${stats.streak}-day streak';
+      '$cards ${cards == 1 ? 'flashcard' : 'flashcards'}, ${stats.streak}-day streak'
+      '${stats.bookmarks.isEmpty ? '' : ', ${stats.bookmarks.length} saved'}';
 
   String encode(DateTime now) => const JsonEncoder.withIndent(' ').convert({
         'kind': kind,

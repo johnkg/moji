@@ -168,8 +168,8 @@ class _HomeState extends State<HomeScreen> {
                           'Real conversations',
                           '${app.dialogues.where((d) => d.lang == lang && d.mastered(app.stats.dialogues)).length} of 10 mastered · Listen, reply and shadow',
                           DialogueHub(app: app, lang: lang)),
-                    _action(Icons.search, 'Dictionary', 'Search this language’s decks',
-                        _Dictionary(decks: decks)),
+                    _action(Icons.search, 'Dictionary', 'Search and review saved cards',
+                        _Dictionary(app: app, decks: decks)),
                     _action(Icons.account_tree_outlined, 'Character guide', 'Explore radicals and components',
                         const CharacterGuide()),
                     _action(Icons.menu_book_outlined, 'Grammar library', languageName(lang),
@@ -899,7 +899,9 @@ class _MixedTile extends StatelessWidget {
 }
 
 class _Dictionary extends StatefulWidget {
-  const _Dictionary({required this.decks});
+  const _Dictionary({required this.app, required this.decks});
+
+  final AppState app;
 
   final List<Deck> decks;
 
@@ -908,15 +910,35 @@ class _Dictionary extends StatefulWidget {
 }
 
 class _DictionaryState extends State<_Dictionary> {
+  bool savedOnly = false;
+  bool saving = false;
+
+  Future<void> toggle(Deck deck, StudyCard card) async {
+    if (saving) return;
+    setState(() => saving = true);
+    try {
+      await widget.app.toggleBookmark(deck, card);
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Could not update saved cards. Try again.')));
+      }
+    } finally {
+      if (mounted) setState(() => saving = false);
+    }
+  }
+
   String query = '';
 
   @override
   Widget build(BuildContext context) {
+    final saved = widget.app.stats.bookmarks;
     final exact = <(Deck, StudyCard)>[];
     final partial = <(Deck, StudyCard)>[];
-    if (query.isNotEmpty) {
+    if (savedOnly || query.isNotEmpty) {
       for (final deck in widget.decks) {
         for (final card in deck.cards) {
+          if (savedOnly && !saved.contains(deck.keyFor(card))) continue;
           final fields = [card.front, card.reading, card.meaning].map((s) => s.toLowerCase());
           if (fields.contains(query)) {
             exact.add((deck, card));
@@ -928,13 +950,26 @@ class _DictionaryState extends State<_Dictionary> {
     }
     final results = [...exact, ...partial];
     return Scaffold(
-      appBar: AppBar(title: const Text('Dictionary')),
+      appBar: AppBar(title: Text(savedOnly ? 'Saved cards' : 'Dictionary'), actions: [
+        TextButton.icon(
+          onPressed: () {
+            FocusScope.of(context).unfocus();
+            setState(() {
+              savedOnly = !savedOnly;
+              query = '';
+            });
+          },
+          icon: Icon(savedOnly ? Icons.search : Icons.bookmark),
+          label: Text(savedOnly ? 'Search' : 'Saved'),
+        ),
+      ]),
       body: SafeArea(
         child: Column(children: [
           Padding(
             padding: const EdgeInsets.all(16),
             child: TextField(
-              autofocus: true,
+              key: ValueKey(savedOnly),
+              autofocus: !savedOnly,
               decoration: const InputDecoration(
                 labelText: 'Script, reading or meaning',
                 prefixIcon: Icon(Icons.search),
@@ -942,15 +977,32 @@ class _DictionaryState extends State<_Dictionary> {
               onChanged: (value) => setState(() => query = value.trim().toLowerCase()),
             ),
           ),
+          if (savedOnly && results.isNotEmpty)
+            FilledButton.icon(
+              icon: const Icon(Icons.style_outlined),
+              label: Text('Review saved (${results.length})'),
+              onPressed: () => showDialog<void>(
+                context: context,
+                builder: (_) => _SavedReview(cards: results),
+              ),
+            ),
           Expanded(
             child: results.isEmpty
-                ? Center(child: Text(query.isEmpty ? 'Search your decks' : 'No matches in these decks'))
+                ? Center(child: Text(savedOnly
+                    ? (query.isEmpty ? 'No saved cards in this language' : 'No matching saved cards')
+                    : (query.isEmpty ? 'Search your decks' : 'No matches in these decks')))
                 : ListView.builder(
                     key: ValueKey(query),
                     itemCount: results.length,
                     itemBuilder: (context, index) {
                       final (deck, card) = results[index];
+                      final marked = saved.contains(deck.keyFor(card));
                       return ListTile(
+                        trailing: IconButton(
+                          tooltip: marked ? 'Remove bookmark' : 'Save card',
+                          icon: Icon(marked ? Icons.bookmark : Icons.bookmark_border),
+                          onPressed: saving ? null : () => toggle(deck, card),
+                        ),
                         title: Text(card.front, locale: scriptLocale(deck.lang)),
                         subtitle: Text([card.reading, card.meaning, deck.title]
                             .where((part) => part.isNotEmpty)
@@ -961,6 +1013,55 @@ class _DictionaryState extends State<_Dictionary> {
           ),
         ]),
       ),
+    );
+  }
+}
+
+class _SavedReview extends StatefulWidget {
+  const _SavedReview({required this.cards});
+  final List<(Deck, StudyCard)> cards;
+
+  @override
+  State<_SavedReview> createState() => _SavedReviewState();
+}
+
+class _SavedReviewState extends State<_SavedReview> {
+  int index = 0;
+  bool revealed = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final (deck, card) = widget.cards[index];
+    final last = index + 1 == widget.cards.length;
+    return AlertDialog(
+      scrollable: true,
+      title: Text('Saved · ${index + 1} of ${widget.cards.length}'),
+      content: Column(mainAxisSize: MainAxisSize.min, children: [
+        Text(card.front, locale: scriptLocale(deck.lang),
+            textAlign: TextAlign.center, style: Theme.of(context).textTheme.headlineMedium),
+        const SizedBox(height: 16),
+        if (revealed) ...[
+          Text(card.reading),
+          if (card.meaning.isNotEmpty) Text(card.meaning),
+        ] else
+          const Text('Recall the reading and meaning.'),
+      ]),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context), child: const Text('Close')),
+        FilledButton(
+          onPressed: () {
+            if (revealed && last) {
+              Navigator.pop(context);
+            } else {
+              setState(() {
+                if (revealed) index++;
+                revealed = !revealed;
+              });
+            }
+          },
+          child: Text(!revealed ? 'Reveal' : last ? 'Finish' : 'Next'),
+        ),
+      ],
     );
   }
 }
