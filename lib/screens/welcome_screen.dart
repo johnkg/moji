@@ -4,6 +4,7 @@ import '../app_state.dart';
 import '../models/stats.dart';
 import 'goal_dialog.dart';
 import 'locales.dart';
+import 'placement_screen.dart';
 
 class WelcomeScreen extends StatefulWidget {
   const WelcomeScreen({super.key, required this.app, required this.onDone});
@@ -16,7 +17,8 @@ class WelcomeScreen extends StatefulWidget {
 
 class _WelcomeState extends State<WelcomeScreen> {
   String lang = 'ja';
-  bool speak = true;
+  final choices = <String, String>{};
+  String get path => choices[lang] ?? 'speaking';
   int goal = 30;
   bool saving = false;
 
@@ -24,7 +26,7 @@ class _WelcomeState extends State<WelcomeScreen> {
     if (saving) return;
     setState(() => saving = true);
     try {
-      final course = widget.app.courses.firstWhere((c) => c.lang == lang && c.isSpeaking == speak);
+      final course = widget.app.courses.firstWhere((c) => c.id == '${lang}_${path}_course');
       await widget.app.startCourse(course, goal);
       if (mounted) widget.onDone();
     } catch (_) {
@@ -73,18 +75,22 @@ class _WelcomeState extends State<WelcomeScreen> {
                     onSelected: (_) => setState(() => lang = code))
             ]),
             section('Where would you like to start?', [
-              for (final voice in [true, false])
+              for (final entry in startingPaths(lang).entries)
                 ChoiceChip(
                     showCheckmark: false,
-                    avatar: Icon(voice ? Icons.record_voice_over : Icons.menu_book, size: 18),
-                    label: Text(voice
-                        ? 'First phrases'
-                        : lang == 'ja'
-                            ? 'Hiragana'
-                            : 'Pinyin'),
-                    selected: speak == voice,
-                    onSelected: (_) => setState(() => speak = voice)),
+                    label: Text(entry.value),
+                    selected: path == entry.key,
+                    onSelected: (_) => setState(() => choices[lang] = entry.key)),
             ]),
+            TextButton.icon(
+              icon: const Icon(Icons.explore_outlined),
+              label: const Text('Find a starting point'),
+              onPressed: saving ? null : () async {
+                final choice = await Navigator.push<String>(context,
+                    MaterialPageRoute(builder: (_) => PlacementScreen(lang: lang)));
+                if (mounted && choice != null) setState(() => choices[lang] = choice);
+              },
+            ),
             section('Daily goal', [
               for (final xp in Stats.goalOptions)
                 ChoiceChip(
