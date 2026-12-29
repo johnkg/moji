@@ -19,7 +19,9 @@ void main() {
     await tester.pumpAndSettle();
     Future<void> openLibrary() async {
       final link = find.text('Grammar library');
-      await tester.ensureVisible(link);
+      await tester.scrollUntilVisible(link, 160,
+          scrollable: find.byType(Scrollable).first);
+      await tester.pumpAndSettle();
       await tester.tap(link);
       await tester.pumpAndSettle();
       expect(find.text('8 of 8 patterns'), findsOneWidget);
@@ -42,7 +44,9 @@ void main() {
 
     await tester.pageBack();
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('中文'));
+    await tester.scrollUntilVisible(find.text('中文'), -160,
+        scrollable: find.byType(Scrollable).first);
+    await tester.pumpAndSettle();
     await tester.tap(find.text('中文'));
     await tester.pumpAndSettle();
     await openLibrary();

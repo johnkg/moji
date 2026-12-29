@@ -49,6 +49,11 @@ void main() {
     ]) {
       await tester.tap(find.text(label));
       await tester.pumpAndSettle();
+      if (label == 'Explore') {
+        await tester.scrollUntilVisible(find.text(target), 160,
+            scrollable: find.byType(Scrollable).first);
+        await tester.pumpAndSettle();
+      }
       expect(find.text(target), findsOneWidget);
     }
     final unit = find.text('2. ${app.courses.first.units[1].title}');
