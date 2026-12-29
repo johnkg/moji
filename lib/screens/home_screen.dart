@@ -950,7 +950,7 @@ class _DictionaryState extends State<_Dictionary> {
     }
     final results = [...exact, ...partial];
     return Scaffold(
-      appBar: AppBar(title: const Text('Dictionary'), actions: [
+      appBar: AppBar(title: Text(savedOnly ? 'Saved cards' : 'Dictionary'), actions: [
         TextButton.icon(
           onPressed: () {
             FocusScope.of(context).unfocus();
