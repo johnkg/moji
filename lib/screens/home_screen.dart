@@ -166,6 +166,8 @@ class _HomeState extends State<HomeScreen> {
                           'Real conversations',
                           '${app.dialogues.where((d) => d.lang == lang && d.mastered(app.stats.dialogues)).length} of 10 mastered · Listen, reply and shadow',
                           DialogueHub(app: app, lang: lang)),
+                    _action(Icons.search, 'Dictionary', 'Search this language’s decks',
+                        _Dictionary(decks: decks)),
                     _action(Icons.translate_rounded, 'Shared characters', 'Compare Japanese and Mandarin',
                         CharacterPairs(app: app)),
                     if (story != null) _StoryCard(app: app, story: story),
@@ -883,6 +885,73 @@ class _MixedTile extends StatelessWidget {
                 );
               }
             : null,
+      ),
+    );
+  }
+}
+
+class _Dictionary extends StatefulWidget {
+  const _Dictionary({required this.decks});
+
+  final List<Deck> decks;
+
+  @override
+  State<_Dictionary> createState() => _DictionaryState();
+}
+
+class _DictionaryState extends State<_Dictionary> {
+  String query = '';
+
+  @override
+  Widget build(BuildContext context) {
+    final exact = <(Deck, StudyCard)>[];
+    final partial = <(Deck, StudyCard)>[];
+    if (query.isNotEmpty) {
+      for (final deck in widget.decks) {
+        for (final card in deck.cards) {
+          final fields = [card.front, card.reading, card.meaning].map((s) => s.toLowerCase());
+          if (fields.contains(query)) {
+            exact.add((deck, card));
+          } else if (fields.any((field) => field.contains(query))) {
+            partial.add((deck, card));
+          }
+        }
+      }
+    }
+    final results = [...exact, ...partial];
+    return Scaffold(
+      appBar: AppBar(title: const Text('Dictionary')),
+      body: SafeArea(
+        child: Column(children: [
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: TextField(
+              autofocus: true,
+              decoration: const InputDecoration(
+                labelText: 'Script, reading or meaning',
+                prefixIcon: Icon(Icons.search),
+              ),
+              onChanged: (value) => setState(() => query = value.trim().toLowerCase()),
+            ),
+          ),
+          Expanded(
+            child: results.isEmpty
+                ? Center(child: Text(query.isEmpty ? 'Search your decks' : 'No matches in these decks'))
+                : ListView.builder(
+                    key: ValueKey(query),
+                    itemCount: results.length,
+                    itemBuilder: (context, index) {
+                      final (deck, card) = results[index];
+                      return ListTile(
+                        title: Text(card.front, locale: scriptLocale(deck.lang)),
+                        subtitle: Text([card.reading, card.meaning, deck.title]
+                            .where((part) => part.isNotEmpty)
+                            .join(' · ')),
+                      );
+                    },
+                  ),
+          ),
+        ]),
       ),
     );
   }
