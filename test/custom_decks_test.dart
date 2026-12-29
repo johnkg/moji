@@ -69,6 +69,12 @@ void main() {
       await tap(find.byType(CheckboxListTile));
       await nameDeck('Travel', rename: true);
       expect(first.stats.customDecks.single.keys, {'ja_kanji:1'});
+      await expectLater(first.changeDeck(null, CustomDeck('ja', 'Wrong', [other])),
+          throwsArgumentError);
+      await nameDeck('Numbers');
+      expect(find.text('Review deck (0)'), findsOneWidget);
+      await tap(find.text('Numbers'));
+      await tap(find.text('Travel').last);
       await tap(find.text('Review deck (1)'));
       await tap(find.text('Reveal'));
       expect(find.text('ichi'), findsOneWidget);
@@ -96,10 +102,10 @@ void main() {
       final backup = BackupData.decode(app.snapshot().encode(DateTime.now()));
       await tap(find.byTooltip('Delete deck'));
       await tap(find.text('Cancel'));
-      expect(app.stats.customDecks, hasLength(2));
+      expect(app.stats.customDecks, hasLength(3));
       await tap(find.byTooltip('Delete deck'));
       await tap(find.text('Delete'));
-      expect((await store.loadStats()).customDecks.single.lang, 'ja');
+      expect((await store.loadStats()).customDecks.map((d) => d.lang), ['ja', 'ja']);
       expect(app.stats.bookmarks, {'ja_kanji:1', other});
       await app.restore(backup);
       expect((await store.loadStats()).customDecks.last.keys, {other});

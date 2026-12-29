@@ -70,6 +70,8 @@ class SharedPrefsProgressStore implements ProgressStore {
   @override
   Future<void> saveStats(Stats stats) async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_statsKey, jsonEncode(stats.toJson()));
+    if (!await prefs.setString(_statsKey, jsonEncode(stats.toJson()))) {
+      throw StateError('Could not save study data');
+    }
   }
 }
