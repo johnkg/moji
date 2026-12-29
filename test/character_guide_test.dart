@@ -27,7 +27,8 @@ void main() {
     await tester.scrollUntilVisible(find.text('Rest'), 180,
         scrollable: find.byType(Scrollable).first);
     expect(find.textContaining('Radical 人'), findsOneWidget);
-    await tester.ensureVisible(find.byType(TextField));
+    await tester.scrollUntilVisible(find.byType(TextField), -180,
+        scrollable: find.byType(Scrollable).first);
     await tester.pumpAndSettle();
     for (final (term, result) in [
       ('亻', 'Japanese · yasumu'),

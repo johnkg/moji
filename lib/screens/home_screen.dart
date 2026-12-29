@@ -178,7 +178,9 @@ class _HomeState extends State<HomeScreen> {
                     for (final course in speak)
                       for (final unit in course.units)
                         Card(
-                            child: ExpansionTile(title: Text(unit.title), subtitle: Text(course.title), children: [
+                            child: ExpansionTile(
+                              key: PageStorageKey((course, unit)),
+                              title: Text(unit.title), subtitle: Text(course.title), children: [
                           for (final item in unit.items)
                             ListTile(
                                 leading: const Icon(Icons.volume_up_outlined),
