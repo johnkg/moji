@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../conversations/hub.dart';
+import '../models/deck.dart';
+import 'character_index.dart';
 import 'locales.dart';
 
 // Japanese verb readings below include the displayed kana ending.
@@ -35,7 +37,9 @@ String _relationship(String ja, String zh) {
 }
 
 class CharacterGuide extends StatefulWidget {
-  const CharacterGuide({super.key});
+  const CharacterGuide({super.key, required this.decks, required this.lang});
+  final List<Deck> decks;
+  final String lang;
 
   @override
   State<CharacterGuide> createState() => _CharacterGuideState();
@@ -68,7 +72,14 @@ class _CharacterGuideState extends State<CharacterGuide> {
           entry,
     ];
     return Scaffold(
-      appBar: AppBar(title: const Text('Character guide')),
+      appBar: AppBar(title: const Text('Character guide'), actions: [
+        TextButton(
+          onPressed: () => Navigator.push(context, MaterialPageRoute<void>(
+            builder: (_) => CharacterIndex(decks: widget.decks, lang: widget.lang, notes: _notes),
+          )),
+          child: const Text('Index'),
+        ),
+      ]),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(

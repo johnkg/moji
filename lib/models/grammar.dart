@@ -1,3 +1,5 @@
+import 'reading_search.dart';
+
 class GrammarPoint {
   const GrammarPoint(this.pattern, this.use, this.note, this.example,
       this.reading, this.translation);
@@ -8,19 +10,6 @@ class GrammarPoint {
     final term = searchable(query);
     return term.isEmpty || [pattern, use, note, example, reading, translation]
         .any((field) => searchable(field).contains(term));
-  }
-
-  // Accept plain keyboard input for pinyin tones and Japanese long vowels.
-  static String searchable(String text) {
-    var value = text.trim().toLowerCase().replaceAll('u:', 'v');
-    const vowels = {
-      'āáǎà': 'a', 'ēéěè': 'e', 'īíǐì': 'i',
-      'ōóǒò': 'o', 'ūúǔù': 'u', 'üǖǘǚǜ': 'v',
-    };
-    for (final group in vowels.entries) {
-      value = value.replaceAll(RegExp('[${group.key}]'), group.value);
-    }
-    return value;
   }
 }
 

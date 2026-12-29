@@ -2,6 +2,12 @@
 
 Learn to read and speak basic Japanese and Mandarin. Flutter, web-first.
 
+## Learning foundations in progress
+
+Open **Explore → Character guide → Index** for the offline character decks. The current 60 kanji and 95 hanzi cards contain 126 distinct forms, with 29 written identically in both decks. Filter by deck or select **Both** to compare readings and meanings. This matches exact written forms only. Use **Shared characters** for selected comparisons involving different forms.
+
+The index shows the readings and senses included in Moji, with component notes where available. It does not establish JLPT or HSK coverage. The character guide also has curated examples beyond the indexed decks.
+
 ## Version 2.2 · Real Conversations
 
 Open **Explore → Real conversations** for ten everyday situations per language. Each scene has a listening question and two valid replies with different endings. Expand Grammar to hear shorter chunks and read the explanation. Replay the model and repeat aloud, optionally checking the recognized words with the microphone.
