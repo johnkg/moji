@@ -32,6 +32,8 @@ void main() {
     await tester.pumpAndSettle();
     for (final (term, result) in [
       ('亻', 'Japanese · yasumu'),
+      ('体', 'Japanese · karada'),
+      ('本', 'Mandarin · tǐ'),
       (' MORI ', 'Mandarin · sēn'),
       ('鱼', 'Different written forms'),
       ('Book', 'Different characters for a similar meaning'),
