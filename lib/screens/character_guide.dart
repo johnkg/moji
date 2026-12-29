@@ -9,11 +9,14 @@ import 'locales.dart';
 // https://www.kanjipedia.jp/kanji/0001375100
 // https://dict.revised.moe.edu.tw/dictView.jsp?ID=145012
 // https://dict.revised.moe.edu.tw/dictView.jsp?ID=7065
+// https://www.kanjipedia.jp/kotoba/0004429400
+// https://zdic.net/hans/%E4%BD%93
 const _entries = [
   ...CharacterPairs.pairs,
   ('Grove', '林', 'hayashi', '林', 'lín'),
   ('Forest', '森', 'mori', '森', 'sēn'),
   ('Rest', '休む', 'yasumu', '休', 'xiū'),
+  ('Body', '体', 'karada', '体', 'tǐ'),
 ];
 
 const _notes = {
@@ -21,6 +24,7 @@ const _notes = {
   '人': 'The person radical 人 appears as 亻 on the left of 休.',
   '林': 'Radical 木. Two trees stand side by side. Find 林 below 木 in 森.',
   '森': 'Radical 木. One tree sits above two more. In Mandarin, 森林 (sēnlín) means forest.',
+  '体': 'Like 休, 体 has the person radical 亻 on the left. Compare the right sides. 本 in 体 has one more horizontal stroke than 木 in 休.',
   '休': 'Radical 人, written 亻 on the left. 木 is the other component. In Japanese, む completes the verb 休む.',
 };
 
@@ -58,7 +62,8 @@ class _CharacterGuideState extends State<CharacterGuide> {
       for (final entry in _entries)
         if ([entry.$1, entry.$2, entry.$3, entry.$4, entry.$5,
           if (['林', '森', '休'].contains(entry.$4)) '木',
-          if (['人', '休'].contains(entry.$4)) '人亻',
+          if (['人', '休', '体'].contains(entry.$4)) '人亻',
+          if (entry.$4 == '体') '本',
         ].any((field) => field.toLowerCase().contains(query)))
           entry,
     ];
