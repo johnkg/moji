@@ -24,7 +24,7 @@ void main() {
 
   test('Every note belongs to a bundled form and distinguishes radical from other parts', () {
     final index = characterIndex(readAllDecks(), 'ja');
-    expect(characterParts, hasLength(47));
+    expect(characterParts, hasLength(68));
     expect(index.keys, containsAll(characterParts.keys));
     for (final parts in characterParts.values) {
       expect(parts.matches(parts.radical, radicalsOnly: true), isTrue);
@@ -53,9 +53,14 @@ void main() {
           for (final item in unit.items) item.front,
     };
     final frequent = characterIndex(decks, 'ja').keys.where((form) =>
-        fronts.where((text) => text.contains(form)).length >= 6);
-    expect(frequent, containsAll(['我', '是', '学', '国']));
+        fronts.where((text) => text.contains(form)).length >= 4);
+    expect(frequent, containsAll(['我', '是', '学', '国', '中', '个', '点', '朋']));
     expect(characterParts.keys, containsAll(frequent));
+    expect(characterParts['中']!.radical, '丨');
+    expect(characterParts['个']!.radical, '人');
+    expect(characterParts['个']!.other, '丨');
+    expect(characterParts['朋']!.radical, '月');
+    expect(characterParts['点']!.radical, '灬');
     expect(characterParts['我']!.radical, '戈');
     expect(characterParts['国']!.radical, '囗');
     expect(characterParts['国']!.matches('口', radicalsOnly: true), isFalse);
@@ -113,13 +118,19 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Matching forms: 60'), findsOneWidget);
       await tap('Parts');
-      expect(find.text('Matching forms: 20'), findsOneWidget);
+      expect(find.text('Matching forms: 27'), findsOneWidget);
       await tap('Hanzi');
-      expect(find.text('Matching forms: 36'), findsOneWidget);
+      expect(find.text('Matching forms: 57'), findsOneWidget);
       await tap('Both');
-      expect(find.text('Matching forms: 9'), findsOneWidget);
+      expect(find.text('Matching forms: 16'), findsOneWidget);
       await tap('All');
-      expect(find.text('Matching forms: 47'), findsOneWidget);
+      expect(find.text('Matching forms: 68'), findsOneWidget);
+      await tap('丨');
+      expect(find.text('Matching forms: 2'), findsOneWidget);
+      await tap('Radicals only');
+      expect(find.text('Matching forms: 1'), findsOneWidget);
+      expect(find.text('Dictionary radical · 丨'), findsOneWidget);
+      await tap('Radicals only');
       await query('戈');
       expect(find.text('我'), findsOneWidget);
       await query('玉');
@@ -152,17 +163,17 @@ void main() {
       await tap('Radicals only');
       expect(find.text('Matching forms: 0'), findsOneWidget);
       await query('亻');
-      expect(find.text('Matching forms: 5'), findsOneWidget);
+      expect(find.text('Matching forms: 7'), findsOneWidget);
       await query('月');
-      expect(find.text('Matching forms: 1'), findsOneWidget);
-      expect(find.text('Dictionary radical · 月'), findsOneWidget);
-      await tap('Radicals only');
       expect(find.text('Matching forms: 2'), findsOneWidget);
+      expect(find.text('Dictionary radical · 月'), findsWidgets);
+      await tap('Radicals only');
+      expect(find.text('Matching forms: 3'), findsOneWidget);
       await tap('Hanzi');
       await tester.scrollUntilVisible(find.text('Other visible part · 月'), 130,
           scrollable: find.byType(Scrollable).first);
       expect(find.text('Other visible part · 月'), findsOneWidget);
-      expect(find.textContaining('Memory tip ·'), findsOneWidget);
+      expect(find.textContaining('Memory tip · Picture the sun'), findsOneWidget);
       await tap('Index');
       expect(find.text('Matching forms: 95'), findsOneWidget);
       await tap('All');
