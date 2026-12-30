@@ -6,7 +6,7 @@ Learn to read and speak basic Japanese and Mandarin. Flutter, web-first.
 
 Open **Explore → Character guide → Index** for the offline character decks. The current 60 kanji and 95 hanzi cards contain 126 distinct forms, with 29 written identically in both decks. Filter by deck or select **Both** to compare readings and meanings. This matches exact written forms only. Use **Shared characters** for selected comparisons involving different forms.
 
-Choose **Index → Parts** to browse [radical and component notes](docs/character-parts.md) on 78 of the 126 forms. Search 也 to compare 他 and 她, then use **Radicals only** to restrict lookup to dictionary radicals. Memory tips describe ways to remember shapes.
+Choose **Index → Parts** to browse [radical and component notes](docs/character-parts.md) on 97 of the 126 forms. Search 也 to compare 他 and 她, then use **Radicals only** to restrict lookup to dictionary radicals. Memory tips describe ways to remember shapes.
 
 The index shows the readings and senses included in Moji, with component notes where available. It does not establish JLPT or HSK coverage. The character guide also has curated examples beyond the indexed decks.
 
