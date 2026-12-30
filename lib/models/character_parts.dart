@@ -14,11 +14,26 @@ class CharacterParts {
     if (const {'人', '亻'}.contains(query) && const {'人', '亻'}.contains(radical)) {
       return true;
     }
+    if (const {'艸', '艹'}.contains(query) && const {'艸', '艹'}.contains(radical)) {
+      return true;
+    }
     return !radicalsOnly && other == query;
   }
 }
 
 const characterParts = <String, CharacterParts>{
+  '雨': CharacterParts('雨', 'Look for two pairs of short strokes inside the frame. Compare the flatter shape at the top of 電.'),
+  '電': CharacterParts('雨', 'The rain radical spans the top. Below it, a vertical stroke passes through the box and turns to the right.'),
+  '目': CharacterParts('目', 'Two horizontal lines divide the inside of 目. Compare 日, which has only one.'),
+  '見': CharacterParts('見', 'The top looks like 目, but the whole character 見 is the dictionary radical.',
+      other: '目', memory: 'Imagine an eye on two legs walking over to see something.'),
+  '看': CharacterParts('目', 'The eye radical sits below a slanted form of 手. Compare the position of 目 in 見.',
+      other: '手', memory: 'Picture shading your eyes with a hand to look into the distance.'),
+  '花': CharacterParts('艸', 'The grass radical takes the shape 艹 above 化. Compare the same top in 茶 and 菜.',
+      other: '化'),
+  '茶': CharacterParts('艹', 'Look for the grass radical across the top and a pair of spreading strokes in the middle.'),
+  '菜': CharacterParts('艹', 'The top matches 茶. Below it, look for 采 with its short strokes above a tree shape.',
+      other: '采'),
   '木': CharacterParts('木', 'The whole character is the radical. Compare the narrower left side of 校.'),
   '本': CharacterParts('木', 'Look for the short horizontal line across the lower part of 木. Compare the two deck meanings before translating.'),
   '校': CharacterParts('木', '木 is on the left and 交 on the right. Compare Japanese kou with Mandarin xiào.', other: '交'),
