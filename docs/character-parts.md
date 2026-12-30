@@ -1,6 +1,6 @@
 # Character guide sources and limits
 
-**Explore → Character guide → Index → Parts** filters the bundled decks to entries with reviewed notes. All 20 kanji and 36 hanzi listed below are annotated. Nine occur in both decks (人, 日, 本, 校, 月, 一, 十, 学, 国), giving 47 distinct forms out of 126. The guide also retains four comparisons outside this index (林, 森, 休む and 体).
+**Explore → Character guide → Index → Parts** filters the bundled decks to entries with reviewed notes. All 27 kanji and 57 hanzi listed below are annotated. Sixteen occur in both decks (人, 日, 本, 校, 月, 一, 十, 学, 国, 二, 中, 三, 五, 今, 大, 下), giving 68 distinct forms out of 126. The guide also retains four comparisons outside this index (林, 森, 休む and 体).
 
 ## How to read the notes
 
@@ -11,7 +11,7 @@
 
 ## Coverage check
 
-At baseline `5eb921f`, Moji had 742 distinct front texts across 16 decks and 15 lesson courses. Each front counted once per character, even when a lesson reused a deck card. The 18 additions below cover every previously unannotated indexed form occurring in at least six distinct fronts.
+At baseline `5eb921f`, Moji had 742 distinct front texts across 16 decks and 15 lesson courses. Each front counted once per character, even when a lesson reused a deck card. The first 18 additions covered the remaining forms in six or more fronts. A second pass at `9af35d0` added the 21 remaining forms in four or five fronts. Every indexed form in at least four distinct fronts now has a note.
 
 | Distinct fronts | Forms added |
 | --- | --- |
@@ -25,10 +25,14 @@ At baseline `5eb921f`, Moji had 742 distinct front texts across 16 decks and 15 
 | 8 | 去 书 |
 | 7 | 十 |
 | 6 | 学 国 什 么 里 |
+| 5 | 二 中 老 师 说 点 哪 |
+| 4 | 三 五 今 大 下 爸 朋 友 买 多 少 北 京 个 |
+
+For a comparison, search **丨** (vertical stroke) in Parts. Both 中 and 个 contain this shape. Turn on **Radicals only** to keep 中 and exclude 个, which the dictionaries list under 人.
 
 This measure reflects the written prompts in Moji. It excludes readings, hints, translations and dialogue assets. For example, Japanese words written entirely in kana do not count toward the corresponding kanji. These counts do not measure general usage or establish exam coverage.
 
-**Release status.** Learning foundations remain in progress. There are 79 indexed forms without notes. A release review still needs to assess whether the selected coverage is sufficient, check the installed offline app on physical devices, and confirm the learner-facing version and release notes before tagging.
+**Release status.** Learning foundations remain in progress. There are 58 indexed forms without notes. A release review still needs to assess whether the selected coverage is sufficient, check the installed offline app on physical devices, and confirm the learner-facing version and release notes before tagging.
 
 ## Japanese references
 
@@ -36,8 +40,12 @@ Kanjipedia entries from the Japan Kanji Aptitude Testing Foundation
 
 [月](https://www.kanjipedia.jp/kanji/0001884000/) · [一](https://www.kanjipedia.jp/kanji/0000209400/) · [十](https://www.kanjipedia.jp/kanji/0003160000/) · [学](https://www.kanjipedia.jp/kanji/0000923700) · [国](https://www.kanjipedia.jp/kanji/0002372600) · [雨](https://www.kanjipedia.jp/kanji/0000315200) · [電](https://www.kanjipedia.jp/kanji/0005093700) · [目](https://www.kanjipedia.jp/kanji/0006740200) · [見](https://www.kanjipedia.jp/kanji/0001896200) · [花](https://www.kanjipedia.jp/kanji/0000645600) · [校](https://www.kanjipedia.jp/kanji/0002236900) · [本](https://www.kanjipedia.jp/kanji/0006505700) · [日](https://www.kanjipedia.jp/kanji/0005435400) · [曜](https://www.kanjipedia.jp/kanji/0006983200) · [女](https://www.kanjipedia.jp/kanji/0003308600) · [口](https://www.kanjipedia.jp/kanji/0002117900) · [男](https://www.kanjipedia.jp/kanji/0004638500) · [田](https://www.kanjipedia.jp/kanji/0005083100) · [人](https://www.kanjipedia.jp/kanji/0003678400/) · [木](https://www.kanjipedia.jp/kanji/0006470400)
 
+Jitenon radical listings for the seven additional shared forms
+
+[二](https://kanji.jitenon.jp/kanji/064) · [中](https://kanji.jitenon.jp/kanji/059) · [三](https://kanji.jitenon.jp/kanji/024) · [五](https://kanji.jitenon.jp/kanji/019) · [今](https://kanji.jitenon.jp/kanji/113) · [大](https://kanji.jitenon.jp/kanji/055) · [下](https://kanji.jitenon.jp/kanji/015)
+
 ## Mandarin references
 
 Hàndiǎn entries for the forms in Moji's Mandarin deck
 
-[我](https://www.zdic.net/hans/%E6%88%91) · [是](https://www.zdic.net/hans/%E6%98%AF) · [月](https://www.zdic.net/hans/%E6%9C%88) · [天](https://www.zdic.net/hans/%E5%A4%A9) · [一](https://www.zdic.net/hans/%E4%B8%80) · [这](https://www.zdic.net/hans/%E8%BF%99) · [不](https://www.zdic.net/hans/%E4%B8%8D) · [很](https://www.zdic.net/hans/%E5%BE%88) · [想](https://www.zdic.net/hans/%E6%83%B3) · [的](https://www.zdic.net/hans/%E7%9A%84) · [去](https://www.zdic.net/hans/%E5%8E%BB) · [书](https://www.zdic.net/hans/%E4%B9%A6) · [十](https://www.zdic.net/hans/%E5%8D%81) · [学](https://www.zdic.net/hans/%E5%AD%A6) · [国](https://www.zdic.net/hans/%E5%9B%BD) · [什](https://www.zdic.net/hans/%E4%BB%80) · [么](https://www.zdic.net/hans/%E4%B9%88) · [里](https://www.zdic.net/hans/%E9%87%8C) · [看](https://www.zdic.net/hans/%E7%9C%8B) · [菜](https://www.zdic.net/hans/%E8%8F%9C) · [茶](https://www.zdic.net/hans/%E8%8C%B6) · [校](https://www.zdic.net/hans/%E6%A0%A1) · [本](https://www.zdic.net/hans/%E6%9C%AC) · [日](https://www.zdic.net/hans/%E6%97%A5) · [姐](https://www.zdic.net/hans/%E5%A7%90) · [妹](https://www.zdic.net/hans/%E5%A6%B9) · [好](https://www.zdic.net/hans/%E5%A5%BD) · [她](https://www.zdic.net/hans/%E5%A5%B9) · [他](https://www.zdic.net/hans/%E4%BB%96) · [你](https://www.zdic.net/hans/%E4%BD%A0) · [们](https://www.zdic.net/hans/%E4%BB%AC) · [明](https://www.zdic.net/hans/%E6%98%8E) · [昨](https://www.zdic.net/hans/%E6%98%A8) · [喝](https://www.zdic.net/hans/%E5%96%9D) · [吃](https://www.zdic.net/hans/%E5%90%83) · [人](https://www.zdic.net/hans/%E4%BA%BA)
+[二](https://www.zdic.net/hans/%E4%BA%8C) · [中](https://www.zdic.net/hans/%E4%B8%AD) · [老](https://www.zdic.net/hans/%E8%80%81) · [师](https://www.zdic.net/hans/%E5%B8%88) · [说](https://www.zdic.net/hans/%E8%AF%B4) · [点](https://www.zdic.net/hans/%E7%82%B9) · [哪](https://www.zdic.net/hans/%E5%93%AA) · [三](https://www.zdic.net/hans/%E4%B8%89) · [五](https://www.zdic.net/hans/%E4%BA%94) · [今](https://www.zdic.net/hans/%E4%BB%8A) · [大](https://www.zdic.net/hans/%E5%A4%A7) · [下](https://www.zdic.net/hans/%E4%B8%8B) · [爸](https://www.zdic.net/hans/%E7%88%B8) · [朋](https://www.zdic.net/hans/%E6%9C%8B) · [友](https://www.zdic.net/hans/%E5%8F%8B) · [买](https://www.zdic.net/hans/%E4%B9%B0) · [多](https://www.zdic.net/hans/%E5%A4%9A) · [少](https://www.zdic.net/hans/%E5%B0%91) · [北](https://www.zdic.net/hans/%E5%8C%97) · [京](https://www.zdic.net/hans/%E4%BA%AC) · [个](https://www.zdic.net/hans/%E4%B8%AA) · [我](https://www.zdic.net/hans/%E6%88%91) · [是](https://www.zdic.net/hans/%E6%98%AF) · [月](https://www.zdic.net/hans/%E6%9C%88) · [天](https://www.zdic.net/hans/%E5%A4%A9) · [一](https://www.zdic.net/hans/%E4%B8%80) · [这](https://www.zdic.net/hans/%E8%BF%99) · [不](https://www.zdic.net/hans/%E4%B8%8D) · [很](https://www.zdic.net/hans/%E5%BE%88) · [想](https://www.zdic.net/hans/%E6%83%B3) · [的](https://www.zdic.net/hans/%E7%9A%84) · [去](https://www.zdic.net/hans/%E5%8E%BB) · [书](https://www.zdic.net/hans/%E4%B9%A6) · [十](https://www.zdic.net/hans/%E5%8D%81) · [学](https://www.zdic.net/hans/%E5%AD%A6) · [国](https://www.zdic.net/hans/%E5%9B%BD) · [什](https://www.zdic.net/hans/%E4%BB%80) · [么](https://www.zdic.net/hans/%E4%B9%88) · [里](https://www.zdic.net/hans/%E9%87%8C) · [看](https://www.zdic.net/hans/%E7%9C%8B) · [菜](https://www.zdic.net/hans/%E8%8F%9C) · [茶](https://www.zdic.net/hans/%E8%8C%B6) · [校](https://www.zdic.net/hans/%E6%A0%A1) · [本](https://www.zdic.net/hans/%E6%9C%AC) · [日](https://www.zdic.net/hans/%E6%97%A5) · [姐](https://www.zdic.net/hans/%E5%A7%90) · [妹](https://www.zdic.net/hans/%E5%A6%B9) · [好](https://www.zdic.net/hans/%E5%A5%BD) · [她](https://www.zdic.net/hans/%E5%A5%B9) · [他](https://www.zdic.net/hans/%E4%BB%96) · [你](https://www.zdic.net/hans/%E4%BD%A0) · [们](https://www.zdic.net/hans/%E4%BB%AC) · [明](https://www.zdic.net/hans/%E6%98%8E) · [昨](https://www.zdic.net/hans/%E6%98%A8) · [喝](https://www.zdic.net/hans/%E5%96%9D) · [吃](https://www.zdic.net/hans/%E5%90%83) · [人](https://www.zdic.net/hans/%E4%BA%BA)
