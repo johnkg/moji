@@ -51,8 +51,12 @@ void main() {
       final before = app.stats.toJson();
       await tester.pumpWidget(MaterialApp(home: HomeScreen(app: app)));
       Future<void> tap(String label) async {
-        await tester.ensureVisible(find.text(label));
-        await tester.tap(find.text(label));
+        final target = find.text(label);
+        if (target.hitTestable().evaluate().isEmpty) {
+          await tester.ensureVisible(target);
+          await tester.pumpAndSettle();
+        }
+        await tester.tap(target.hitTestable());
         await tester.pumpAndSettle();
       }
       Future<void> query(String value) async {
