@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/deck.dart';
+import '../models/character_parts.dart';
 import '../models/reading_search.dart';
 import 'locales.dart';
 
@@ -20,10 +21,9 @@ Map<String, Map<String, StudyCard>> characterIndex(List<Deck> decks, String lang
 }
 
 class CharacterIndex extends StatefulWidget {
-  const CharacterIndex({super.key, required this.decks, required this.lang, required this.notes});
+  const CharacterIndex({super.key, required this.decks, required this.lang});
   final List<Deck> decks;
   final String lang;
-  final Map<String, String> notes;
 
   @override
   State<CharacterIndex> createState() => _CharacterIndexState();
@@ -34,6 +34,13 @@ class _CharacterIndexState extends State<CharacterIndex> {
   final search = TextEditingController();
   String query = '';
   String scope = 'all';
+  bool partsMode = false;
+  bool radicalsOnly = false;
+
+  void setQuery(String value) {
+    search.text = value;
+    setState(() => query = value);
+  }
 
   @override
   void dispose() {
@@ -45,6 +52,10 @@ class _CharacterIndexState extends State<CharacterIndex> {
     if (scope == 'both' && cards.length != 2) return false;
     if (scope == 'ja' || scope == 'zh') {
       if (!cards.containsKey(scope)) return false;
+    }
+    if (partsMode) {
+      final parts = characterParts[cards.values.first.front];
+      return parts != null && parts.matches(query, radicalsOnly: radicalsOnly);
     }
     if (query.isEmpty) return true;
     return cards.entries.any((entry) {
@@ -60,12 +71,29 @@ class _CharacterIndexState extends State<CharacterIndex> {
     final results = index.entries.where((e) => matches(e.value)).toList();
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Character index')),
+      appBar: AppBar(
+        title: Text(partsMode ? 'Radicals and parts' : 'Character index'),
+        actions: [
+          TextButton(
+            onPressed: () {
+              FocusScope.of(context).unfocus();
+              search.clear();
+              setState(() {
+                query = '';
+                partsMode = !partsMode;
+                radicalsOnly = false;
+              });
+            },
+            child: Text(partsMode ? 'Index' : 'Parts'),
+          ),
+        ],
+      ),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 680),
             child: ListView.builder(
+              key: ValueKey(partsMode),
               padding: const EdgeInsets.all(16),
               keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
               itemCount: results.length + 1,
@@ -75,7 +103,7 @@ class _CharacterIndexState extends State<CharacterIndex> {
                     TextField(
                       controller: search,
                       decoration: InputDecoration(
-                        labelText: 'Character, reading or meaning',
+                        labelText: partsMode ? 'Try 女, 也 or 月' : 'Character, reading or meaning',
                         prefixIcon: const Icon(Icons.search),
                         suffixIcon: search.text.isEmpty ? null : IconButton(
                           tooltip: 'Clear search',
@@ -99,14 +127,32 @@ class _CharacterIndexState extends State<CharacterIndex> {
                           onSelected: (_) => setState(() => scope = code),
                         ),
                     ]),
+                    if (partsMode) ...[
+                      const Text('A radical is a dictionary lookup key. Visible parts describe the shape. Memory tips are invented study aids.'),
+                      Wrap(spacing: 6, children: [
+                        FilterChip(
+                          label: const Text('Radicals only'),
+                          selected: radicalsOnly,
+                          onSelected: (value) => setState(() => radicalsOnly = value),
+                        ),
+                        for (final symbol in const ['木', '人', '女', '日', '口', '田'])
+                          ChoiceChip(
+                            label: Text(symbol),
+                            selected: query == symbol,
+                            onSelected: (value) => setQuery(value ? symbol : ''),
+                          ),
+                      ]),
+                    ],
                     Text('Matching forms: ${results.length}', style: theme.textTheme.titleMedium),
-                    const Text('Both shows identical forms in the two decks. Meanings can differ.'),
-                    if (results.isEmpty) const Text('No matches. Try another deck or reading.'),
+                    if (!partsMode) const Text('Both shows identical forms in the two decks. Meanings can differ.'),
+                    if (results.isEmpty) Text(partsMode
+                        ? 'No matching notes. Try another deck or turn off Radicals only.'
+                        : 'No matches. Try another deck or reading.'),
                     const SizedBox(height: 8),
                   ]);
                 }
                 final entry = results[i - 1];
-                final note = widget.notes[entry.key];
+                final parts = characterParts[entry.key];
                 return Card(
                   child: Padding(
                     padding: const EdgeInsets.all(16),
@@ -125,7 +171,13 @@ class _CharacterIndexState extends State<CharacterIndex> {
                             ])),
                           ]),
                         ),
-                      if (note != null) ...[const Divider(), Text(note)],
+                      if (parts != null) ...[
+                        const Divider(),
+                        Text('Dictionary radical · ${parts.radical}', style: theme.textTheme.titleSmall),
+                        if (parts.other != null) Text('Other visible part · ${parts.other}'),
+                        Text(parts.note),
+                        if (parts.memory != null) Text('Memory tip · ${parts.memory}'),
+                      ],
                     ]),
                   ),
                 );

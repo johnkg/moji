@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:moji/app_state.dart';
+import 'package:moji/models/character_parts.dart';
 import 'package:moji/screens/character_index.dart';
 import 'package:moji/screens/home_screen.dart';
 
@@ -21,6 +22,24 @@ void main() {
     }
   });
 
+  test('Every note belongs to a bundled form and distinguishes radical from other parts', () {
+    final index = characterIndex(readAllDecks(), 'ja');
+    expect(characterParts, hasLength(21));
+    expect(index.keys, containsAll(characterParts.keys));
+    for (final parts in characterParts.values) {
+      expect(parts.matches(parts.radical, radicalsOnly: true), isTrue);
+      if (parts.other != null) {
+        expect(parts.matches(parts.other!, radicalsOnly: false), isTrue);
+        expect(parts.matches(parts.other!, radicalsOnly: true), isFalse);
+      }
+    }
+    expect(characterParts['他']!.radical, '亻');
+    expect(characterParts['她']!.radical, '女');
+    expect(characterParts['明']!.radical, '日');
+    expect(characterParts['男']!.radical, '田');
+    expect(characterParts['明']!.memory, isNotEmpty);
+  });
+
   for (final size in [const Size(360, 740), const Size(1280, 850)]) {
     testWidgets('Explore character index filters and compares at $size', (tester) async {
       tester.view.physicalSize = size;
@@ -32,8 +51,12 @@ void main() {
       final before = app.stats.toJson();
       await tester.pumpWidget(MaterialApp(home: HomeScreen(app: app)));
       Future<void> tap(String label) async {
-        await tester.ensureVisible(find.text(label));
-        await tester.tap(find.text(label));
+        final target = find.text(label);
+        if (target.hitTestable().evaluate().isEmpty) {
+          await tester.ensureVisible(target);
+          await tester.pumpAndSettle();
+        }
+        await tester.tap(target.hitTestable());
         await tester.pumpAndSettle();
       }
       Future<void> query(String value) async {
@@ -67,6 +90,32 @@ void main() {
       await tester.tap(find.byTooltip('Clear search'));
       await tester.pumpAndSettle();
       expect(find.text('Matching forms: 60'), findsOneWidget);
+      await tap('Parts');
+      expect(find.text('Matching forms: 10'), findsOneWidget);
+      await tap('Hanzi');
+      expect(find.text('Matching forms: 15'), findsOneWidget);
+      await tap('Both');
+      expect(find.text('Matching forms: 4'), findsOneWidget);
+      await tap('All');
+      expect(find.text('Matching forms: 21'), findsOneWidget);
+      await query('也');
+      expect(find.text('Matching forms: 2'), findsOneWidget);
+      expect(find.text('Dictionary radical · 亻'), findsOneWidget);
+      await tap('Radicals only');
+      expect(find.text('Matching forms: 0'), findsOneWidget);
+      await query('亻');
+      expect(find.text('Matching forms: 4'), findsOneWidget);
+      await query('月');
+      expect(find.text('Matching forms: 0'), findsOneWidget);
+      await tap('Radicals only');
+      expect(find.text('Matching forms: 1'), findsOneWidget);
+      expect(find.text('Other visible part · 月'), findsOneWidget);
+      expect(find.textContaining('Memory tip ·'), findsOneWidget);
+      await tap('Index');
+      expect(find.text('Matching forms: 126'), findsOneWidget);
+      await query('月');
+      expect(find.text('Matching forms: 1'), findsOneWidget);
+      expect(find.text('月'), findsWidgets);
       expect(app.stats.toJson(), before);
       expect(tester.takeException(), isNull);
     });
