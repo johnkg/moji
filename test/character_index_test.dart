@@ -24,7 +24,7 @@ void main() {
 
   test('Every note belongs to a bundled form and distinguishes radical from other parts', () {
     final index = characterIndex(readAllDecks(), 'ja');
-    expect(characterParts, hasLength(68));
+    expect(characterParts, hasLength(78));
     expect(index.keys, containsAll(characterParts.keys));
     for (final parts in characterParts.values) {
       expect(parts.matches(parts.radical, radicalsOnly: true), isTrue);
@@ -53,8 +53,8 @@ void main() {
           for (final item in unit.items) item.front,
     };
     final frequent = characterIndex(decks, 'ja').keys.where((form) =>
-        fronts.where((text) => text.contains(form)).length >= 4);
-    expect(frequent, containsAll(['我', '是', '学', '国', '中', '个', '点', '朋']));
+        fronts.where((text) => text.contains(form)).length >= 3);
+    expect(frequent, containsAll(['我', '是', '学', '国', '中', '个', '点', '朋', '行', '谁', '六']));
     expect(characterParts.keys, containsAll(frequent));
     expect(characterParts['中']!.radical, '丨');
     expect(characterParts['个']!.radical, '人');
@@ -65,6 +65,20 @@ void main() {
     expect(characterParts['国']!.radical, '囗');
     expect(characterParts['国']!.matches('口', radicalsOnly: true), isFalse);
     expect(characterParts['什']!.matches('十', radicalsOnly: true), isFalse);
+  });
+
+  test('Lookup follows the selected dictionary while visual parts stay searchable', () {
+    final six = characterParts['六']!;
+    for (final (lang, key, other) in [('ja', '八', '亠'), ('zh', '亠', '八')]) {
+      expect(six.matches(key, radicalsOnly: true, scope: lang), isTrue);
+      expect(six.matches(other, radicalsOnly: true, scope: lang), isFalse);
+      expect(six.matches(other, radicalsOnly: false, scope: lang), isTrue);
+      expect(six.matches(key, radicalsOnly: true, scope: 'both'), isTrue);
+    }
+    final go = characterParts['行']!;
+    expect(go.matches('彳', radicalsOnly: true, scope: 'ja'), isTrue);
+    expect(go.matches('行', radicalsOnly: true, scope: 'ja'), isTrue);
+    expect(characterParts['米']!.matches('木', radicalsOnly: true), isFalse);
   });
 
   for (final size in [const Size(360, 740), const Size(1280, 850)]) {
@@ -118,13 +132,26 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Matching forms: 60'), findsOneWidget);
       await tap('Parts');
-      expect(find.text('Matching forms: 27'), findsOneWidget);
+      expect(find.text('Matching forms: 32'), findsOneWidget);
       await tap('Hanzi');
-      expect(find.text('Matching forms: 57'), findsOneWidget);
+      expect(find.text('Matching forms: 66'), findsOneWidget);
       await tap('Both');
-      expect(find.text('Matching forms: 16'), findsOneWidget);
+      expect(find.text('Matching forms: 20'), findsOneWidget);
       await tap('All');
-      expect(find.text('Matching forms: 68'), findsOneWidget);
+      expect(find.text('Matching forms: 78'), findsOneWidget);
+      await query('八');
+      await tap('Radicals only');
+      await tap('Kanji');
+      expect(find.text('Japanese radical · 八'), findsOneWidget);
+      expect(find.text('Mandarin radical · 亠'), findsOneWidget);
+      await tap('Hanzi');
+      expect(find.text('Matching forms: 0'), findsOneWidget);
+      await query('亠');
+      expect(find.text('Matching forms: 2'), findsOneWidget);
+      await tap('Both');
+      expect(find.text('Matching forms: 1'), findsOneWidget);
+      await tap('All');
+      await tap('Radicals only');
       await tap('丨');
       expect(find.text('Matching forms: 2'), findsOneWidget);
       await tap('Radicals only');
@@ -138,9 +165,9 @@ void main() {
       expect(find.text('Mandarin · guó'), findsOneWidget);
       expect(find.text('Dictionary radical · 囗'), findsOneWidget);
       await query('十');
-      expect(find.text('Matching forms: 2'), findsOneWidget);
+      expect(find.text('Matching forms: 3'), findsOneWidget);
       await tap('Radicals only');
-      expect(find.text('Matching forms: 1'), findsOneWidget);
+      expect(find.text('Matching forms: 2'), findsOneWidget);
       await tap('Radicals only');
       await query('目');
       expect(find.text('Matching forms: 3'), findsOneWidget);
