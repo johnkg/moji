@@ -1,15 +1,24 @@
 /// Selected modern shapes, checked against the entries in docs/character-parts.md.
 /// A visual comparison is not a claim about the origin of a character.
 class CharacterParts {
-  const CharacterParts(this.radical, this.note, {this.other, this.memory});
+  const CharacterParts(this.radical, this.note, {this.other, this.memory, this.mandarinRadical, this.alternate});
 
   final String radical;
+  // A second dictionary may use a different key for the same shape.
+  final String? mandarinRadical;
+  final String? alternate;
   final String? other;
   final String note;
   final String? memory;
 
-  bool matches(String query, {required bool radicalsOnly}) {
-    if (query.isEmpty || radical == query) return true;
+  bool matches(String query, {required bool radicalsOnly, String scope = 'all'}) {
+    if (query.isEmpty || alternate == query) return true;
+    if (mandarinRadical != null) {
+      // Both parts remain visible even when only one is the lookup key.
+      if (query == radical) return !radicalsOnly || scope != 'zh';
+      if (query == mandarinRadical) return !radicalsOnly || scope != 'ja';
+    }
+    if (radical == query) return true;
     // Include the full and left-side forms in the person family.
     if (const {'人', '亻'}.contains(query) && const {'人', '亻'}.contains(radical)) {
       return true;
@@ -22,6 +31,20 @@ class CharacterParts {
 }
 
 const characterParts = <String, CharacterParts>{
+  '四': CharacterParts('囗', 'The outer frame wraps around two strokes. Compare 国, where the same frame surrounds 玉.'),
+  '六': CharacterParts('八', 'Look for 亠 above two spreading strokes. Jitenon uses the lower pair for lookup and Hàndiǎn uses the top.',
+      mandarinRadical: '亠'),
+  '上': CharacterParts('一', 'The long horizontal stroke sits at the bottom. In 下 the long stroke is at the top.',
+      memory: 'Imagine the upright stroke standing on a floor in 上 and hanging from a ceiling in 下.'),
+  '生': CharacterParts('生', 'The whole character is the radical. Follow the vertical stroke through the two shorter bars to the long base.'),
+  '行': CharacterParts('行', 'Jitenon lists both the whole form and its left side 彳. Compare the same left side in 很.',
+      alternate: '彳'),
+  '饭': CharacterParts('饣', 'The narrow food radical sits on the left of this simplified form. Look for 反 on the right.', other: '反'),
+  '米': CharacterParts('米', 'The whole character is the radical. Compare the lower part with 木 and notice the extra pair of strokes at the top.',
+      other: '木', memory: 'Picture two grains of rice balanced above a tree.'),
+  '午': CharacterParts('十', 'Look for a cross below a short sloping stroke and a short horizontal line. The cross is the lookup key.'),
+  '高': CharacterParts('高', 'The whole form is the radical. Find one 口 below the top bar and another inside the lower frame.', other: '口'),
+  '谁': CharacterParts('讠', 'Compare 谁 and 说. Both have the simplified speech radical on the left. On the right of 谁, find 隹.', other: '隹'),
   '二': CharacterParts('二', 'Two separate horizontal strokes make up the radical. The lower stroke is usually longer.'),
   '中': CharacterParts('丨', 'The vertical stroke runs through the box and extends past both edges. Compare 个, where the stroke stops below the top.',
       other: '口', memory: 'Picture a line drawn through the middle of a window.'),

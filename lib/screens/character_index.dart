@@ -55,7 +55,7 @@ class _CharacterIndexState extends State<CharacterIndex> {
     }
     if (partsMode) {
       final parts = characterParts[cards.values.first.front];
-      return parts != null && parts.matches(query, radicalsOnly: radicalsOnly);
+      return parts != null && parts.matches(query, radicalsOnly: radicalsOnly, scope: scope);
     }
     if (query.isEmpty) return true;
     return cards.entries.any((entry) {
@@ -135,7 +135,7 @@ class _CharacterIndexState extends State<CharacterIndex> {
                           selected: radicalsOnly,
                           onSelected: (value) => setState(() => radicalsOnly = value),
                         ),
-                        for (final symbol in const ['木', '人', '女', '日', '口', '田', '目', '雨', '艹', '月', '一', '十', '子', '囗', '二', '丨', '匕'])
+                        for (final symbol in const ['木', '人', '女', '日', '口', '田', '目', '雨', '艹', '月', '一', '十', '子', '囗', '二', '丨', '匕', '八', '亠', '彳', '讠'])
                           ChoiceChip(
                             label: Text(symbol),
                             selected: query == symbol,
@@ -173,7 +173,12 @@ class _CharacterIndexState extends State<CharacterIndex> {
                         ),
                       if (parts != null) ...[
                         const Divider(),
-                        Text('Dictionary radical · ${parts.radical}', style: theme.textTheme.titleSmall),
+                        if (parts.mandarinRadical != null) ...[
+                          Text('Japanese radical · ${parts.radical}', style: theme.textTheme.titleSmall),
+                          Text('Mandarin radical · ${parts.mandarinRadical}', style: theme.textTheme.titleSmall),
+                        ] else
+                          Text('Dictionary radical · ${parts.radical}', style: theme.textTheme.titleSmall),
+                        if (parts.alternate != null) Text('Alternate radical · ${parts.alternate}'),
                         if (parts.other != null) Text('Other visible part · ${parts.other}'),
                         Text(parts.note),
                         if (parts.memory != null) Text('Memory tip · ${parts.memory}'),
