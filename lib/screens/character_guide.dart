@@ -75,7 +75,7 @@ class _CharacterGuideState extends State<CharacterGuide> {
       appBar: AppBar(title: const Text('Character guide'), actions: [
         TextButton(
           onPressed: () => Navigator.push(context, MaterialPageRoute<void>(
-            builder: (_) => CharacterIndex(decks: widget.decks, lang: widget.lang, notes: _notes),
+            builder: (_) => CharacterIndex(decks: widget.decks, lang: widget.lang),
           )),
           child: const Text('Index'),
         ),
@@ -87,7 +87,7 @@ class _CharacterGuideState extends State<CharacterGuide> {
             child: ListView(
               padding: const EdgeInsets.all(16),
               children: [
-                const Text('A radical helps you look up a character. Components are the parts you can see. Try a family below.'),
+                const Text('A radical helps you look up a character. Components are the parts you can see. Try a family below or open Index → Parts.'),
                 const SizedBox(height: 12),
                 TextField(
                   controller: search,
