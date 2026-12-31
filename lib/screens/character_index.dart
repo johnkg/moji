@@ -135,7 +135,7 @@ class _CharacterIndexState extends State<CharacterIndex> {
                           selected: radicalsOnly,
                           onSelected: (value) => setState(() => radicalsOnly = value),
                         ),
-                        for (final symbol in const ['木', '人', '女', '日', '口', '田', '目', '雨', '艹', '月', '一', '十', '子', '囗', '二', '丨', '匕', '八', '亠', '彳', '讠', '乙', '丿', '灬'])
+                        for (final symbol in const ['木', '人', '女', '日', '口', '田', '目', '雨', '艹', '月', '一', '十', '子', '囗', '二', '丨', '匕', '八', '亠', '彳', '讠', '乙', '丿', '灬', '食', '斤', '冂'])
                           ChoiceChip(
                             label: Text(symbol),
                             selected: query == symbol,

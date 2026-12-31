@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:moji/app_state.dart';
@@ -24,9 +26,10 @@ void main() {
 
   test('Every note belongs to a bundled form and distinguishes radical from other parts', () {
     final index = characterIndex(readAllDecks(), 'ja');
-    expect(characterParts, hasLength(97));
-    expect(index.keys, containsAll(characterParts.keys));
+    expect(characterParts.keys, unorderedEquals(index.keys));
     for (final parts in characterParts.values) {
+      expect(parts.note.trim(), isNotEmpty);
+      expect(parts.radical.runes, hasLength(1));
       expect(parts.matches(parts.radical, radicalsOnly: true), isTrue);
       if (parts.other != null) {
         expect(parts.matches(parts.other!, radicalsOnly: false), isTrue);
@@ -41,6 +44,28 @@ void main() {
     expect(characterParts['明']!.radical, '日');
     expect(characterParts['男']!.radical, '田');
     expect(characterParts['明']!.memory, isNotEmpty);
+  });
+
+  test('Each indexed form has references for every deck it appears in', () {
+    final docs = File('docs/character-parts.md').readAsStringSync();
+    final index = characterIndex(readAllDecks(), 'ja');
+    for (final entry in index.entries) {
+      final prefix = '[${entry.key}](https://';
+      if (entry.value.containsKey('ja')) {
+        expect(docs, anyOf(contains('${prefix}kanji.jitenon.jp/'),
+            contains('${prefix}www.kanjipedia.jp/')), reason: entry.key);
+      }
+      if (entry.value.containsKey('zh')) {
+        expect(docs, contains('${prefix}www.zdic.net/hans/${Uri.encodeComponent(entry.key)})'),
+            reason: entry.key);
+      }
+    }
+    expect(characterParts['川']!.matches('巛', radicalsOnly: true), isTrue);
+    expect(characterParts['来']!.radical, '木');
+    expect(characterParts['飲']!.radical, '食');
+    expect(characterParts['饭']!.radical, '饣');
+    expect(characterParts['听']!.matches('斤', radicalsOnly: true), isFalse);
+    expect(characterParts['新']!.matches('斤', radicalsOnly: true), isTrue);
   });
 
   test('Frequent indexed forms have notes across unique course and deck prompts', () {
@@ -141,13 +166,22 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Matching forms: 60'), findsOneWidget);
       await tap('Parts');
-      expect(find.text('Matching forms: 40'), findsOneWidget);
+      expect(find.text('Matching forms: 60'), findsOneWidget);
       await tap('Hanzi');
-      expect(find.text('Matching forms: 82'), findsOneWidget);
+      expect(find.text('Matching forms: 95'), findsOneWidget);
       await tap('Both');
-      expect(find.text('Matching forms: 25'), findsOneWidget);
+      expect(find.text('Matching forms: 29'), findsOneWidget);
       await tap('All');
-      expect(find.text('Matching forms: 97'), findsOneWidget);
+      expect(find.text('Matching forms: 126'), findsOneWidget);
+      await query('欠');
+      expect(find.text('飲'), findsOneWidget);
+      expect(find.text('Dictionary radical · 食'), findsOneWidget);
+      await query('斤');
+      expect(find.text('Matching forms: 2'), findsOneWidget);
+      await tap('Radicals only');
+      expect(find.text('Matching forms: 1'), findsOneWidget);
+      expect(find.text('新'), findsOneWidget);
+      await tap('Radicals only');
       await query('灬');
       expect(find.text('Matching forms: 2'), findsOneWidget);
       await tap('Radicals only');
@@ -188,9 +222,9 @@ void main() {
       expect(find.text('Mandarin · guó'), findsOneWidget);
       expect(find.text('Dictionary radical · 囗'), findsOneWidget);
       await query('十');
-      expect(find.text('Matching forms: 4'), findsOneWidget);
+      expect(find.text('Matching forms: 5'), findsOneWidget);
       await tap('Radicals only');
-      expect(find.text('Matching forms: 3'), findsOneWidget);
+      expect(find.text('Matching forms: 4'), findsOneWidget);
       await tap('Radicals only');
       await query('目');
       expect(find.text('Matching forms: 3'), findsOneWidget);
@@ -213,7 +247,7 @@ void main() {
       await tap('Radicals only');
       expect(find.text('Matching forms: 0'), findsOneWidget);
       await query('亻');
-      expect(find.text('Matching forms: 7'), findsOneWidget);
+      expect(find.text('Matching forms: 8'), findsOneWidget);
       await query('月');
       expect(find.text('Matching forms: 3'), findsOneWidget);
       expect(find.text('Dictionary radical · 月'), findsWidgets);
