@@ -4,6 +4,8 @@ Learn to read and speak basic Japanese and Mandarin. Flutter, web-first.
 
 ## Learning foundations in progress
 
+Use **Explore → Character guide → Practice parts** for five questions in the selected language. Spot a shape in two characters, then compare visible parts with dictionary lookup keys. Each answer shows the guide note. Retry missed questions or replay with shuffled choices. Scores stay in this session and leave XP and scheduled reviews unchanged.
+
 Open **Explore → Character guide → Index** for the offline character decks. The current 60 kanji and 95 hanzi cards contain 126 distinct forms, with 29 written identically in both decks. Filter by deck or select **Both** to compare readings and meanings. This matches exact written forms only. Use **Shared characters** for selected comparisons involving different forms.
 
 Choose **Index → Parts** to browse [radical and component notes](docs/character-parts.md) on all 126 indexed forms. Search 也 to compare 他 and 她, then use **Radicals only** to restrict lookup to dictionary radicals. Memory tips describe ways to remember shapes.
