@@ -24,6 +24,7 @@ class _ReadingPlansState extends State<ReadingPlans> {
       prompt: 'Who goes to the library with the writer?',
       choices: ['A teacher', 'A friend'],
       answer: 1,
+      line: 0,
       hint: 'Look at the word before と (with) in the first line.',
       explanation: 'ともだち means friend. ともだちと means with a friend.',
     ),
@@ -31,6 +32,7 @@ class _ReadingPlansState extends State<ReadingPlans> {
       prompt: 'What does the writer do at home?',
       choices: ['Listen to music', 'Read a book', 'Study'],
       answer: 0,
+      line: 2,
       hint: 'Find いえ (home). The particle で marks where the action happens.',
       explanation: 'いえで means at home. The writer listens to music there and reads at the library.',
     ),
@@ -47,6 +49,7 @@ class _ReadingPlansState extends State<ReadingPlans> {
       prompt: 'When does the writer go to school?',
       choices: ['This morning', 'This afternoon', 'Tomorrow'],
       answer: 1,
+      line: 1,
       hint: 'Find 去学校 (go to school). Read the time at the start of that line.',
       explanation: '今天下午 means this afternoon. 上午 is the morning, when the writer reads.',
     ),
@@ -54,6 +57,7 @@ class _ReadingPlansState extends State<ReadingPlans> {
       prompt: 'Where will the writer go tomorrow?',
       choices: ['Beijing', 'School'],
       answer: 0,
+      line: 2,
       hint: 'Find 明天 (tomorrow). Look for the place after 去.',
       explanation: '明天 means tomorrow. 去北京 means go to Beijing.',
     ),
@@ -62,6 +66,7 @@ class _ReadingPlansState extends State<ReadingPlans> {
   bool _showReading = false;
   int _index = 0;
   int? _selected;
+  final _retried = <int>{};
 
   @override
   Widget build(BuildContext context) {
@@ -105,7 +110,12 @@ class _ReadingPlansState extends State<ReadingPlans> {
           Text(q.prompt, style: text.titleLarge),
           for (int i = 0; i < q.choices.length; i++)
             OutlinedButton(
-              onPressed: correct ? null : () => setState(() => _selected = i),
+              onPressed: correct
+                  ? null
+                  : () => setState(() {
+                        _selected = i;
+                        if (i != q.answer) _retried.add(_index);
+                      }),
               child: Text(q.choices[i]),
             ),
           if (_selected != null)
@@ -115,12 +125,33 @@ class _ReadingPlansState extends State<ReadingPlans> {
                   ? 'Correct. ${q.choices[q.answer]}. ${q.explanation}'
                   : 'Try again. ${q.hint}'),
             ),
+          if (correct && last && _retried.isNotEmpty)
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Questions you retried', style: text.titleMedium),
+                    for (final index in _retried) ...[
+                      const SizedBox(height: 12),
+                      Text('${index + 1}. ${questions[index].prompt}'),
+                      Text(lines[questions[index].line].$1, style: text.titleLarge),
+                      if (_showReading) Text(lines[questions[index].line].$2),
+                    ],
+                  ],
+                ),
+              ),
+            ),
           if (correct)
             FilledButton(
               onPressed: () => setState(() {
                 _index = last ? 0 : _index + 1;
                 _selected = null;
-                if (last) _showReading = false;
+                if (last) {
+                  _showReading = false;
+                  _retried.clear();
+                }
               }),
               child: Text(last ? 'Read again' : 'Next question'),
             ),
