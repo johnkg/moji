@@ -28,6 +28,28 @@ void main() {
     expect(componentPrompts['zh']!.last.answer, '亠');
   });
 
+  test('Transfer moves a known part to a different documented deck form', () {
+    for (final lang in ['ja', 'zh']) {
+      final practice = componentPrompts[lang]!;
+      final challenge = transferPrompts[lang]!;
+      final forms = readAllDecks().singleWhere((d) =>
+          d.id == (lang == 'ja' ? 'ja_kanji' : 'zh_hanzi')).cards.map((c) => c.front);
+      expect(challenge, hasLength(2));
+      expect(challenge.first.cue, practice.first.form);
+      expect(challenge.first.answer, practice.first.cue);
+      expect(challenge.last.cue, challenge.first.answer);
+      expect(practice.map((p) => p.form), isNot(contains(challenge.last.form)));
+      expect(challenge.last.parts.radical, lang == 'ja' ? '木' : '日');
+      for (final prompt in challenge) {
+        expect(forms, contains(prompt.cue));
+        expect(forms, containsAll(prompt.choices));
+        expect(prompt.choices.toSet(), hasLength(3));
+        expect(prompt.choices.where((option) => prompt.matches(option, lang)),
+            [prompt.answer], reason: prompt.question);
+      }
+    }
+  });
+
   for (final size in [const Size(360, 740), const Size(1280, 850)]) {
     for (final lang in ['ja', 'zh']) {
       testWidgets('Explore parts practice $lang at $size preserves learner data', (tester) async {
@@ -88,6 +110,33 @@ void main() {
         await choose(questions.first.answer);
         await tap('See results');
         expect(find.text('1 of 1 correct'), findsOneWidget);
+        await tap('Try a new shape');
+        final challenge = transferPrompts[lang]!;
+        final target = challenge.last;
+        expect(find.text(challenge.first.question), findsOneWidget);
+        await choose(challenge.first.answer);
+        await tap('Next');
+        expect(find.text(target.question), findsOneWidget);
+        expect(find.text(target.parts.note), findsNothing);
+        await choose(target.choices.firstWhere((c) => c != target.answer));
+        expect(find.text(target.parts.note), findsOneWidget);
+        expect(find.textContaining(lang == 'ja'
+            ? 'Jitenon lists 来 under 木' : 'Hàndiǎn lists 是 under 日'), findsOneWidget);
+        await tap('See results');
+        expect(find.text('1 of 2 correct'), findsOneWidget);
+        await tap('Retry missed');
+        expect(find.text(target.question), findsOneWidget);
+        await choose(target.answer);
+        expect(find.text('Correct · ${target.answer}'), findsOneWidget);
+        await tap('See results');
+        expect(find.text('1 of 1 correct'), findsOneWidget);
+        await tap('Replay challenge');
+        expect(find.text(challenge.first.question), findsOneWidget);
+        await choose(challenge.first.answer);
+        await tap('Next');
+        await choose(target.answer);
+        await tap('See results');
+        expect(find.text('2 of 2 correct'), findsOneWidget);
         await tap('Practice again');
         expect(find.text('1 of 5 · Visible part'), findsOneWidget);
         await tester.pageBack();

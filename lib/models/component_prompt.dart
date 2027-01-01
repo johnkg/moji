@@ -50,3 +50,21 @@ const componentPrompts = {
         ['二', '八', '亠'], '亠', lookup: true, reverse: true),
   ],
 };
+
+// Recall a part from the opening question, then locate it in a new layout.
+// The target forms and the two dictionary keys are sourced in
+// docs/character-parts.md. These are comparisons of modern printed shapes.
+const transferPrompts = {
+  'ja': [
+    ComponentPrompt('校', 'Which shape did you see on the left of this character?',
+        ['木', '田', '口'], '木', reverse: true),
+    ComponentPrompt('木', 'In 校 this shape was narrow. Where can you trace it across the lower half instead?',
+        ['山', '来', '雨'], '来'),
+  ],
+  'zh': [
+    ComponentPrompt('明', 'Which shape did you see on the left of this character?',
+        ['火', '日', '山'], '日', reverse: true),
+    ComponentPrompt('日', 'In 明 this shape was on the left. Where does it sit above the other strokes instead?',
+        ['好', '水', '是'], '是'),
+  ],
+};
