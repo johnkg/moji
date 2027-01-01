@@ -118,6 +118,7 @@ class _HomeState extends State<HomeScreen> {
           ];
           if (tab != 0) {
             final story = app.storyFor(lang);
+            final reading = ReadingPlans(lang: lang);
             final mistakes = app.focusCards(lang, now, mistakesOnly: true);
             final practice = [
               for (final course in courses)
@@ -177,9 +178,14 @@ class _HomeState extends State<HomeScreen> {
                         CharacterGuide(decks: app.decks, lang: lang)),
                     _action(Icons.menu_book_outlined, 'Grammar library', languageName(lang),
                         GrammarLibrary(lang: lang, app: app)),
-                    if (lang == 'zh')
-                      _action(Icons.menu_book_outlined, 'Today and tomorrow',
-                          'Beginner reading · Match times to activities', const ReadingPlans()),
+                    _action(
+                      Icons.menu_book_outlined,
+                      reading.title,
+                      lang == 'ja'
+                          ? 'Beginner reading · People and places'
+                          : 'Beginner reading · Match times to activities',
+                      reading,
+                    ),
                     _action(Icons.translate_rounded, 'Shared characters', 'Compare Japanese and Mandarin',
                         CharacterPairs(app: app)),
                     if (story != null) _StoryCard(app: app, story: story),
