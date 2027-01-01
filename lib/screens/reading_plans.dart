@@ -1,21 +1,48 @@
 import 'package:flutter/material.dart';
 
-/// Recombines the time expressions and actions in zh_read_sentences 36 to 40.
 /// Practice is local to this route and never changes review or lesson state.
 class ReadingPlans extends StatefulWidget {
-  const ReadingPlans({super.key});
+  const ReadingPlans({super.key, required this.lang});
+
+  final String lang;
+
+  String get title => lang == 'ja' ? 'A library visit' : 'Today and tomorrow';
 
   @override
   State<ReadingPlans> createState() => _ReadingPlansState();
 }
 
 class _ReadingPlansState extends State<ReadingPlans> {
-  static const _lines = [
+  // Recombine ja_read_sentences cards 18, 20, 21, 22, 25 and 27.
+  static const _jaLines = [
+    ('ともだちと としょかんに いきます。', 'Tomodachi to toshokan ni ikimasu.'),
+    ('としょかんで ほんを よみます。', 'Toshokan de hon o yomimasu.'),
+    ('いえで おんがくを ききます。', 'Ie de ongaku o kikimasu.'),
+  ];
+  static const _jaQuestions = [
+    (
+      prompt: 'Who goes to the library with the writer?',
+      choices: ['A teacher', 'A friend'],
+      answer: 1,
+      hint: 'Look at the word before と (with) in the first line.',
+      explanation: 'ともだち means friend. ともだちと means with a friend.',
+    ),
+    (
+      prompt: 'What does the writer do at home?',
+      choices: ['Listen to music', 'Read a book', 'Study'],
+      answer: 0,
+      hint: 'Find いえ (home). The particle で marks where the action happens.',
+      explanation: 'いえで means at home. The writer listens to music there and reads at the library.',
+    ),
+  ];
+
+  // Recombine zh_read_sentences cards 36 to 40.
+  static const _zhLines = [
     ('今天上午我看书。', 'Jīntiān shàngwǔ wǒ kàn shū.'),
     ('今天下午我去学校。', 'Jīntiān xiàwǔ wǒ qù xuéxiào.'),
     ('明天我去北京。', 'Míngtiān wǒ qù Běijīng.'),
   ];
-  static const _questions = [
+  static const _zhQuestions = [
     (
       prompt: 'When does the writer go to school?',
       choices: ['This morning', 'This afternoon', 'Tomorrow'],
@@ -32,43 +59,49 @@ class _ReadingPlansState extends State<ReadingPlans> {
     ),
   ];
 
-  bool _pinyin = false;
+  bool _showReading = false;
   int _index = 0;
   int? _selected;
 
   @override
   Widget build(BuildContext context) {
-    final q = _questions[_index];
+    final japanese = widget.lang == 'ja';
+    final lines = japanese ? _jaLines : _zhLines;
+    final questions = japanese ? _jaQuestions : _zhQuestions;
+    final aid = japanese ? 'romaji' : 'pinyin';
+    final q = questions[_index];
     final correct = _selected == q.answer;
-    final last = _index == _questions.length - 1;
+    final last = _index == questions.length - 1;
     final text = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: AppBar(title: const Text('Today and tomorrow')),
+      appBar: AppBar(title: Text(widget.title)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          const Text('Read the plans. Match each time to an activity.'),
+          Text(japanese
+              ? 'Read about the visit. Look for a companion and two places.'
+              : 'Read the plans. Match each time to an activity.'),
           Card(
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  for (final line in _lines) ...[
+                  for (final line in lines) ...[
                     Text(line.$1, style: text.headlineSmall),
-                    if (_pinyin) Text(line.$2),
+                    if (_showReading) Text(line.$2),
                     const SizedBox(height: 8),
                   ],
                   TextButton(
-                    onPressed: () => setState(() => _pinyin = !_pinyin),
-                    child: Text(_pinyin ? 'Hide pinyin' : 'Show pinyin'),
+                    onPressed: () => setState(() => _showReading = !_showReading),
+                    child: Text(_showReading ? 'Hide $aid' : 'Show $aid'),
                   ),
                 ],
               ),
             ),
           ),
           const SizedBox(height: 12),
-          Text('Question ${_index + 1} of ${_questions.length}', style: text.labelLarge),
+          Text('Question ${_index + 1} of ${questions.length}', style: text.labelLarge),
           Text(q.prompt, style: text.titleLarge),
           for (int i = 0; i < q.choices.length; i++)
             OutlinedButton(
@@ -87,7 +120,7 @@ class _ReadingPlansState extends State<ReadingPlans> {
               onPressed: () => setState(() {
                 _index = last ? 0 : _index + 1;
                 _selected = null;
-                if (last) _pinyin = false;
+                if (last) _showReading = false;
               }),
               child: Text(last ? 'Read again' : 'Next question'),
             ),
