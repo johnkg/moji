@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../conversations/hub.dart';
 import '../models/deck.dart';
 import 'character_index.dart';
+import 'component_practice.dart';
 import 'locales.dart';
 
 // Japanese verb readings below include the displayed kana ending.
@@ -89,6 +90,14 @@ class _CharacterGuideState extends State<CharacterGuide> {
               children: [
                 const Text('A radical helps you look up a character. Components are the parts you can see. Try a family below or open Index → Parts.'),
                 const SizedBox(height: 12),
+                FilledButton.tonalIcon(
+                  icon: const Icon(Icons.extension_outlined),
+                  label: const Text('Practice parts'),
+                  onPressed: () => Navigator.push(context, MaterialPageRoute<void>(
+                    builder: (_) => ComponentPractice(lang: widget.lang),
+                  )),
+                ),
+                const SizedBox(height: 8),
                 TextField(
                   controller: search,
                   decoration: const InputDecoration(labelText: 'Character, reading or meaning'),

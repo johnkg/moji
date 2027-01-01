@@ -37,7 +37,7 @@ For a comparison, search **丨** (vertical stroke) in Parts. Both 中 and 个 co
 
 This measure reflects the written prompts in Moji. It excludes readings, hints, translations and dialogue assets. For example, Japanese words written entirely in kana do not count toward the corresponding kanji. These counts do not measure general usage or establish exam coverage.
 
-**Release status.** Learning foundations remain in progress. The 126 notes cover the current index only. Component identification practice is a separate step. Check the installed offline app on physical devices, including access to notes after a restart and preservation of study data, before finalizing the learner-facing version and release notes.
+**Release status.** Learning foundations remain in progress. The 126 notes cover the current index only. **Practice parts** samples five questions per language. Japanese practice follows 木 through 校 and 本, then contrasts 目 with the lookup key for 見. Mandarin follows 日 through 明 and 昨, then compares 斤 in 听 and 新. Both paths finish with 六 using the respective dictionary above. The exercise checks printed shapes and dictionary conventions only. Check the installed offline app on physical devices, including access to notes after a restart and preservation of study data, before finalizing the learner-facing version and release notes.
 
 ## Japanese references
 
