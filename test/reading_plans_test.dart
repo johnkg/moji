@@ -27,6 +27,10 @@ void main() {
 
     Future<void> choose(String label) async {
       final target = find.text(label);
+      if (target.evaluate().isEmpty) {
+        await tester.scrollUntilVisible(target, 100,
+            scrollable: find.byType(Scrollable).first);
+      }
       await tester.ensureVisible(target);
       await tester.pumpAndSettle();
       await tester.tap(target);
