@@ -12,6 +12,7 @@ import '../widgets/day_rollover.dart';
 import 'browse_screen.dart';
 import 'character_guide.dart';
 import 'grammar_library.dart';
+import 'reading_plans.dart';
 import 'placement_screen.dart';
 import 'custom_decks.dart';
 import '../theme/app_theme.dart';
@@ -176,6 +177,9 @@ class _HomeState extends State<HomeScreen> {
                         CharacterGuide(decks: app.decks, lang: lang)),
                     _action(Icons.menu_book_outlined, 'Grammar library', languageName(lang),
                         GrammarLibrary(lang: lang, app: app)),
+                    if (lang == 'zh')
+                      _action(Icons.menu_book_outlined, 'Today and tomorrow',
+                          'Beginner reading · Match times to activities', const ReadingPlans()),
                     _action(Icons.translate_rounded, 'Shared characters', 'Compare Japanese and Mandarin',
                         CharacterPairs(app: app)),
                     if (story != null) _StoryCard(app: app, story: story),
