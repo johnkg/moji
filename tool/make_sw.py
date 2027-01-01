@@ -4,7 +4,9 @@
 Run after `flutter build web`:   python3 tool/make_sw.py build/web
 The version is a hash of the kept files, so the browser installs a new copy only when something changed.
 """
+import base64
 import hashlib
+from pathlib import Path
 import json
 import os
 import re
@@ -20,12 +22,34 @@ def rel_files(root):
             yield os.path.relpath(path, root).replace(os.sep, "/")
 
 
+def bundle_fonts(root):
+    source = Path(__file__).parent / 'fonts'
+    assets = Path(root) / 'assets'
+    manifest = assets / 'FontManifest.json'
+    families = json.loads(manifest.read_text(encoding='utf8'))
+    fonts = assets / 'fonts'
+    fonts.mkdir(exist_ok=True)
+    (fonts / 'Noto-LICENSE.txt').write_bytes((source / 'LICENSE.txt').read_bytes())
+    # Flutter web fetches Roboto at startup unless its default family is
+    # registered locally. Use the JP subset for that alias and SC for Mandarin.
+    for region, family in [('JP', 'Roboto'), ('SC', 'MojiSC')]:
+        name = f'NotoSansCJK{region}-Subset.otf'
+        payload = (source / f'{region}.b64').read_bytes().replace(b'\n', b'')
+        data = base64.b64decode(payload, validate=True)
+        if not data.startswith(b'OTTO'):
+            sys.exit(f'Invalid font: {name}')
+        (fonts / name).write_bytes(data)
+        families.append({'family': family, 'fonts': [{'asset': f'fonts/{name}'}]})
+    manifest.write_text(json.dumps(families), encoding='utf8')
+
+
 def main(root):
     sw_path = os.path.join(root, "sw.js")
     sw = open(sw_path, encoding="utf-8").read()
     if "__VERSION__" not in sw:
         sys.exit("sw.js is already stamped, or is not the Moji template.")
 
+    bundle_fonts(root)
     common, chromium, other = ["./"], [], []
     for rel in sorted(rel_files(root)):
         name = os.path.basename(rel)
