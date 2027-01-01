@@ -45,7 +45,7 @@ class _MojiAppState extends State<MojiApp> {
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: _app.theme!,
+      listenable: Listenable.merge([_app.theme!, _app]),
       builder: (context, _) => _materialApp(),
     );
   }
@@ -54,8 +54,8 @@ class _MojiAppState extends State<MojiApp> {
     return MaterialApp(
       title: 'Moji',
       debugShowCheckedModeBanner: false,
-      theme: buildTheme(Brightness.light),
-      darkTheme: buildTheme(Brightness.dark),
+      theme: buildTheme(Brightness.light, language: _app.stats.lang),
+      darkTheme: buildTheme(Brightness.dark, language: _app.stats.lang),
       themeMode: _app.theme!.mode,
       builder: (context, child) => _WidthLimit(child: child!),
       home: FutureBuilder<void>(
