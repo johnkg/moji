@@ -1,9 +1,14 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// The light or dark theme. Both come from one seed so they stay a pair.
-ThemeData buildTheme(Brightness brightness) {
+ThemeData buildTheme(Brightness brightness, {String language = 'ja'}) {
   return ThemeData(
+    // The web stamping step registers Noto JP under Flutter's default
+    // Roboto alias. Both subsets cover the full bundled character index.
+    fontFamily: kIsWeb ? (language == 'zh' ? 'MojiSC' : 'Roboto') : null,
+    fontFamilyFallback: kIsWeb && language == 'zh' ? const ['Roboto'] : null,
     colorSchemeSeed: const Color(0xff5947b7),
     scaffoldBackgroundColor: brightness == Brightness.light ? const Color(0xfff8f7fc) : const Color(0xff171620),
     cardTheme: CardThemeData(
