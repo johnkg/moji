@@ -49,6 +49,9 @@ void main() {
     expect(find.textContaining('Find いえ'), findsOneWidget);
     await choose(tester, 'Listen to music');
     expect(find.textContaining('いえで means'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Questions you retried'), 120,
+        scrollable: find.byType(Scrollable).first);
+    await tester.pumpAndSettle();
     expect(find.text('Questions you retried'), findsOneWidget);
     expect(find.text('1. Who goes to the library with the writer?'), findsOneWidget);
     expect(find.text('2. What does the writer do at home?'), findsOneWidget);
@@ -58,6 +61,9 @@ void main() {
     await choose(tester, 'A friend');
     await choose(tester, 'Next question');
     await choose(tester, 'Listen to music');
+    await tester.scrollUntilVisible(find.text('Read again'), 120,
+        scrollable: find.byType(Scrollable).first);
+    await tester.pumpAndSettle();
     expect(find.text('Read again'), findsOneWidget);
     expect(find.text('Questions you retried'), findsNothing);
     await tester.pageBack();
